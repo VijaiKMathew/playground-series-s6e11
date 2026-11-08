@@ -14,6 +14,7 @@ This directory contains modular documentation covering the problem context, data
 | **[02_data_dictionary.md](file:///Users/vijaikm/Documents/Other-AI-stuff/kaggle/playground-series-s6e11/docs/02_data_dictionary.md)** | Detailed data breakdown, column schemas, data types, missing value analysis, and categorical distributions. |
 | **[03_pipeline_and_modeling.md](file:///Users/vijaikm/Documents/Other-AI-stuff/kaggle/playground-series-s6e11/docs/03_pipeline_and_modeling.md)** | End-to-end execution flow: preprocessing, Stratified K-Fold splits, feature engineering, LightGBM baseline, and validation results. |
 | **[04_operations_and_submission.md](file:///Users/vijaikm/Documents/Other-AI-stuff/kaggle/playground-series-s6e11/docs/04_operations_and_submission.md)** | Kaggle MCP protocol, validation checks (`check_submission`, `check_champion`, `check_secrets`), artifact versioning, and submission procedures. |
+| **[architecture/](file:///Users/vijaikm/Documents/Other-AI-stuff/kaggle/playground-series-s6e11/docs/architecture/README.md)** | **System Architecture & Blueprints**: HLD, LLD, 8-stage pipeline data flow, zero-leakage nested CV protocols, multi-paradigm model zoo, rank calibration ensembling, automated CI/CD gates, and interactive HTML dashboard ([index.html](file:///Users/vijaikm/Documents/Other-AI-stuff/kaggle/playground-series-s6e11/docs/architecture/index.html)). |
 
 ---
 

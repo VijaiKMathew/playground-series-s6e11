@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S6E11 Credit Card Fraud - Grandmaster MLOps Dashboard</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-green: #34d399;
+            --accent-purple: #c084fc;
+            --border: #334155;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 24px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        header { margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+        h1 { font-size: 24px; font-weight: 700; color: var(--accent); }
+        .badge { background: rgba(56, 189, 248, 0.15); color: var(--accent); padding: 4px 12px; border-radius: 9999px; font-size: 13px; font-weight: 600; border: 1px solid rgba(56, 189, 248, 0.3); }
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .card { background-color: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+        .card h3 { font-size: 14px; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; letter-spacing: 0.05em; }
+        .card .value { font-size: 28px; font-weight: 800; color: var(--text-primary); }
+        .card .subtext { font-size: 13px; color: var(--accent-green); margin-top: 4px; }
+        .section-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 24px; background: var(--bg-secondary); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+        th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+        th { background: rgba(0, 0, 0, 0.2); color: var(--text-secondary); font-weight: 600; }
+        tr:hover { background: rgba(255, 255, 255, 0.02); }
+        .status-pill { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+        .status-complete { background: rgba(52, 211, 153, 0.15); color: var(--accent-green); }
+        .status-best { background: rgba(192, 132, 252, 0.15); color: var(--accent-purple); border: 1px solid rgba(192, 132, 252, 0.4); }
+        .architecture-panel { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 24px; }
+        .pipeline-steps { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .step-item { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 13px; flex: 1; min-width: 180px; }
+        .step-item strong { display: block; color: var(--accent); margin-bottom: 4px; }
+        footer { font-size: 12px; color: var(--text-secondary); text-align: center; margin-top: 32px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>Kaggle Playground S6E11: MLOps Control Dashboard</h1>
+                <p style="color: var(--text-secondary); font-size: 14px;">Predicting Credit Card Fraud • Multi-Paradigm Deep Tabular & Stacking Architecture</p>
+            </div>
+            <span class="badge">Active Top 25 Stand</span>
+        </header>
+
+        <div class="metrics-grid">
+            <div class="card">
+                <h3>Best Validated Score</h3>
+                <div class="value" style="color: var(--accent-purple);">0.95298</div>
+                <div class="subtext">Public LB ROC-AUC (Ref #58118275)</div>
+            </div>
+            <div class="card">
+                <h3>Global Standing</h3>
+                <div class="value" style="color: var(--accent);">Rank 24</div>
+                <div class="subtext">Top 2.2% of 1,069+ Competitors</div>
+            </div>
+            <div class="card">
+                <h3>Peak Nested CV</h3>
+                <div class="value">0.95258</div>
+                <div class="subtext">Stratified 5-Fold Leak-Free Split</div>
+            </div>
+            <div class="card">
+                <h3>Submissions Remaining</h3>
+                <div class="value" style="color: var(--accent-green);">5 / 10</div>
+                <div class="subtext">Daily Quota Safe & Active</div>
+            </div>
+        </div>
+
+        <div class="section-title">Ensemble Stacking Progression & Leaderboard History</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Ref</th>
+                    <th>Model Label & Architecture</th>
+                    <th>Local CV</th>
+                    <th>Public Score</th>
+                    <th>Standing</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#58118275</td>
+                    <td><strong>sota_wide_lm_stack_v12</strong> (201-member GPT-2 LM + GBDT Stack)</td>
+                    <td>0.95252</td>
+                    <td><strong>0.95298</strong></td>
+                    <td>Rank 24</td>
+                    <td><span class="status-pill status-best">ACTIVE BEST</span></td>
+                </tr>
+                <tr>
+                    <td>#58121891</td>
+                    <td><strong>sota_loop_engineered_blend_v15</strong> (Wide LM Stack + SOTA GLM-LGBM)</td>
+                    <td>0.95258</td>
+                    <td>0.95291</td>
+                    <td>Top 30</td>
+                    <td><span class="status-pill status-complete">COMPLETE</span></td>
+                </tr>
+                <tr>
+                    <td>#58120633</td>
+                    <td><strong>sota_top10_multiparadigm_blend_v13</strong> (Top 10 Multi-Paradigm Blend)</td>
+                    <td>0.95278</td>
+                    <td>0.95286</td>
+                    <td>Top 35</td>
+                    <td><span class="status-pill status-complete">COMPLETE</span></td>
+                </tr>
+                <tr>
+                    <td>#58121370</td>
+                    <td><strong>sota_grandmaster_blend_v14</strong> (SOTA GLM Residuals + Wide Stack)</td>
+                    <td>0.95285</td>
+                    <td>0.95262</td>
+                    <td>Top 75</td>
+                    <td><span class="status-pill status-complete">COMPLETE</span></td>
+                </tr>
+                <tr>
+                    <td>#58114963</td>
+                    <td><strong>baseline_lgbm_5fold_v1</strong> (5-Fold Stratified LightGBM Baseline)</td>
+                    <td>0.94097</td>
+                    <td>0.94261</td>
+                    <td>~650+</td>
+                    <td><span class="status-pill status-complete">COMPLETE</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="architecture-panel">
+            <div class="section-title">End-to-End Grandmaster MLOps Architecture</div>
+            <p style="color: var(--text-secondary); font-size: 14px;">The pipeline combines continuous float digit representation, additive generalized linear models, shallow residual decision trees, and deep tabular self-attention tokenizers.</p>
+            <div class="pipeline-steps">
+                <div class="step-item">
+                    <strong>1. Preflight Guardrails</strong>
+                    Schema verification, null exclusion, test row bounds checking (299,984 rows).
+                </div>
+                <div class="step-item">
+                    <strong>2. Digit Feature Ladder</strong>
+                    Cents, integers, deciles, character lengths, and G-test screened interactions.
+                </div>
+                <div class="step-item">
+                    <strong>3. Additive GLM Base</strong>
+                    Newton-Cholesky regularized logistic regression on out-of-fold target encodings.
+                </div>
+                <div class="step-item">
+                    <strong>4. Residual Shallow GBDT</strong>
+                    4-leaf trees boosting solely on GLM residual errors to prevent overfitting.
+                </div>
+                <div class="step-item">
+                    <strong>5. FT-Transformer Head</strong>
+                    Self-attention across numerical tokenizers and categorical embeddings.
+                </div>
+                <div class="step-item">
+                    <strong>6. AutoResearch Stacker</strong>
+                    Constrained SLSQP rank normalization and generalized power averaging.
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            Playground Series Season 6 Episode 11 • Target: is_fraud • Metric: ROC-AUC • Team: zoro-in-action
+        </footer>
+    </div>
+</body>
+</html>
