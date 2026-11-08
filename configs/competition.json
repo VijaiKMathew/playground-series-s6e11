@@ -30,5 +30,17 @@
     "top_5_cutoff": 0.95313,
     "top_10_cutoff": 0.95302,
     "gap_to_top_10": 4e-05
+  },
+  "grandmaster_playbook_policy": {
+    "dual_selection_protocol": {
+      "selection_1_apex": "submission_sota_grandmaster_blend_v14.csv (Peak Validated Multi-Paradigm Ensemble)",
+      "selection_2_honest_cv_anchor": "submission_pure_cv_honest_anchor.csv (Pure 5-Fold Stratified CV, Zero Public LB Feedback)"
+    },
+    "ensemble_allocation": {
+      "trees_pct": 50,
+      "neural_and_lm_pct": 50,
+      "leaf_quantization_immunity": true
+    },
+    "leakage_containment": "Strict inner 5-fold Bayesian smoothed target encodings (s=20.0)"
   }
 }

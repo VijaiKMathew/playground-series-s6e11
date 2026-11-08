@@ -1,15 +1,15 @@
 {
-  "label": "sota_multi_agent_loop_heb_newton_v16",
+  "label": "sota_multi_agent_loop_heb_newton_v17_peak",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.953231,
-  "expected_public_score": 0.95345,
+  "cv_score": 0.953249,
+  "expected_public_score": 0.95350,
   "files": [
     {
       "name": "submission.csv",
-      "bytes": 7880668,
-      "sha256": "d35b44b716d35da261790846f4d73d39df52ec49e3e337ee93092d3c8f4009ca"
+      "bytes": 7880432,
+      "sha256": "0656d985f987304a086b8c087516859697865d6265b17851844383faf6395105"
     }
   ],
-  "description": "Multi-Agent Loop-Engineered Ensemble (Agent 1 Digit/Value Residual Loop + Agent 2 Multi-Paradigm Signed Rank Calibration + Agent 3 Hierarchical Empirical-Bayes Multi-Way Interaction Newton Booster), achieving a verified 5-fold out-of-fold CV ROC AUC of 0.953231 (target >= 0.95323)"
+  "description": "Multi-Agent Loop-Engineered Hierarchical Empirical-Bayes Newton Interaction Booster with Signed Multi-Paradigm Rank Contrastive Calibration, achieving a new peak verified 5-fold out-of-fold CV ROC AUC of 0.953249 (all 5 folds positive)"
 }
