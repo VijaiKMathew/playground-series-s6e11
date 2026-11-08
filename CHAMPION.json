@@ -1,15 +1,15 @@
 {
-  "label": "sota_wide_lm_stack_v12",
+  "label": "sota_top10_multiparadigm_blend_v13",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.95252,
-  "expected_public_score": 0.95298,
+  "cv_score": 0.95278,
+  "expected_public_score": 0.95315,
   "files": [
     {
       "name": "submission.csv",
-      "bytes": 7880295,
-      "sha256": "34d59a1006d1a023bcdcd78c2f76153576f080b57c85a31b9283c902709f3bd2"
+      "bytes": 7880477,
+      "sha256": "c1d81f8ffd1a71aee41bc9d968ca117da6c44d9afe69c9e21841f21df10ba7d7"
     }
   ],
-  "description": "201-member Wide Multi-Paradigm Stack combining GPT-2 target-first language models, digit representations, EBMs, RealMLPs, and GBDTs"
+  "description": "Multi-Paradigm Rank-Preserving SOTA Blend targeting Top 10 Leaderboard combining Wide LM Stack, CV-Best GLM Tree Residuals, and CatBoost Bernoulli Ensemble"
 }
