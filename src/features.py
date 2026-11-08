@@ -5,7 +5,6 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-
 CATEGORICAL_COLS = [
     "merchant_category",
     "card_type",
@@ -85,6 +84,40 @@ def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
 
     # Night time flag (0 to 6 AM)
     data["is_night"] = ((data["time_of_day_hour"] >= 0) & (data["time_of_day_hour"] <= 5)).astype(int)
+
+    # 7. Weighted risk sum and flag bitmask
+    data["weighted_risk_sum"] = (
+        data.get("ip_country_mismatch", 0) * 3.0
+        + data.get("is_foreign_transaction", 0) * 2.5
+        + data.get("used_vpn", 0) * 2.0
+        + data.get("is_ai_generated_scam_attempt", 0) * 2.5
+        + data.get("is_new_merchant", 0) * 1.5
+        + data.get("billing_shipping_mismatch", 0) * 1.5
+    )
+
+    flag_int = np.zeros(len(data), dtype=int)
+    for idx, col in enumerate(BOOLEAN_COLS):
+        if col in data.columns:
+            flag_int += data[col].astype(int).values << idx
+    data["flag_state"] = flag_int
+
+    # 8. Non-linear CVV, Auth and Merchant interactions
+    if "cvv_retry_count" in data.columns:
+        data["cvv_gt_0"] = (data["cvv_retry_count"] > 0).astype(int)
+        data["cvv_is_2_or_more"] = (data["cvv_retry_count"] >= 2).astype(int)
+    if "auth_method" in data.columns:
+        data["no_auth"] = (data["auth_method"] == "No Authentication").astype(int)
+        if "cvv_retry_count" in data.columns:
+            data["no_auth_cvv"] = data["no_auth"] * data["cvv_retry_count"]
+        if "is_foreign_transaction" in data.columns:
+            data["no_auth_foreign"] = data["no_auth"] * data["is_foreign_transaction"].astype(int)
+        if "ip_country_mismatch" in data.columns:
+            data["no_auth_ip_mismatch"] = data["no_auth"] * data["ip_country_mismatch"].astype(int)
+
+    # 9. Float cents representations
+    for c in ["amount_usd", "hours_since_last_txn", "distance_from_home_km", "account_balance_usd", "velocity_score", "merchant_risk_score"]:
+        if c in data.columns:
+            data[f"cents_{c}"] = (np.round(data[c] * 100) % 100).astype(int)
 
     # Convert categoricals to category dtype for LightGBM/CatBoost
     for col in CATEGORICAL_COLS:
