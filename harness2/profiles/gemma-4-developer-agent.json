@@ -1,0 +1,21 @@
+{
+  "slug": "gemma-4-developer-agent",
+  "harness_notes": "Gemma 4 Developer Agent: self-contained SWE-agent harness bundle competition. One base model per submission, bundle < 3GiB, budget pinned (8 min / 28 tool calls / 80 turns / 240 s) unless a measured 4xL4 panel proves otherwise.",
+  "score_cmd": ["uv", "run", "python", "-m", "harness.verify"],
+  "score_regex": "(?i)overall[:=\\s]*([0-9]+\\.?[0-9]*)",
+  "leak_globs": ["oracle_ground_truth.json", "*answer_key*", "*ground_truth*"],
+  "tasks": [
+    {
+      "id": "bundle-verify",
+      "domain": "main",
+      "split": "all",
+      "brief": "Run harness.verify panes S0-S9 over the champion submission bundle: compile, budget, tool surface, and provenance checks. Score = every stage OK."
+    },
+    {
+      "id": "status-ledger",
+      "domain": "main",
+      "split": "all",
+      "brief": "Run harness.status and confirm the runs ledger and submission queue are consistent (one pending submission, runs.csv rows intact). Score = clean status."
+    }
+  ]
+}

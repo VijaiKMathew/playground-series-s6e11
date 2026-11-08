@@ -1,0 +1,21 @@
+{
+  "slug": "memecoins-pump-or-dump",
+  "harness_notes": "Memecoins Pump or Dump: walk-forward PnL competition (sum PnL, unseen 14 days at freeze). Champion = rep_buyer_regime_bundle_gated_tp5 via wf_stage2.py; promotion strictly requires promotion_gate.py + two_window_gate.py passes on primary 37f and truly disjoint 21f windows.",
+  "score_cmd": ["uv", "run", "python", "main.py"],
+  "score_regex": "(?i)cv score[:=\\s]*\\+?(-?[0-9]+\\.?[0-9]*)",
+  "leak_globs": ["oracle_ground_truth.json", "*answer_key*", "*ground_truth*"],
+  "tasks": [
+    {
+      "id": "gate-verify",
+      "domain": "main",
+      "split": "all",
+      "brief": "Run the repo's own validation gates (uv run python main.py): champion CSV integrity, tp domain, row count, manifest fingerprint. Score = all gates pass."
+    },
+    {
+      "id": "pitfall-audit",
+      "domain": "main",
+      "split": "all",
+      "brief": "Run the pitfall scanner (tools/checks/check_pitfalls.py) plus batch invariance (tools/checks/check_batch_invariance.py) and confirm refit-invariance of the champion policy. Score = clean pass."
+    }
+  ]
+}
