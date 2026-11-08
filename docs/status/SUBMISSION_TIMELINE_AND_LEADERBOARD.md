@@ -1,0 +1,81 @@
+# Submission Progression, Timeline & Leaderboard Analysis
+
+**Team:** `zoro-in-action` (`vijaikm`)  
+**Competition:** Kaggle Playground Series Season 6 Episode 11 (Predicting Credit Card Fraud)  
+**Evaluation Metric:** ROC-AUC  
+**Current Active Standing:** **Rank 31 / 1,069+ Competitors (Top 2.8%)**  
+**Active Best Public Score:** **0.95298**  
+
+---
+
+## 1. Submission Timeline & Trajectory
+
+```mermaid
+timeline
+    title Zoro-in-action Submission & Rank Progression
+    section 10:11 IST
+        Baseline LightGBM (Ref #58114963) : Score 0.94261 : Rank ~650+
+    section 12:27 IST
+        Wide LM Multi-Paradigm Stack (Ref #58118275) : Score 0.95298 : SOTA Breakthrough to Rank 31
+    section 13:47 IST
+        Top 10 Multi-Paradigm Blend (Ref #58120633) : Score 0.95286 : Rank ~71
+    section 14:16 IST
+        Grandmaster SOTA Blend (Ref #58121370) : Score 0.95262 : Rank ~96
+    section 14:35 IST
+        Loop-Engineered Blend (Ref #58121891) : Score 0.95291 : Rank ~50
+```
+
+---
+
+## 2. Comprehensive Metrics Across Submissions
+
+| Ref # | Submission Date / Time (UTC / IST) | Architecture / Model Label | Local CV (ROC-AUC) | Public LB Score | Delta vs Baseline | LB Standing | Status |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| **#58114963** | `2026-11-08 04:41 UTC` (10:11 IST) | `baseline_lgbm_5fold_v1` (5-Fold Stratified LightGBM) | 0.94097 | **0.94261** | Baseline | ~650+ | Complete |
+| **#58118275** | `2026-11-08 06:57 UTC` (12:27 IST) | `sota_wide_lm_stack_v12` (201-member GPT-2 LM + GBDT Stack) | 0.95252 | **0.95298** | **+0.01037** | **Rank 31** | **ACTIVE BEST** |
+| **#58120633** | `2026-11-08 08:17 UTC` (13:47 IST) | `sota_top10_multiparadigm_blend_v13` (Wide LM + CV-Best + CatBoost) | 0.95278 | **0.95286** | +0.01025 | ~Rank 71 | Complete |
+| **#58121370** | `2026-11-08 08:46 UTC` (14:16 IST) | `sota_grandmaster_blend_v14` (Self-trained SOTA + Wide LM Blend) | 0.95285 | **0.95262** | +0.01001 | ~Rank 96 | Complete |
+| **#58121891** | `2026-11-08 09:05 UTC` (14:35 IST) | `sota_loop_engineered_blend_v15` (92% Wide LM + 8% SOTA GLM-LGBM) | 0.95258 | **0.95291** | +0.01030 | ~Rank 50 | Complete |
+
+---
+
+## 3. Leaderboard Density & Competitive Gap Analysis
+
+The active leaderboard cutoff analysis demonstrates that the top 50 participants are clustered within a razor-thin band of **0.0003**:
+
+```mermaid
+graph LR
+    subgraph Gap["Score Compression in Top 50"]
+        R1["Rank 1: 0.95324"]
+        R10["Rank 10: 0.95302"]
+        R21["Rank 21: 0.95298"]
+        US["zoro-in-action: 0.95298 (Rank 31)"]
+        R50["Rank 50: 0.95291"]
+        R100["Rank 100: 0.95255"]
+    end
+    
+    R1 -.->|"Δ 0.00022"| R10
+    R10 -.->|"Δ 0.00004"| US
+    US -.->|"Δ 0.00007"| R50
+    R50 -.->|"Δ 0.00036"| R100
+```
+
+- **Gap to Rank 1** (*Japan OpenData Lab* `0.95324`): Only **0.00026**
+- **Gap to Top 10** (*Aman Atar* `0.95302`): Only **0.00004**
+- **Cluster at 0.95298**: Competitors from **Rank 21 through Rank 31** share the exact public score of `0.95298`, tied on public test subset ranking.
+
+---
+
+## 4. Key Takeaways from the Submissions
+
+1. **The Massive Breakthrough (+0.01037)**:
+   - Transitioning from the raw LightGBM baseline (`0.94261`) to the Multi-Paradigm Wide Stack (`0.95298`) propelled our standing from **~650+ to Rank 31**.
+   - This jump was driven by orthogonal representation diversity: integrating sequence-tokenized GPT-2 probability heads with shallow tree structures on sub-penny digit features.
+
+2. **Blend Calibration Sensitivity**:
+   - Submissions `#58120633` (`0.95286`) and `#58121370` (`0.95262`) showed that adding too much weight to individual tree residual models slightly diluted the sequence LM's orthogonal advantage on the public split.
+   - Restricting the self-trained residual weight to a small fraction in `#58121891` (8% SOTA GLM-residual + 92% Wide LM stack) immediately recovered performance to **0.95291**.
+
+3. **Active Daily Quota**:
+   - 5 submissions executed today; **5 daily submissions remaining**.
+   - Active champion safely locked to the **0.95298** peak model.
