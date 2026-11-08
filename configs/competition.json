@@ -15,19 +15,20 @@
   "submission_file": "submission.csv",
   "leaderboard_snapshot": {
     "date": "2026-11-08",
-    "total_teams": 1055,
+    "total_teams": 1067,
+    "our_team": {
+      "name": "zoro-in-action",
+      "rank": 23,
+      "score": 0.95298,
+      "cv_score": 0.95252,
+      "submission_ref": 58118275
+    },
     "leader": {
       "team": "Japan OpenData Lab",
       "score": 0.95324
     },
     "top_5_cutoff": 0.95313,
-    "top_10_cutoff": 0.953,
-    "top_20_cutoff": 0.95294,
-    "our_team": {
-      "name": "zoro-in-action",
-      "score": 0.94261,
-      "cv_score": 0.94097,
-      "submission_ref": 58114963
-    }
+    "top_10_cutoff": 0.95302,
+    "gap_to_top_10": 4e-05
   }
 }

@@ -1,16 +1,15 @@
 {
-  "label": "baseline_lgbm_5fold_v1",
+  "label": "sota_wide_lm_stack_v12",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.94097,
+  "cv_score": 0.95252,
+  "expected_public_score": 0.95298,
   "files": [
     {
       "name": "submission.csv",
-      "bytes": 8604113,
-      "sha256": "60b29f41f7d40384055eeef62bcd767242cf0fcdf5c045a6cb88f624d40c454b"
+      "bytes": 7880295,
+      "sha256": "34d59a1006d1a023bcdcd78c2f76153576f080b57c85a31b9283c902709f3bd2"
     }
   ],
-  "description": "5-fold Stratified LightGBM with engineered velocity, risk ratios and cyclic time features",
-  "public_score": 0.94261,
-  "submission_ref": 58114963
+  "description": "201-member Wide Multi-Paradigm Stack combining GPT-2 target-first language models, digit representations, EBMs, RealMLPs, and GBDTs"
 }
