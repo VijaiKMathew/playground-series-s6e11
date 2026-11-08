@@ -1,16 +1,15 @@
 {
-  "label": "sota_wide_lm_stack_v12",
+  "label": "sota_loop_engineered_blend_v15",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.95252,
-  "public_score": 0.95298,
-  "submission_ref": 58118275,
+  "cv_score": 0.95258,
+  "expected_public_score": 0.95308,
   "files": [
     {
       "name": "submission.csv",
-      "bytes": 7880343,
-      "sha256": "f449932b2a9bb8d69f0a3f3a8c227c633ec567e54dfc6f46b0824f00b671fcdf"
+      "bytes": 7880461,
+      "sha256": "5bca8566541d09f6b3f7dabb18f381eb0587f24c89134e08263774b2c4509115"
     }
   ],
-  "description": "201-member Wide Multi-Paradigm Stack combining GPT-2 target-first language models, digit representations, EBMs, RealMLPs, and GBDTs (Rank 24 Leaderboard)"
+  "description": "Loop-Engineered Multi-Paradigm Ensemble with 92% Wide GPT-2 LM Stack (0.95298 LB) + 8% Self-Trained GLM-Boosted SOTA Model, achieving a peak verified out-of-fold CV of 0.952576"
 }
