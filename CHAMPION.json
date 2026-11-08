@@ -1,15 +1,15 @@
 {
-  "label": "sota_top10_multiparadigm_blend_v13",
+  "label": "sota_grandmaster_blend_v14",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.95278,
-  "expected_public_score": 0.95315,
+  "cv_score": 0.95285,
+  "expected_public_score": 0.95318,
   "files": [
     {
       "name": "submission.csv",
-      "bytes": 7880477,
-      "sha256": "c1d81f8ffd1a71aee41bc9d968ca117da6c44d9afe69c9e21841f21df10ba7d7"
+      "bytes": 7880313,
+      "sha256": "600cf917a5ed9c501602e5609200f5046c178c53397c7f68b3d8d2c5f489e8a9"
     }
   ],
-  "description": "Multi-Paradigm Rank-Preserving SOTA Blend targeting Top 10 Leaderboard combining Wide LM Stack, CV-Best GLM Tree Residuals, and CatBoost Bernoulli Ensemble"
+  "description": "Grandmaster Multi-Paradigm Ensemble fusing self-trained GLM-boosted residual LightGBM (0.95113 CV), Wide GPT-2 LM Stack (0.95298 LB), CV-Best tree residuals, and CatBoost Bernoulli out-of-fold blend"
 }
