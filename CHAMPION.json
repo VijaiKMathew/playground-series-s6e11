@@ -1,0 +1,16 @@
+{
+  "label": "baseline_lgbm_5fold_v1",
+  "source": "submission.csv",
+  "metric": "ROC AUC",
+  "cv_score": 0.94097,
+  "files": [
+    {
+      "name": "submission.csv",
+      "bytes": 8604113,
+      "sha256": "60b29f41f7d40384055eeef62bcd767242cf0fcdf5c045a6cb88f624d40c454b"
+    }
+  ],
+  "description": "5-fold Stratified LightGBM with engineered velocity, risk ratios and cyclic time features",
+  "public_score": 0.94261,
+  "submission_ref": 58114963
+}

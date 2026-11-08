@@ -1,0 +1,34 @@
+# Python & environment
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Workspace data & scratch
+data/
+scratch/
+artifacts/
+logs/
+submissions/
+*.csv
+*.parquet
+kaggle-public/datasets/*/*.parquet
+kaggle-public/datasets/*/*.csv
+catboost_info/
+.coverage
+htmlcov/
+*.log
+
+# Secrets & local IDE
+.env
+*.env
+.idea/
+.vscode/
