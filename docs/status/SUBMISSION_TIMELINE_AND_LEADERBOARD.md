@@ -3,7 +3,7 @@
 **Team:** `zoro-in-action` (`vijaikm`)  
 **Competition:** Kaggle Playground Series Season 6 Episode 11 (Predicting Credit Card Fraud)  
 **Evaluation Metric:** ROC-AUC  
-**Current Active Standing:** **Rank 31 / 1,069+ Competitors (Top 2.8%)**  
+**Current Active Standing:** **Rank 40 / 1,070+ Competitors (Top 3.7%)**  
 **Active Best Public Score:** **0.95298**  
 
 ---
@@ -23,19 +23,22 @@ timeline
         Grandmaster SOTA Blend (Ref #58121370) : Score 0.95262 : Rank ~96
     section 14:35 IST
         Loop-Engineered Blend (Ref #58121891) : Score 0.95291 : Rank ~50
+    section 17:20 IST
+        Multi-Agent HEB Newton Peak (Ref #58126393) : Score 0.95222 : CV 0.953249 exploration
 ```
 
 ---
 
 ## 2. Comprehensive Metrics Across Submissions
 
-| Ref # | Submission Date / Time (UTC / IST) | Architecture / Model Label | Local CV (ROC-AUC) | Public LB Score | Delta vs Baseline | LB Standing | Status |
+| Ref # | Submission Date / Time (UTC / IST) | Architecture / Model Label | Local CV (ROC-AUC) | Public LB Score | Delta vs Baseline | LB Standing (at time of sub) | Status |
 |:---|:---|:---|:---|:---|:---|:---|:---|
 | **#58114963** | `2026-11-08 04:41 UTC` (10:11 IST) | `baseline_lgbm_5fold_v1` (5-Fold Stratified LightGBM) | 0.94097 | **0.94261** | Baseline | ~650+ | Complete |
-| **#58118275** | `2026-11-08 06:57 UTC` (12:27 IST) | `sota_wide_lm_stack_v12` (201-member GPT-2 LM + GBDT Stack) | 0.95252 | **0.95298** | **+0.01037** | **Rank 31** | **ACTIVE BEST** |
+| **#58118275** | `2026-11-08 06:57 UTC` (12:27 IST) | `sota_wide_lm_stack_v12` (201-member GPT-2 LM + GBDT Stack) | 0.95252 | **0.95298** | **+0.01037** | **Rank 31** (as of 12:27 IST) | **ACTIVE BEST** |
 | **#58120633** | `2026-11-08 08:17 UTC` (13:47 IST) | `sota_top10_multiparadigm_blend_v13` (Wide LM + CV-Best + CatBoost) | 0.95278 | **0.95286** | +0.01025 | ~Rank 71 | Complete |
 | **#58121370** | `2026-11-08 08:46 UTC` (14:16 IST) | `sota_grandmaster_blend_v14` (Self-trained SOTA + Wide LM Blend) | 0.95285 | **0.95262** | +0.01001 | ~Rank 96 | Complete |
 | **#58121891** | `2026-11-08 09:05 UTC` (14:35 IST) | `sota_loop_engineered_blend_v15` (92% Wide LM + 8% SOTA GLM-LGBM) | 0.95258 | **0.95291** | +0.01030 | ~Rank 50 | Complete |
+| **#58126393** | `2026-11-08 11:50 UTC` (17:20 IST) | `sota_multi_agent_loop_heb_newton_v17_peak` (Multi-Agent HEB Newton) | **0.953249** | **0.95222** | +0.00961 | Rank 40 (Active best remains #58118275) | Complete |
 
 ---
 
