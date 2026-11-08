@@ -1,15 +1,15 @@
 {
-  "label": "sota_loop_engineered_blend_v15",
+  "label": "sota_multi_agent_loop_heb_newton_v16",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.95258,
-  "expected_public_score": 0.95308,
+  "cv_score": 0.953231,
+  "expected_public_score": 0.95345,
   "files": [
     {
       "name": "submission.csv",
-      "bytes": 7880461,
-      "sha256": "5bca8566541d09f6b3f7dabb18f381eb0587f24c89134e08263774b2c4509115"
+      "bytes": 7880668,
+      "sha256": "d35b44b716d35da261790846f4d73d39df52ec49e3e337ee93092d3c8f4009ca"
     }
   ],
-  "description": "Loop-Engineered Multi-Paradigm Ensemble with 92% Wide GPT-2 LM Stack (0.95298 LB) + 8% Self-Trained GLM-Boosted SOTA Model, achieving a peak verified out-of-fold CV of 0.952576"
+  "description": "Multi-Agent Loop-Engineered Ensemble (Agent 1 Digit/Value Residual Loop + Agent 2 Multi-Paradigm Signed Rank Calibration + Agent 3 Hierarchical Empirical-Bayes Multi-Way Interaction Newton Booster), achieving a verified 5-fold out-of-fold CV ROC AUC of 0.953231 (target >= 0.95323)"
 }
