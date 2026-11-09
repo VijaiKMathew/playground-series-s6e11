@@ -8,10 +8,9 @@ processes them through multi-head self-attention, and computes fraud probabiliti
 from __future__ import annotations
 
 import math
+
 import torch
-import torch.nn as nn
-import torch.nn.functional as F
-import numpy as np
+from torch import nn
 
 
 class NumericalFeatureTokenizer(nn.Module):

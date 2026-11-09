@@ -9,13 +9,10 @@ Implements:
 
 from __future__ import annotations
 
-import argparse
 import numpy as np
-import pandas as pd
 from scipy.optimize import minimize
 from scipy.stats import rankdata
 from sklearn.metrics import roc_auc_score
-from pathlib import Path
 
 
 def rank_transform(preds: np.ndarray) -> np.ndarray:
@@ -48,7 +45,7 @@ class AutoResearchStacker:
         self.best_score: float = -float("inf")
 
     def fit(self, oof_matrix: np.ndarray, y_true: np.ndarray, power_grid: list[float] | None = None) -> AutoResearchStacker:
-        n_samples, n_models = oof_matrix.shape
+        _n_samples, n_models = oof_matrix.shape
         ranks = rank_transform(oof_matrix)
 
         if power_grid is None:
@@ -61,11 +58,11 @@ class AutoResearchStacker:
         print(f"Equal rank average baseline AUC: {best_auc:.6f}")
 
         for p in power_grid:
-            def objective(weights: np.ndarray) -> float:
+            def objective(weights: np.ndarray, cur_p: float = p) -> float:
                 w = np.maximum(0, weights)
                 if np.sum(w) == 0:
                     return 0.0
-                blend = power_average(ranks, w, power=p)
+                blend = power_average(ranks, w, power=cur_p)
                 return -roc_auc_score(y_true, blend)
 
             init_w = np.ones(n_models) / n_models

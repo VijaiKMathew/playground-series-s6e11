@@ -3,14 +3,14 @@
 from __future__ import annotations
 
 import time
-from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from lightgbm import LGBMClassifier
 from sklearn.metrics import roc_auc_score
 
-from qaggle.repo import train_parquet_path, test_parquet_path, repo_root
 from features import engineer_features
+from qaggle.repo import repo_root, test_parquet_path, train_parquet_path
 
 
 def main() -> None:

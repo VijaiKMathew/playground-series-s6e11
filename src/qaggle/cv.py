@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-import time
-from typing import Callable
 import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-from qaggle.repo import train_parquet_path, test_parquet_path
+from qaggle.repo import test_parquet_path, train_parquet_path
 
 
 def load_train_folds() -> pd.DataFrame:

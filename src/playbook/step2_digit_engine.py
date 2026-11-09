@@ -9,7 +9,6 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-
 DEFAULT_FLOAT_COLS = [
     "amount_usd",
     "hours_since_last_txn",

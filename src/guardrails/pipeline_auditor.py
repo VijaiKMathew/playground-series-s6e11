@@ -6,11 +6,8 @@ before any model artifacts are saved or promoted.
 
 from __future__ import annotations
 
-import sys
 import numpy as np
 import pandas as pd
-from pathlib import Path
-from sklearn.metrics import roc_auc_score
 
 
 class PipelineGuardrailError(Exception):

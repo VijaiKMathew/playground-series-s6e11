@@ -7,9 +7,8 @@ out-of-fold target encodings, then passes base margins to shallow GBDTs (depth 2
 from __future__ import annotations
 
 import numpy as np
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import roc_auc_score
 from lightgbm import LGBMClassifier
+from sklearn.linear_model import LogisticRegression
 
 
 class GLMResidualBooster:

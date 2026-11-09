@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-from sklearn.model_selection import StratifiedKFold
 
 CATS = ["merchant_category", "card_type", "auth_method", "channel", "device_type"]
 FLAGS = [

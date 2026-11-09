@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import math
 from pathlib import Path
 
-from qaggle.repo import competition, repo_root
+from qaggle.repo import competition
 
 
 def file_fingerprint(path: Path) -> dict:
@@ -47,7 +48,7 @@ def validate_submission_file(path: Path) -> list[str]:
                 break
             try:
                 val = float(row[1])
-                if val != val:  # NaN
+                if math.isnan(val):
                     has_nan = True
             except ValueError:
                 problems.append(f"Row {row_count} prediction is non-numeric: {row[1]}")

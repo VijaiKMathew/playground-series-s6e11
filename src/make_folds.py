@@ -3,16 +3,16 @@
 from __future__ import annotations
 
 import time
-import numpy as np
+
 import pandas as pd
 from sklearn.model_selection import StratifiedKFold
 
 from qaggle.repo import (
-    train_path,
+    processed_root,
+    test_parquet_path,
     test_path,
     train_parquet_path,
-    test_parquet_path,
-    processed_root,
+    train_path,
 )
 
 

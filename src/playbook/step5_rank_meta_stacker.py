@@ -42,7 +42,7 @@ class RankPowerMetaStacker:
         self.best_auc: float = -1.0
 
     def fit(self, oof_matrix: np.ndarray, y_true: np.ndarray) -> RankPowerMetaStacker:
-        n_samples, n_models = oof_matrix.shape
+        _n_samples, n_models = oof_matrix.shape
         ranks = percentile_rank_transform(oof_matrix)
 
         best_auc = roc_auc_score(y_true, np.mean(ranks, axis=1))
@@ -50,11 +50,11 @@ class RankPowerMetaStacker:
         best_power = 1.0
 
         for p in self.power_grid:
-            def objective(w: np.ndarray) -> float:
+            def objective(w: np.ndarray, cur_p: float = p) -> float:
                 non_neg = np.maximum(0, w)
                 if np.sum(non_neg) == 0:
                     return 0.0
-                blend = compute_power_average(ranks, non_neg, p=p)
+                blend = compute_power_average(ranks, non_neg, p=cur_p)
                 return -roc_auc_score(y_true, blend)
 
             init_w = np.ones(n_models) / n_models
