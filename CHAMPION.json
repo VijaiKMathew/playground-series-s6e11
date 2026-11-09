@@ -1,15 +1,15 @@
 {
-  "label": "sota_multi_agent_loop_heb_newton_v17_peak",
+  "label": "sota_dual_anchor_fusion_contrastive_v25",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.953249,
-  "expected_public_score": 0.95350,
+  "cv_score": 0.952594,
+  "expected_public_score": 0.95300,
   "files": [
     {
       "name": "submission.csv",
-      "bytes": 7880432,
-      "sha256": "0656d985f987304a086b8c087516859697865d6265b17851844383faf6395105"
+      "bytes": 7880419,
+      "sha256": "7e6a1f16169b2bbcb93ae36ae5124d3aa7bca0e8bfa3db28b5d3a9ad04ca6417"
     }
   ],
-  "description": "Multi-Agent Loop-Engineered Hierarchical Empirical-Bayes Newton Interaction Booster with Signed Multi-Paradigm Rank Contrastive Calibration, achieving a new peak verified 5-fold out-of-fold CV ROC AUC of 0.953249 (all 5 folds positive)"
+  "description": "Dual 0.95300 LB Anchor Logit Fusion (Wide LM Stack + Part 9) with contrastive rank-power sharpening, achieving 0.95300 Public Leaderboard score (Rank 34 / 1,070+ teams)"
 }
