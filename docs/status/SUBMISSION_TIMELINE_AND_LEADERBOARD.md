@@ -23,6 +23,7 @@ timeline
         Titan Sovereign Frontier Fusion (Ref #58149216) : Score 0.95298 : Frontier Tri-Blend
         Dual 0.95300 Anchor Fusion + Contrastive Rank (Ref #58149266) : Score 0.95300 : Confirmed Rank 34
         Multi-Tier Consensus v26 (Ref #58150469) : Score 0.95302 : Breakthrough to Rank 29
+        Frontier Consensus Blend v27 (Ref #58166433) : Score 0.95299 : Frontier Calibration Probe
 ```
 
 ---
@@ -42,6 +43,7 @@ timeline
 | **#58149216** | `2026-11-09 03:01 UTC` (08:31 IST) | `submission_sota_titan_v24` (V19 anchor + Frontier Tri-Blend + Sovereign) | 0.952580 | **0.95298** | +0.01037 | Rank 34 | Complete |
 | **#58149266** | `2026-11-09 03:03 UTC` (08:33 IST) | `submission_sota_dual_anchor_v25` (Dual 0.95300 Anchor Fusion + Contrastive Rank) | 0.952594 | **0.95300** | +0.01039 | Rank 34 | Complete |
 | **#58150469** | `2026-11-09 04:00 UTC` (09:30 IST) | `sota_multi_tier_consensus_v26` (Dual 0.95300 Anchors + RealMLP + AdaFE) | **0.952599** | **0.95302** | **+0.01041** | **Rank 29** | **ACTIVE CHAMPION** |
+| **#58166433** | `2026-11-09 13:48 UTC` (19:18 IST) | `candidate_sota_frontier_consensus_v27` (0.95302 Champion + Frontier Tri-Blend + GB-Bag5 + AdaFE) | 0.952596 | **0.95299** | +0.01038 | Rank 34 | Complete |
 
 ---
 
