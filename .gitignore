@@ -32,3 +32,4 @@ htmlcov/
 *.env
 .idea/
 .vscode/
+.claude/
