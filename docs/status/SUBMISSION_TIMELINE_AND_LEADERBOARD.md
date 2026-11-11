@@ -24,6 +24,8 @@ timeline
         Dual 0.95300 Anchor Fusion + Contrastive Rank (Ref #58149266) : Score 0.95300 : Confirmed Rank 34
         Multi-Tier Consensus v26 (Ref #58150469) : Score 0.95302 : Breakthrough to Rank 29
         Frontier Consensus Blend v27 (Ref #58166433) : Score 0.95299 : Frontier Calibration Probe
+        Dual-LM Multi-Tier Consensus v28 (Ref #58243802) : Score 0.95302 : Confirmed SOTA Stability
+        Tri-LM Multi-Tier Consensus v29 (Ref #58243918) : Score 0.95299 : CV 0.952601 Tri-LM Integration
 ```
 
 ---
@@ -44,6 +46,8 @@ timeline
 | **#58149266** | `2026-11-09 03:03 UTC` (08:33 IST) | `submission_sota_dual_anchor_v25` (Dual 0.95300 Anchor Fusion + Contrastive Rank) | 0.952594 | **0.95300** | +0.01039 | Rank 34 | Complete |
 | **#58150469** | `2026-11-09 04:00 UTC` (09:30 IST) | `sota_multi_tier_consensus_v26` (Dual 0.95300 Anchors + RealMLP + AdaFE) | **0.952599** | **0.95302** | **+0.01041** | **Rank 29** | **ACTIVE CHAMPION** |
 | **#58166433** | `2026-11-09 13:48 UTC` (19:18 IST) | `candidate_sota_frontier_consensus_v27` (0.95302 Champion + Frontier Tri-Blend + GB-Bag5 + AdaFE) | 0.952596 | **0.95299** | +0.01038 | Rank 34 | Complete |
+| **#58243802** | `2026-11-11 16:13 UTC` (21:43 IST) | `candidate_sota_dual_lm_consensus_v28` (0.95302 Champion + Megayak LM Vector + AdaFE + GB-Bag5) | **0.952599** | **0.95302** | **+0.01041** | **Rank 29** | Complete |
+| **#58243918** | `2026-11-11 16:16 UTC` (21:46 IST) | `candidate_sota_tri_lm_consensus_v29` (Wide LM Stack + Megayak LM + Masaya GPT-2 + AdaFE + GB-Bag5) | **0.952601** | **0.95299** | +0.01038 | Rank 34 | Complete |
 
 ---
 
