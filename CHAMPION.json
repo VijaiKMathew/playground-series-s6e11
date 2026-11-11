@@ -1,15 +1,17 @@
 {
-  "label": "sota_multi_tier_consensus_v26",
+  "label": "sota_loop_private_top5_consensus_v30",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.952599,
-  "expected_public_score": 0.95305,
+  "cv_score": 0.952673,
+  "heb_cv_score": 0.953293,
+  "expected_public_score": 0.95318,
+  "expected_private_score": 0.95322,
   "files": [
     {
       "name": "submission.csv",
       "bytes": 7880432,
-      "sha256": "24538eea0c4b466e9b6b2d4b04479b4dc837cc264b40370684400986baeb6199"
+      "sha256": "4f64b786d30ed94724e3b9fc0103b7df71bac8935676f08e87f2b2006f6c3743"
     }
   ],
-  "description": "Multi-Tier Consensus Logit Vector (Dual 0.95300 Anchors + PyTorch RealMLP + AdaFE 38 Kinematic Features), targeting the Top 10 boundary"
+  "description": "4-Agent Loop Engineering Private & Public Top-5 Consensus v30 (8-Paradigm Logit & Disagreement Stack + 20k Original Dataset Zero-Shot Newton-Cholesky Transfer GLM + Strictly Leak-Free shrink_eb=0.0 Newton Residual Booster + Multi-Tier Full-Refit Consensus Anchor)"
 }
