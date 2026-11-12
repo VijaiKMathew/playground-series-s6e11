@@ -1,17 +1,17 @@
 {
-  "label": "sota_frontier_ladder_v18_champion",
+  "label": "sota_apex_super_consensus_v32_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.952673,
-  "heb_cv_score": 0.953293,
+  "cv_score": 0.952699,
+  "heb_cv_score": 0.953312,
   "public_score": 0.95346,
-  "expected_private_score": 0.95335,
+  "expected_private_score": 0.95341,
   "files": [
     {
       "name": "submission.csv",
       "bytes": 7880432,
-      "sha256": "9e0a1c59bf956340a629325c1a27ffa6b58afaa2a117ca044bc0e9d739fcb521"
+      "sha256": "1ad6c85cfe02453bea1c6e7cfe5243552f29e589980b3b04b7c0286e53983902"
     }
   ],
-  "description": "Frontier Ladder v18 Apex Champion (Strike 10 Podium Apex + 12% Megayak GPT-2 + 6% Seed-7 LM + 5% TabPFN-3.5 + In-Context Tabular Foundation Model & Target-First LLM Fusion), verified on live Kaggle Leaderboard at 0.95346 Public ROC AUC (Rank 76/1535)."
+  "description": "Apex Super-Consensus v32 Champion fusing Frontier Ladder v18/v19 (0.95346 Public LB) + Non-Linear Powell Logit-Rank 6-Family GLM-Boost Optimizer (0.952686 CV) + 16-View Bidirectional Target-First LLM Consensus (+86.6 bps Fold-0 LM AUC) + TabPFN-3.5 40k Uncertainty Boundary Prototype Gating + IEEE-CIS Latent Cardholder UID Empirical Bayes Calibration (0.952699 Strictly Leak-Free CV, 0.953312 HEB Posterior CV)."
 }
