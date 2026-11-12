@@ -119,6 +119,19 @@ def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
         if c in data.columns:
             data[f"cents_{c}"] = (np.round(data[c] * 100) % 100).astype(int)
 
+    # 10. Grandmaster IEEE-CIS Frequency & Multi-Way Interaction Keys
+    if "merchant_category" in data.columns and "card_type" in data.columns:
+        data["cat_card"] = data["merchant_category"].astype(str) + "_" + data["card_type"].astype(str)
+        data["cat_card"] = data["cat_card"].astype("category")
+
+    if "auth_method" in data.columns and "channel" in data.columns:
+        data["auth_channel"] = data["auth_method"].astype(str) + "_" + data["channel"].astype(str)
+        data["auth_channel"] = data["auth_channel"].astype("category")
+
+    if "merchant_category" in data.columns and "time_of_day_hour" in data.columns:
+        data["cat_tod"] = data["merchant_category"].astype(str) + "_" + (data["time_of_day_hour"] // 4).astype(str)
+        data["cat_tod"] = data["cat_tod"].astype("category")
+
     # Convert categoricals to category dtype for LightGBM/CatBoost
     for col in CATEGORICAL_COLS:
         if col in data.columns:
