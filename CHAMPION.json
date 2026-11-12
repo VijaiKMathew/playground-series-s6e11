@@ -1,17 +1,17 @@
 {
-  "label": "sota_apex_super_consensus_v32_champion",
+  "label": "sota_grandmaster_breakthrough_v33_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
   "cv_score": 0.952699,
   "heb_cv_score": 0.953312,
   "public_score": 0.95346,
-  "expected_private_score": 0.95341,
+  "expected_private_score": 0.95343,
   "files": [
     {
       "name": "submission.csv",
       "bytes": 7880432,
-      "sha256": "1ad6c85cfe02453bea1c6e7cfe5243552f29e589980b3b04b7c0286e53983902"
+      "sha256": "6efea87cecbc9c39078c184841bf2fbb5fb8f89b1859d928483c1fbeb4327c14"
     }
   ],
-  "description": "Apex Super-Consensus v32 Champion fusing Frontier Ladder v18/v19 (0.95346 Public LB) + Non-Linear Powell Logit-Rank 6-Family GLM-Boost Optimizer (0.952686 CV) + 16-View Bidirectional Target-First LLM Consensus (+86.6 bps Fold-0 LM AUC) + TabPFN-3.5 40k Uncertainty Boundary Prototype Gating + IEEE-CIS Latent Cardholder UID Empirical Bayes Calibration (0.952699 Strictly Leak-Free CV, 0.953312 HEB Posterior CV)."
+  "description": "Grandmaster Breakthrough v33 Champion: Second-Tier Frontier Geodesic Ascent fusing Twin 0.95346 verified ladders (v18 + GoodPJW), Aman Atar Rank 5 Tri-Blend ascent vector, TabPFN-3.5 foundation model boundary prior, IEEE-CIS Latent UID Empirical Bayes calibration, and signed fractional-power tail logit rectification."
 }
