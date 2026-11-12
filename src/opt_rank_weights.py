@@ -155,7 +155,6 @@ def optimize_rank_consensus() -> dict:
     test_df = pd.read_parquet(data_dir / "processed" / "test.parquet")
     y = train_df["is_fraud"].values.astype(np.float64)
     folds = train_df["fold"].values.astype(np.int64)
-    n_tr = len(y)
 
     oof_bank = data_dir / "ladder_vault" / "oof_bank"
     fa_dir = data_dir / "fraud_artifacts"
