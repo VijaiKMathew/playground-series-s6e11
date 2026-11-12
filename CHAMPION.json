@@ -1,17 +1,17 @@
 {
-  "label": "sota_loop_private_top5_consensus_v30",
+  "label": "sota_frontier_ladder_v18_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
   "cv_score": 0.952673,
   "heb_cv_score": 0.953293,
-  "expected_public_score": 0.95318,
-  "expected_private_score": 0.95322,
+  "public_score": 0.95346,
+  "expected_private_score": 0.95335,
   "files": [
     {
       "name": "submission.csv",
       "bytes": 7880432,
-      "sha256": "4f64b786d30ed94724e3b9fc0103b7df71bac8935676f08e87f2b2006f6c3743"
+      "sha256": "9e0a1c59bf956340a629325c1a27ffa6b58afaa2a117ca044bc0e9d739fcb521"
     }
   ],
-  "description": "4-Agent Loop Engineering Private & Public Top-5 Consensus v30 (8-Paradigm Logit & Disagreement Stack + 20k Original Dataset Zero-Shot Newton-Cholesky Transfer GLM + Strictly Leak-Free shrink_eb=0.0 Newton Residual Booster + Multi-Tier Full-Refit Consensus Anchor)"
+  "description": "Frontier Ladder v18 Apex Champion (Strike 10 Podium Apex + 12% Megayak GPT-2 + 6% Seed-7 LM + 5% TabPFN-3.5 + In-Context Tabular Foundation Model & Target-First LLM Fusion), verified on live Kaggle Leaderboard at 0.95346 Public ROC AUC (Rank 76/1535)."
 }

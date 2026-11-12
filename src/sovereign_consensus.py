@@ -16,9 +16,7 @@ import hashlib
 import json
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
-from scipy.special import logit
 from scipy.stats import rankdata, spearmanr
 
 from src.tfm_llm_ladder import build_tfm_llm_ladder, logit_rank
@@ -60,7 +58,6 @@ def run_sovereign_consensus(
 
     # Compute logit rank representations
     z_v30 = logit_rank(p_v30)
-    z_anchor = logit_rank(p_anchor)
 
     # Diagnostic rank correlations
     corr_ladder_v30 = float(spearmanr(p_ladder, p_v30).statistic)

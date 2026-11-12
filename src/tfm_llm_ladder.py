@@ -8,11 +8,11 @@ from __future__ import annotations
 
 import hashlib
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
+from scipy.special import logit
 from scipy.stats import rankdata
-from scipy.special import logit, expit
-
 
 EXPECTED_DIGESTS = {
     "A": ("submission_095340.csv", "12b525b84f29e32d6511e9d6105f6dc5eac79ae41b10140eed3353ea57afc159"),
