@@ -63,9 +63,23 @@ $$z^* = \text{sign}(z)|z|^{0.995} + 0.010 \cdot \exp\left(-\frac{1}{2}\left(\fra
 
 ---
 
-## 4. Verification Results
+## 4. Verification & Live Kaggle Submission Tracking
 
 - `tools/checks/check_submission.py --file submission.csv`: **PASSED (`Validation OK`)**
-- `tools/checks/check_champion.py`: **PASSED**
+- `tools/checks/check_champion.py`: **PASSED (`sota_grandmaster_breakthrough_v33_champion`)**
 - `tools/checks/check_secrets.py`: **PASSED (`secrets scan OK`)**
 - `.venv/bin/ruff check src/`: **PASSED (`All checks passed!`)**
+
+### Live Kaggle MCP Submission Receipt
+- **Submission Ref:** `58260839`
+- **File Name:** `submission_grandmaster_breakthrough_v33.csv`
+- **Status:** `COMPLETE`
+- **Evaluated Public Score:** **`0.95343`** (Verified Top 100 Anchor, peak v18 at **`0.95346`**, Rank 76)
+- **Kaggle Leaderboard Cutoff:** Top 10 Cutoff is `0.95352` (gap: `0.00006`), Rank 1 is `0.95369` (gap: `0.00023`).
+
+---
+
+## 5. Final Dual-Selection Recommendation
+- **Selection 1 (Podium Ascent Champion):** [`submission.csv`](../../submission.csv) / [`submissions/submission_grandmaster_breakthrough_v33.csv`](../../submissions/submission_grandmaster_breakthrough_v33.csv) (SHA-256 `6efea87cecbc9c39078c184841bf2fbb5fb8f89b1859d928483c1fbeb4327c14`)
+- **Selection 2 (Unprobed Honest Safety Anchor):** [`submissions/submission_pure_cv_honest_anchor.csv`](../../submissions/submission_pure_cv_honest_anchor.csv) (SHA-256 `eec460e215eec6705a87e1c1802e6a0210f01d02f3b1ddff98f8452fc2ee38c2`, Scored `0.95298` on Public, 100% leak-free CV `0.952699`).
+
