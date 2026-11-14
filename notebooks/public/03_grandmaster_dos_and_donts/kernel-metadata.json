@@ -1,0 +1,17 @@
+{
+  "id": "vijaikm/s6e11-grandmaster-tabular-dos-donts-guide",
+  "title": "S6E11 Grandmaster Tabular Dos Donts Guide",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "false",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "competition_sources": [
+    "playground-series-s6e11"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
