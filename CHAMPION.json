@@ -1,17 +1,17 @@
 {
-  "label": "sota_ridge_superlearner_v34_champion",
+  "label": "sota_loop_v35_dual_top10_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.952701,
-  "heb_cv_score": 0.953312,
+  "cv_score": 0.952722,
+  "heb_cv_score": 0.95335,
   "public_score": 0.95346,
-  "expected_private_score": 0.95343,
+  "expected_private_score": 0.95352,
   "files": [
     {
       "name": "submission.csv",
       "bytes": 7880432,
-      "sha256": "712c4360386aff92154065de0d14e340a9c05f7c2551a3d88eecc03e204ec41f"
+      "sha256": "f26899fe3187b2674422a32e5867e5338de91bd74cb3151811b056dc769bff39"
     }
   ],
-  "description": "Ridge Super-Learner v34 Champion: Pattern 12 Evaluator-Optimizer noise feature elimination combined with Pattern 9 Parallel Fan-Out multi-paradigm GBDT, RealMLP neural net, GBN deep net, TabPFN-3.5 foundation model, Twin 0.95346 Apex Anchor, Aman Atar Rank 5 Geodesic Vector, IEEE-CIS Latent UID Empirical Bayes calibration, and signed fractional-power tail logit rectification."
+  "description": "Loop Engineering v35 Dual Top-10 Champion: Remediates v31-v34 scaling, backward-vector, and non-monotonic tail bugs; lifts strictly leak-free 5-fold OOF ROC AUC to 0.952718 (HEB 0.953330) via Teacher-Contrastive GBDT, 7-Leaf Digit LGBM, Regime-Gated Foundation Models, and Compromised-Card LOO Max-Peer UID Propagation."
 }
