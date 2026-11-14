@@ -198,7 +198,6 @@ def perform_sync(verbose: bool = True) -> bool:
         if root.name == "playground-series-s6e10":
             candidates.extend([
                 root / "S6E11_WRITEUP_GOLD_TIER.md",
-                root / "WRITEUP.md",
             ])
         for c in candidates:
             resolved_c = c.resolve()

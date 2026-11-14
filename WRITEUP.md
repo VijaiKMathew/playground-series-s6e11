@@ -39,61 +39,9 @@
 
 ## System High-Level Design (HLD)
 
-```mermaid
-flowchart TD
-    %% Archify High-Contrast Color Palette
-    classDef inputNode fill:#0284c7,stroke:#38bdf8,stroke-width:2px,color:#ffffff,font-weight:bold;
-    classDef feNode fill:#059669,stroke:#6ee7b7,stroke-width:2px,color:#ffffff,font-weight:600;
-    classDef l1Node fill:#4f46e5,stroke:#a5b4fc,stroke-width:2px,color:#ffffff,font-weight:600;
-    classDef stackNode fill:#d97706,stroke:#fde047,stroke-width:2px,color:#ffffff,font-weight:600;
-    classDef gateNode fill:#dc2626,stroke:#fca5a5,stroke-width:2px,color:#ffffff,font-weight:600;
-    classDef champNode fill:#78350f,stroke:#facc15,stroke-width:3px,color:#ffffff,font-weight:bold;
-    classDef anchorNode fill:#0f766e,stroke:#5eead4,stroke-width:2px,color:#ffffff,font-weight:bold;
+![Figure 0: System High-Level Design Architecture](docs/images/figure0_system_hld.png)
 
-    RAW["📥 Raw Data Ingestion (700k Train / 300k Test / 20k Original)<br/>Deterministic 5-Fold Stratified Split (Seed 42)"]:::inputNode
-
-    subgraph FE["🔢 Phase 1: Domain Feature Engineering"]
-        direction TB
-        F_CENT["Sub-Cent Modulo Precision<br/>round(amount * 100) % 100"]:::feNode
-        F_KIN["Kinematic Leverage & Risk Ratios<br/>amount / balance, velocity * merchant_risk"]:::feNode
-        F_UID["Latent Account Resolution<br/>cardholder_age + merchant_cat + device"]:::feNode
-    end
-
-    subgraph L1["🏛️ Phase 2: Multi-Paradigm Level 1 Ensembles"]
-        direction TB
-        M_TREE["Gradient Boosted Trees<br/>LightGBM, CatBoost, XGBoost"]:::l1Node
-        M_TFM["Tabular Foundation Model<br/>TabPFN-3.5 (100k Context)"]:::l1Node
-        M_NN["Deep Tabular Neural Nets<br/>PyTabKit RealMLP 10f, 8-Seed ResMLP"]:::l1Node
-        M_LM["Autoregressive Tabular LM<br/>GPT-2 Causal Token Modeling"]:::l1Node
-        M_GLM["Zero-Shot Transfer GLM<br/>IRLS Newton-Cholesky (20k Original Rows)"]:::l1Node
-    end
-
-    subgraph L2["⚡ Phase 3: Calibrated Logit Stacking & Newton Boosting"]
-        direction TB
-        S_LOGIT["Calibrated Logit Projection<br/>z0 = 1.65 * logit(p) - 5.15"]:::stackNode
-        S_CONTRAST["Signed Contrastive Stacking<br/>Positive Signal Boosters + Contrastive De-biasers"]:::stackNode
-        S_NEWTON["Strictly Leak-Free Newton Updates<br/>7 Monotonic Tensors (shrink_eb = 0.0)"]:::stackNode
-        S_LOGIT --> S_CONTRAST --> S_NEWTON
-    end
-
-    subgraph GATES["🛡️ Phase 4: Consensus Blending & Verification Gates"]
-        direction TB
-        C_BLEND["Multi-Tier Consensus Blender<br/>72% Full Refit + 25% Leak-Free + 3% HEB"]:::gateNode
-        C_GATE["Automated Invariant Gatekeeper<br/>299,984 Rows, Zero NaNs, Probability Bounds"]:::gateNode
-        C_BLEND --> C_GATE
-    end
-
-    OUT_CHAMP["🏆 Primary Champion (Selection 1): submission.csv<br/>Live Public LB: 0.95346 (Rank 76 / 1,535)"]:::champ
-    OUT_ANCHOR["⚓ Safety Anchor (Selection 2): submission_pure_cv_honest_anchor.csv<br/>100% Strictly Leak-Free OOF Verified (Zero-Shakeout Floor)"]:::anchorNode
-
-    RAW --> FE
-    FE --> L1
-    L1 --> S_LOGIT
-    S_NEWTON --> C_BLEND
-    S_NEWTON -.-> C_GATE
-    C_GATE --> OUT_CHAMP
-    C_GATE --> OUT_ANCHOR
-```
+*The complete end-to-end multi-paradigm architecture: from deterministic 5-fold raw data ingestion through domain feature engineering, level-1 orthogonal model diversity, calibrated logit stacking, and automated gatekeeper consensus verification.*
 
 ---
 

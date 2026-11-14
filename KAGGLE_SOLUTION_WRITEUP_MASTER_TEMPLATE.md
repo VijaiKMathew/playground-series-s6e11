@@ -45,63 +45,19 @@
 
 ---
 
+## 🎨 Kaggle Forum Formatting & Visual Presentation Rules
+1. **Never use raw Mermaid blocks in Kaggle Writeups:** Kaggle's forum parser does not render client-side Mermaid; it prints raw code blocks. Always generate and embed a clean rendered 16:9 PNG diagram (`docs/images/figure0_system_hld.png`).
+2. **Avoid wide ASCII box art (+---+):** Mobile and responsive Kaggle forum views wrap characters across lines, breaking box diagrams. Use structured Markdown subheaders (`### Stage X: ...`) and high-level pipeline flow spans (`[Stage 1] -> [Stage 2] ...`), supported by an embedded figure.
+3. **Table Formatting:** Keep table cells clean plain text. Do not use backticks or HTML break tags inside cells to prevent parser table collapse.
+4. **16:9 Image Aspect Ratio:** All publication figures and media gallery images should adhere to 16:9 (e.g. 1920x1080) with safe margins so Kaggle's image crop modal does not chop labels or axes.
+
+---
+
 ## System High-Level Design (HLD)
 
-```mermaid
-flowchart TD
-    %% Archify High-Contrast Color Palette
-    classDef inputNode fill:#0284c7,stroke:#38bdf8,stroke-width:2px,color:#ffffff,font-weight:bold;
-    classDef feNode fill:#059669,stroke:#6ee7b7,stroke-width:2px,color:#ffffff,font-weight:600;
-    classDef l1Node fill:#4f46e5,stroke:#a5b4fc,stroke-width:2px,color:#ffffff,font-weight:600;
-    classDef stackNode fill:#d97706,stroke:#fde047,stroke-width:2px,color:#ffffff,font-weight:600;
-    classDef gateNode fill:#dc2626,stroke:#fca5a5,stroke-width:2px,color:#ffffff,font-weight:600;
-    classDef champNode fill:#78350f,stroke:#facc15,stroke-width:3px,color:#ffffff,font-weight:bold;
-    classDef anchorNode fill:#0f766e,stroke:#5eead4,stroke-width:2px,color:#ffffff,font-weight:bold;
+![Figure 0: System High-Level Design Architecture](docs/images/figure0_system_hld.png)
 
-    RAW["📥 Raw Data Ingestion (Train / Test / External Data)<br/>Deterministic Stratified K-Fold Split (Seed 42)"]:::inputNode
-
-    subgraph FE["🔢 Phase 1: Domain Feature Engineering"]
-        direction TB
-        F_GRAN["Domain Granularity Features<br/>(modulo precision, integer floors)"]:::feNode
-        F_KIN["Kinematic Leverage & Risk Ratios<br/>(overdraft leverage, velocity multipliers)"]:::feNode
-        F_UID["Latent Entity Resolution<br/>(composite client/account groupings)"]:::feNode
-    end
-
-    subgraph L1["🏛️ Phase 2: Multi-Paradigm Level 1 Ensembles"]
-        direction TB
-        M_TREE["Gradient Boosted Trees<br/>LightGBM, CatBoost, XGBoost"]:::l1Node
-        M_TFM["Tabular Foundation Models<br/>In-Context Prior Transformers"]:::l1Node
-        M_NN["Deep Tabular Neural Nets<br/>Quantile-Normal MLPs, ResNets"]:::l1Node
-        M_LM["Causal / Autoregressive LMs<br/>Serialized Tabular Token Models"]:::l1Node
-        M_GLM["Zero-Shot Transfer Models<br/>GLMs Trained Strictly on External Data"]:::l1Node
-    end
-
-    subgraph L2["⚡ Phase 3: Calibrated Logit Stacking & Boosting"]
-        direction TB
-        S_LOGIT["Calibrated Logit Projection<br/>z = ln(p / (1 - p))"]:::stackNode
-        S_CONTRAST["Signed Contrastive Stacking<br/>Positive Signal Boosters + Contrastive De-biasers"]:::stackNode
-        S_NEWTON["Strictly Leak-Free Interaction Boosting<br/>(shrink_eb = 0.0 inside folds)"]:::stackNode
-        S_LOGIT --> S_CONTRAST --> S_NEWTON
-    end
-
-    subgraph GATES["🛡️ Phase 4: Consensus Blending & Verification Gates"]
-        direction TB
-        C_BLEND["Multi-Tier Consensus Blender<br/>(Full Refit + Leak-Free Loop + Detail)"]:::gateNode
-        C_GATE["Automated Invariant Gatekeeper<br/>Schema Checks, Zero NaNs, Probability Bounds"]:::gateNode
-        C_BLEND --> C_GATE
-    end
-
-    OUT_CHAMP["🏆 Primary Champion (Selection 1)<br/>Peak Public Leaderboard Standing"]:::champ
-    OUT_ANCHOR["⚓ Safety Anchor (Selection 2)<br/>100% Strictly Leak-Free OOF Verified (Zero-Shakeout Floor)"]:::anchorNode
-
-    RAW --> FE
-    FE --> L1
-    L1 --> S_LOGIT
-    S_NEWTON --> C_BLEND
-    S_NEWTON -.-> C_GATE
-    C_GATE --> OUT_CHAMP
-    C_GATE --> OUT_ANCHOR
-```
+*The complete end-to-end multi-paradigm architecture: from deterministic 5-fold raw data ingestion through domain feature engineering, level-1 orthogonal model diversity, calibrated logit stacking, and automated gatekeeper consensus verification.*
 
 ---
 
