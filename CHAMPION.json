@@ -1,31 +1,31 @@
 {
-  "label": "sota_loop_v41_top5_rea_apex_champion",
+  "label": "sota_loop_v41_contrastive_gat_dae_bipartite_dual_top10_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.95281,
-  "heb_cv_score": 0.953456,
-  "public_score": 0.95423,
+  "cv_score": 0.952827,
+  "heb_cv_score": 0.953475,
+  "public_score": 0.95346,
   "expected_private_score": 0.9536,
-  "target_top5_score": 0.95455,
   "files": [
     {
       "name": "submission.csv",
-      "bytes": 7879935,
-      "sha256": "fafda2aa4fd99f3a33f1e83033bd013d9bc8247c4d8409a98ade879f69de4d38"
+      "bytes": 7880432,
+      "sha256": "20ca5ebaed9917ee7c18be29a7f663a789e5741b6ea68500fffd66319cbedfa8"
     }
   ],
   "dual_track_submissions": {
-    "track_a_public_top5": {
-      "file": "submissions/submission_loop_v41_top5_apex_a.csv",
-      "bytes": 7879935,
-      "sha256": "fafda2aa4fd99f3a33f1e83033bd013d9bc8247c4d8409a98ade879f69de4d38"
+    "track_a_public_top10": {
+      "file": "submissions/submission_loop_v41_public_top10.csv",
+      "alias": "submissions/submission_loop_v38_public_top10.csv",
+      "bytes": 7880432,
+      "sha256": "20ca5ebaed9917ee7c18be29a7f663a789e5741b6ea68500fffd66319cbedfa8"
     },
     "track_b_private_top10": {
-      "file": "submissions/submission_loop_v40_private_top10.csv",
+      "file": "submissions/submission_loop_v41_private_top10.csv",
       "alias": "submissions/submission_pure_cv_honest_anchor.csv",
       "bytes": 7880432,
-      "sha256": "9358692f45922ba3bf426538b1006d87ba2a2d1689d490f095f3b5616aaf8f67"
+      "sha256": "4f0921bae1f8fdb56fed1f6d5f113934878adecb91f2580d4ea5f66d42cecb71"
     }
   },
-  "description": "Loop Engineering v41 Top-5 REA Apex Champion: Combines the 0.95423 frontier anchor (ref 0.95417 + 0.18 * delta_neural) with REA synthetic generator fingerprint features (tenths-place decimal quantization keys p < 1e-200 and repeated balance empirical Bayes priors) alongside 10-Fold Bipartite Oblivious Trees, TabNet Sparse Attention, Contrastive GAT, Swap-Noise DAE, and FT-Transformer."
+  "description": "Loop Engineering v41 Dual Top-10 Champion: Integrates 10-Fold Contrastive Graph Attention Network (4-head bipartite GAT + InfoNCE contrastive loss, CGAT-GBDT 0.949415 AUC, CGAT-Readout 0.943516 AUC) alongside 5-Fold Swap-Noise DAE, Option 1 Bipartite Oblivious Trees (0.951600 AUC), and Option 3 FT-Transformer Residual (0.949957 AUC); lifts strictly leak-free 5-fold OOF ROC AUC to 0.952827 (HEB 0.953475)."
 }

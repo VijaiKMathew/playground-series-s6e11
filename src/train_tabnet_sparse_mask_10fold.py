@@ -30,8 +30,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
+from torch import nn
 
 from loop_top10_dual_engine import (
     bipartite_2hop_propagation,
@@ -328,7 +328,7 @@ def extract_mask_statistics(masks: np.ndarray) -> np.ndarray:
     [2] Kinematic feature attention share (first 14 continuous features)
     [3] Composite UID feature attention share (features 14..32)
     """
-    N = masks.shape[0]
+    masks.shape[0]
     zero_ratio = np.mean(masks < 1e-4, axis=(1, 2))
     divergence = np.mean(np.abs(masks[:, 0, :] - masks[:, 1, :]), axis=1)
     kinematic_share = np.sum(masks[:, :, :14], axis=(1, 2)) / (np.sum(masks, axis=(1, 2)) + 1e-6)
@@ -512,7 +512,7 @@ def run_tabnet_10fold() -> dict:
         stats_te = extract_mask_statistics(M_te_fold)
 
         H_val = np.hstack([np.ones((len(D_val), 1), dtype=np.float64), D_val.astype(np.float64), stats_val.astype(np.float64)])
-        H_tr = np.hstack([np.ones((len(D_tr), 1), dtype=np.float64), D_tr.astype(np.float64), stats_tr.astype(np.float64)])
+        np.hstack([np.ones((len(D_tr), 1), dtype=np.float64), D_tr.astype(np.float64), stats_tr.astype(np.float64)])
         H_te = np.hstack([np.ones((len(D_te_fold), 1), dtype=np.float64), D_te_fold.astype(np.float64), stats_te.astype(np.float64)])
 
         # Readout calibration

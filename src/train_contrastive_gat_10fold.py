@@ -452,10 +452,10 @@ def run_contrastive_gat_10fold() -> dict:
 
     # Build Cardholder <-> Merchant Bipartite Graph Nodes
     c_card = pd.factorize(full_df["card_type"].astype(str))[0].astype(np.int64)
-    c_cvv = pd.factorize(full_df["cvv_retry_count"].values)[0].astype(np.int64)
+    pd.factorize(full_df["cvv_retry_count"].values)[0].astype(np.int64)
     c_age = pd.factorize(full_df["customer_age"].values)[0].astype(np.int64)
     c_cag = pd.factorize(full_df["card_age_months"].values)[0].astype(np.int64)
-    c_bal_mod = pd.factorize((np.round(full_df["account_balance_usd"].values * 100) % 100).astype(np.int64))[0].astype(np.int64)
+    pd.factorize((np.round(full_df["account_balance_usd"].values * 100) % 100).astype(np.int64))[0].astype(np.int64)
     c_dsp = pd.factorize(full_df["prior_disputes"].values)[0].astype(np.int64)
     c_dev = pd.factorize(full_df["device_type"].astype(str))[0].astype(np.int64)
     c_chn = pd.factorize(full_df["channel"].astype(str))[0].astype(np.int64)
@@ -551,7 +551,7 @@ def run_contrastive_gat_10fold() -> dict:
         cgat = ContrastiveBipartiteGAT(d_in=X_edge_raw.shape[1], n_heads=4, d_head=8, d_proj=16, seed=700 + f10)
         cgat.fit(V_tr, y[trn_m], init_glm_tr[trn_m], n_epochs=2, batch_size=1024, con_sub_bs=256, lr_max=0.0025, lam_con=0.12)
 
-        tr_pred, Z_tr, S_tr = cgat.encode_and_predict(V_tr, init_glm_tr[trn_m])
+        _tr_pred, Z_tr, S_tr = cgat.encode_and_predict(V_tr, init_glm_tr[trn_m])
         val_pred, Z_val, S_val = cgat.encode_and_predict(V_val, init_glm_tr[val_m])
         te_pred, Z_te, S_te = cgat.encode_and_predict(V_te, init_glm_te)
 

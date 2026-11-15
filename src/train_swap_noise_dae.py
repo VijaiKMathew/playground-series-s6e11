@@ -356,7 +356,7 @@ def run_swap_noise_dae() -> dict:
     flg_mat = full_df[FLAGS].values.astype(np.float32)
     oh_cats = pd.get_dummies(full_df[CATS].astype(str), dtype=np.float32).values
 
-    idx_kin = list(range(0, 15))
+    idx_kin = list(range(15))
     idx_subcent = [15, 16]
     idx_bip = list(range(17, 24))
     idx_sec = [7, 10] + list(range(24, 30))
