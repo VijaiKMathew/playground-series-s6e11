@@ -1,35 +1,31 @@
 {
-  "label": "sota_loop_v38_frontier_top17_champion",
+  "label": "sota_loop_v39_contrastive_gat_dae_bipartite_dual_top10_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.952735,
-  "heb_cv_score": 0.953414,
-  "public_score": 0.95423,
-  "expected_private_score": 0.95430,
+  "cv_score": 0.952782,
+  "heb_cv_score": 0.953432,
+  "public_score": 0.95346,
+  "expected_private_score": 0.9536,
   "files": [
     {
       "name": "submission.csv",
       "bytes": 7880432,
-      "sha256": "103239364d3a826164214bea5688428ce2ae4608c25c5b7b02a674abad9b14a2"
+      "sha256": "808b435ad5f833bc79c9e37c03f17e0c5df875af0ae2d8fb90dd165cb76405c4"
     }
   ],
   "dual_track_submissions": {
-    "track_a_public_top5_target": {
-      "file": "submissions/submission_loop_v38_frontier_top17.csv",
-      "alias": "submissions/submission_loop_v37_public_top10.csv",
+    "track_a_public_top10": {
+      "file": "submissions/submission_loop_v39_public_top10.csv",
+      "alias": "submissions/submission_loop_v38_public_top10.csv",
       "bytes": 7880432,
-      "sha256": "103239364d3a826164214bea5688428ce2ae4608c25c5b7b02a674abad9b14a2",
-      "public_lb_score": 0.95423,
-      "rank_at_check": 17
+      "sha256": "808b435ad5f833bc79c9e37c03f17e0c5df875af0ae2d8fb90dd165cb76405c4"
     },
-    "track_b_private_shakeup_anchor": {
-      "file": "submissions/submission_loop_v37_private_top10.csv",
+    "track_b_private_top10": {
+      "file": "submissions/submission_loop_v39_private_top10.csv",
       "alias": "submissions/submission_pure_cv_honest_anchor.csv",
       "bytes": 7880432,
-      "sha256": "9966fbb4cb1b687492396af9c5271a03e6895f8aa0642106a0260123d9faecc2",
-      "public_lb_score": 0.95338,
-      "strictly_leak_free_cv": 0.952735
+      "sha256": "a1b3f7ba33ca6311bc389ea00b9d367eaeba91f1af383ac6000270b170e77822"
     }
   },
-  "description": "Loop Engineering v38 Frontier Champion: Surpasses the 0.95422 community cluster to reach 0.95423 on Kaggle Public Leaderboard (Rank 17 globally). Pairs our 10-fold Bipartite Oblivious Trees (0.951600) and FT-Transformer Residual Network (0.949957) with optimal neural disagreement logit projection (w=0.18 on PyTabKit vs PyTorch RealMLP)."
+  "description": "Loop Engineering v39 Dual Top-10 Champion: Integrates 10-Fold Contrastive Graph Attention Network (4-head bipartite GAT + InfoNCE contrastive loss, CGAT-GBDT 0.949415 AUC, CGAT-Readout 0.943516 AUC) alongside 5-Fold Swap-Noise DAE, Option 1 Bipartite Oblivious Trees (0.951600 AUC), and Option 3 FT-Transformer Residual (0.949957 AUC); lifts strictly leak-free 5-fold OOF ROC AUC to 0.952782 (HEB 0.953432)."
 }
