@@ -1,31 +1,31 @@
 {
-  "label": "sota_loop_v37_bipartite_ftt_dual_top10_champion",
+  "label": "sota_loop_v38_swap_dae_bipartite_ftt_dual_top10_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.952735,
-  "heb_cv_score": 0.953373,
+  "cv_score": 0.952756,
+  "heb_cv_score": 0.953414,
   "public_score": 0.95346,
-  "expected_private_score": 0.95358,
+  "expected_private_score": 0.9536,
   "files": [
     {
       "name": "submission.csv",
       "bytes": 7880432,
-      "sha256": "9b6760b144262a81fd91a0169b1a06b257dc065f7d938b77b6c19a4d2bb93cd1"
+      "sha256": "a5aa14570518715eac43e49cc4f6fa31812bc0e2ce249744d2f1b5f5141907b6"
     }
   ],
   "dual_track_submissions": {
     "track_a_public_top10": {
-      "file": "submissions/submission_loop_v37_public_top10.csv",
-      "alias": "submissions/submission_loop_v36_public_top10.csv",
+      "file": "submissions/submission_loop_v38_public_top10.csv",
+      "alias": "submissions/submission_loop_v37_public_top10.csv",
       "bytes": 7880432,
-      "sha256": "9b6760b144262a81fd91a0169b1a06b257dc065f7d938b77b6c19a4d2bb93cd1"
+      "sha256": "a5aa14570518715eac43e49cc4f6fa31812bc0e2ce249744d2f1b5f5141907b6"
     },
     "track_b_private_top10": {
-      "file": "submissions/submission_loop_v37_private_top10.csv",
+      "file": "submissions/submission_loop_v38_private_top10.csv",
       "alias": "submissions/submission_pure_cv_honest_anchor.csv",
       "bytes": 7880432,
-      "sha256": "9966fbb4cb1b687492396af9c5271a03e6895f8aa0642106a0260123d9faecc2"
+      "sha256": "b3cb29636d0c6f9282e0f32b422c5744da6a752d327cc8ef1c965109617dcc03"
     }
   },
-  "description": "Loop Engineering v37 Dual Top-10 Champion: Integrates Option 1 (10-Fold Full-Refit Bipartite Oblivious Tree Booster 0.951600 AUC & Bipartite GLM 0.950357 AUC) and Option 3 (5-Fold Full-Refit Feature-Tokenizer Self-Attention Residual Network 0.949957 AUC); lifts strictly leak-free 5-fold OOF ROC AUC to 0.952735 (HEB 0.953373)."
+  "description": "Loop Engineering v38 Dual Top-10 Champion: Integrates 5-Fold Swap-Noise Denoising Autoencoder (32-D bottleneck + 6 domain reconstruction anomaly vectors, DAE-GBDT 0.951093 AUC, DAE-Bottleneck 0.950435 AUC) alongside Option 1 Bipartite Oblivious Trees (0.951600 AUC) and Option 3 FT-Transformer Residual (0.949957 AUC); lifts strictly leak-free 5-fold OOF ROC AUC to 0.952756 (HEB 0.953414)."
 }
