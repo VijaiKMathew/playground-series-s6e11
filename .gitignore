@@ -33,3 +33,4 @@ htmlcov/
 .idea/
 .vscode/
 .claude/
+.worktrees/
