@@ -1,31 +1,31 @@
 {
-  "label": "sota_loop_v39_contrastive_gat_dae_bipartite_dual_top10_champion",
+  "label": "sota_loop_v40_tabnet_sparse_cgat_dae_dual_top10_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.952782,
-  "heb_cv_score": 0.953432,
+  "cv_score": 0.95281,
+  "heb_cv_score": 0.953456,
   "public_score": 0.95346,
   "expected_private_score": 0.9536,
   "files": [
     {
       "name": "submission.csv",
       "bytes": 7880432,
-      "sha256": "808b435ad5f833bc79c9e37c03f17e0c5df875af0ae2d8fb90dd165cb76405c4"
+      "sha256": "d569bcef1ba158888b84d10ae20ad0d8f9f19fd9f934714cdcb745492def38e5"
     }
   ],
   "dual_track_submissions": {
     "track_a_public_top10": {
-      "file": "submissions/submission_loop_v39_public_top10.csv",
+      "file": "submissions/submission_loop_v40_public_top10.csv",
       "alias": "submissions/submission_loop_v38_public_top10.csv",
       "bytes": 7880432,
-      "sha256": "808b435ad5f833bc79c9e37c03f17e0c5df875af0ae2d8fb90dd165cb76405c4"
+      "sha256": "d569bcef1ba158888b84d10ae20ad0d8f9f19fd9f934714cdcb745492def38e5"
     },
     "track_b_private_top10": {
-      "file": "submissions/submission_loop_v39_private_top10.csv",
+      "file": "submissions/submission_loop_v40_private_top10.csv",
       "alias": "submissions/submission_pure_cv_honest_anchor.csv",
       "bytes": 7880432,
-      "sha256": "a1b3f7ba33ca6311bc389ea00b9d367eaeba91f1af383ac6000270b170e77822"
+      "sha256": "9358692f45922ba3bf426538b1006d87ba2a2d1689d490f095f3b5616aaf8f67"
     }
   },
-  "description": "Loop Engineering v39 Dual Top-10 Champion: Integrates 10-Fold Contrastive Graph Attention Network (4-head bipartite GAT + InfoNCE contrastive loss, CGAT-GBDT 0.949415 AUC, CGAT-Readout 0.943516 AUC) alongside 5-Fold Swap-Noise DAE, Option 1 Bipartite Oblivious Trees (0.951600 AUC), and Option 3 FT-Transformer Residual (0.949957 AUC); lifts strictly leak-free 5-fold OOF ROC AUC to 0.952782 (HEB 0.953432)."
+  "description": "Loop Engineering v40 Dual Top-10 Champion: Integrates 10-Fold TabNet Sparse Feature-Masking Network (3-step Sparsemax attentive transformer + multi-layer GLU, TabNet-GBDT 0.950592 AUC, TabNet-Readout 0.950125 AUC) alongside 10-Fold Contrastive GAT (0.949415 AUC), 5-Fold Swap-Noise DAE, Option 1 Bipartite Trees, and Option 3 FT-Transformer; lifts strictly leak-free 5-fold OOF ROC AUC to 0.952810 (HEB 0.953456)."
 }

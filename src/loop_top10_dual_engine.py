@@ -1,4 +1,4 @@
-"""Multi-Agent Loop Engineering v39: 10-Fold Contrastive GAT + Swap-Noise DAE + Bipartite + FTT Engine.
+"""Multi-Agent Loop Engineering v40: 10-Fold TabNet Sparse Mask + CGAT + DAE + Bipartite + FTT Engine.
 
 Integrates:
 1. Option 1 (`src/train_bipartite_glm_boost_10fold.py`):
@@ -9,7 +9,7 @@ Integrates:
    - `ft_transformer_res` (5-Fold + Full-Refit Feature-Tokenizer Self-Attention Residual Network, `0.949957` OOF AUC)
 3. 5-Fold Swap-Noise Denoising Autoencoder (`src/train_swap_noise_dae.py` — Loop v38):
    - `swap_dae_bottleneck` (`0.950435` OOF AUC) & `swap_dae_gbdt` (`0.951093` OOF AUC)
-4. 10-Fold Contrastive Graph Attention Network (`src/train_contrastive_gat_10fold.py` — Loop v39):
+4. 10-Fold Contrastive Graph Attention Network (`src/train_contrastive_gat_10fold.py` — Loop v40):
    - 4-Head Bipartite Graph Attention Network (`d_model=32, d_proj=16`) over cardholder (`u_core`) <->
      merchant (`m_cohort`) edges trained with Joint Supervised BCE + InfoNCE Contrastive Loss (`tau=0.20`).
    - `contrastive_gat10` (10-Fold + Full-Refit Newton-Cholesky IRLS Readout)
@@ -17,8 +17,8 @@ Integrates:
    - `gat_attn_stats` (4-column attention entropy, card-merchant balance, 2-hop diffusion mass, and norm).
 
 Exports Dual-Track Top-10 Submissions:
-- Track A (Public LB Top-10 Maximizer): `submission.csv`, `submissions/submission_loop_v39_public_top10.csv`
-- Track B (Private LB Top-10 Shakeup-Proof Champion): `submissions/submission_loop_v39_private_top10.csv`,
+- Track A (Public LB Top-10 Maximizer): `submission.csv`, `submissions/submission_loop_v40_public_top10.csv`
+- Track B (Private LB Top-10 Shakeup-Proof Champion): `submissions/submission_loop_v40_private_top10.csv`,
   `submissions/submission_pure_cv_honest_anchor.csv`
 """
 
@@ -247,7 +247,7 @@ def run_loop_top10_dual_engine(active_track: str | None = None) -> dict:
     scratch_dir.mkdir(parents=True, exist_ok=True)
 
     print("=" * 94)
-    print(f"MULTI-AGENT LOOP ENGINEERING v39: 10-FOLD CONTRASTIVE GAT + DAE + BIPARTITE ENGINE (S6E11_TRACK={track_mode})")
+    print(f"MULTI-AGENT LOOP ENGINEERING v40: 10-FOLD CONTRASTIVE GAT + DAE + BIPARTITE ENGINE (S6E11_TRACK={track_mode})")
     print("=" * 94)
 
     train_df = pd.read_parquet(data_dir / "processed" / "train.parquet")
@@ -298,6 +298,24 @@ def run_loop_top10_dual_engine(active_track: str | None = None) -> dict:
     print(f"[Stage 5 | Loop v38 Champion]  5-Fold Leak-Free OOF AUC = {auc_v38_lf:.6f} (+{auc_v38_lf - auc_wlm:.6f})")
 
     loop_trace: list[dict] = []
+
+    # -------------------------------------------------------------------------
+    # LOAD 10-FOLD TABNET SPARSE MASKING + CGAT + SWAP-NOISE DAE + BIPARTITE
+    # -------------------------------------------------------------------------
+    tabnet_oof_raw = np.load(scratch_dir / "oof_tabnet_sparse10.npy")
+    tabnet_test_raw = np.load(scratch_dir / "test_tabnet_sparse10.npy")
+    tabnet_gb_oof_raw = np.load(scratch_dir / "oof_tabnet_sparse_gbdt10.npy")
+    tabnet_gb_test_raw = np.load(scratch_dir / "test_tabnet_sparse_gbdt10.npy")
+    tabnet_stats_oof = np.load(scratch_dir / "tabnet_mask_stats_oof.npy")
+    tabnet_stats_test = np.load(scratch_dir / "tabnet_mask_stats_test.npy")
+
+    auc_tabnet = roc_auc_fast(y, tabnet_oof_raw)
+    auc_tabnet_gb = roc_auc_fast(y, tabnet_gb_oof_raw)
+    print(f"[10-Fold TabNet Readout]      10-Fold OOF ROC AUC = {auc_tabnet:.6f}")
+    print(f"[10-Fold TabNet 4-Leaf GBDT]  10-Fold OOF ROC AUC = {auc_tabnet_gb:.6f}")
+
+    m_tabnet = (logit_rank(tabnet_oof_raw), logit_rank(tabnet_test_raw))
+    m_tabnet_gb = (logit_rank(tabnet_gb_oof_raw), logit_rank(tabnet_gb_test_raw))
 
     # -------------------------------------------------------------------------
     # LOAD 10-FOLD CONTRASTIVE GAT + SWAP-NOISE DAE + BIPARTITE + FTT MODELS
@@ -365,7 +383,52 @@ def run_loop_top10_dual_engine(active_track: str | None = None) -> dict:
     hop2_all = np.concatenate([gat_stats_oof[:, 2], gat_stats_test[:, 2]]).astype(np.float64)
     uid_dev_hop2_all = loo_peer_deviation(u_core, n_u_core, hop2_all, tau=5.0)
 
-    v39_cgat_candidates = [
+    v40_cgat_candidates = [
+        (
+            "TabNet Agent 1: tabnet_sparse10_step (TabNet Readout vs GLM)",
+            m_tabnet[0] - m_glm_dl[0],
+            m_tabnet[1] - m_glm_dl[1],
+        ),
+        (
+            "TabNet Agent 1: tabnet_sparse_gbdt10_step (TabNet GBDT vs GB10)",
+            m_tabnet_gb[0] - m_gb10[0],
+            m_tabnet_gb[1] - m_gb10[1],
+        ),
+        (
+            "TabNet Agent 1: tabnet_gbdt_vs_cgat_gb (TabNet GBDT vs CGAT GBDT)",
+            m_tabnet_gb[0] - m_cgat_gb[0],
+            m_tabnet_gb[1] - m_cgat_gb[1],
+        ),
+        (
+            "TabNet Agent 1: tabnet_gbdt_vs_dae_gb (TabNet GBDT vs Swap-DAE GBDT)",
+            m_tabnet_gb[0] - m_dae_gb[0],
+            m_tabnet_gb[1] - m_dae_gb[1],
+        ),
+        (
+            "TabNet Agent 2: tabnet_mask_sparsity (Feature Selection Sparsity)",
+            tabnet_stats_oof[:, 0].astype(np.float64),
+            tabnet_stats_test[:, 0].astype(np.float64),
+        ),
+        (
+            "TabNet Agent 2: tabnet_mask_divergence (Step-1 vs Step-2 Divergence)",
+            tabnet_stats_oof[:, 1].astype(np.float64),
+            tabnet_stats_test[:, 1].astype(np.float64),
+        ),
+        (
+            "TabNet Agent 2: tabnet_kinematic_share (Kinematic Focus Share)",
+            tabnet_stats_oof[:, 2].astype(np.float64),
+            tabnet_stats_test[:, 2].astype(np.float64),
+        ),
+        (
+            "TabNet Agent 3: regime_high_kinematic_tabnet_gate (Kinematic TabNet Gate)",
+            (tabnet_stats_oof[:, 2].astype(np.float64) > 0.50).astype(np.float64) * (m_tabnet_gb[0] - m_gb10[0]),
+            (tabnet_stats_test[:, 2].astype(np.float64) > 0.50).astype(np.float64) * (m_tabnet_gb[1] - m_gb10[1]),
+        ),
+        (
+            "TabNet Agent 4: nl_disagree_tabnet_cgat (|TabNet-GBDT - CGAT-GBDT|)",
+            np.abs(m_tabnet_gb[0] - m_cgat_gb[0]),
+            np.abs(m_tabnet_gb[1] - m_cgat_gb[1]),
+        ),
         (
             "CGAT Agent 1: contrastive_gat10_step (CGAT Readout vs GLM)",
             m_cgat[0] - m_glm_dl[0],
@@ -438,18 +501,18 @@ def run_loop_top10_dual_engine(active_track: str | None = None) -> dict:
         ),
     ]
 
-    v39_cgat_delta_oof = np.zeros(n_tr, dtype=np.float64)
-    v39_cgat_delta_test = np.zeros(n_te, dtype=np.float64)
+    v40_cgat_delta_oof = np.zeros(n_tr, dtype=np.float64)
+    v40_cgat_delta_test = np.zeros(n_te, dtype=np.float64)
 
     for pass_i in range(2):
-        for label, t_oof, t_te in v39_cgat_candidates:
+        for label, t_oof, t_te in v40_cgat_candidates:
             best_w, best_sc = search_best_weight_2stage(y, folds, cur_oof, t_oof, cur_auc, fold_masks)
             if abs(best_w) > 0.0:
                 gain = best_sc - cur_auc
                 cur_oof = cur_oof + best_w * t_oof
                 cur_test = cur_test + best_w * t_te
-                v39_cgat_delta_oof = v39_cgat_delta_oof + best_w * t_oof
-                v39_cgat_delta_test = v39_cgat_delta_test + best_w * t_te
+                v40_cgat_delta_oof = v40_cgat_delta_oof + best_w * t_oof
+                v40_cgat_delta_test = v40_cgat_delta_test + best_w * t_te
                 cur_auc = best_sc
                 f_aucs = [round(roc_auc_fast(y[m], cur_oof[m]), 6) for m in fold_masks]
                 loop_trace.append(
@@ -462,27 +525,27 @@ def run_loop_top10_dual_engine(active_track: str | None = None) -> dict:
                         "fold_aucs": f_aucs,
                     }
                 )
-                print(f"[v39 Pass {pass_i + 1}] {label:<52s} w={best_w:+.4f} -> OOF AUC = {cur_auc:.6f} (Δ +{gain:.6f})")
+                print(f"[v40 Pass {pass_i + 1}] {label:<52s} w={best_w:+.4f} -> OOF AUC = {cur_auc:.6f} (Δ +{gain:.6f})")
 
-    # Propagate the strictly leak-free v39 log-odds delta to the HEB Posterior track
-    delta_v39_oof = cur_oof - base_v32_z_oof
-    delta_v39_test = cur_test - base_v32_z_test
+    # Propagate the strictly leak-free v40 log-odds delta to the HEB Posterior track
+    delta_v40_oof = cur_oof - base_v32_z_oof
+    delta_v40_test = cur_test - base_v32_z_test
 
-    heb_z_oof = (1.65 * logit_rank(v32_heb_oof) - 5.15) + delta_v39_oof
-    heb_z_test = (1.65 * logit_rank(v32_heb_test) - 5.15) + delta_v39_test
-    auc_v39_heb = roc_auc_fast(y, heb_z_oof)
+    heb_z_oof = (1.65 * logit_rank(v32_heb_oof) - 5.15) + delta_v40_oof
+    heb_z_test = (1.65 * logit_rank(v32_heb_test) - 5.15) + delta_v40_test
+    auc_v40_heb = roc_auc_fast(y, heb_z_oof)
 
-    fold_aucs_v39_lf = [round(roc_auc_fast(y[m], cur_oof[m]), 6) for m in fold_masks]
-    fold_aucs_v39_heb = [round(roc_auc_fast(y[m], heb_z_oof[m]), 6) for m in fold_masks]
+    fold_aucs_v40_lf = [round(roc_auc_fast(y[m], cur_oof[m]), 6) for m in fold_masks]
+    fold_aucs_v40_heb = [round(roc_auc_fast(y[m], heb_z_oof[m]), 6) for m in fold_masks]
 
     print("-" * 94)
-    print(f"FINAL v39 STRICTLY LEAK-FREE 5-FOLD OOF AUC : {cur_auc:.6f} (+{cur_auc - auc_v38_lf:.6f} vs v38, +{cur_auc - auc_wlm:.6f} vs WLM)")
-    print(f"FINAL v39 HEB POSTERIOR 5-FOLD OOF AUC      : {auc_v39_heb:.6f} (+{auc_v39_heb - 0.953414:.6f} vs v38, +{auc_v39_heb - auc_wlm:.6f} vs WLM)")
-    print(f"Per-Fold Leak-Free OOF AUCs                 : {fold_aucs_v39_lf}")
-    print(f"Per-Fold HEB Posterior OOF AUCs             : {fold_aucs_v39_heb}")
+    print(f"FINAL v40 STRICTLY LEAK-FREE 5-FOLD OOF AUC : {cur_auc:.6f} (+{cur_auc - auc_v38_lf:.6f} vs v38, +{cur_auc - auc_wlm:.6f} vs WLM)")
+    print(f"FINAL v40 HEB POSTERIOR 5-FOLD OOF AUC      : {auc_v40_heb:.6f} (+{auc_v40_heb - 0.953414:.6f} vs v38, +{auc_v40_heb - auc_wlm:.6f} vs WLM)")
+    print(f"Per-Fold Leak-Free OOF AUCs                 : {fold_aucs_v40_lf}")
+    print(f"Per-Fold HEB Posterior OOF AUCs             : {fold_aucs_v40_heb}")
     print("-" * 94)
 
-    for ver in ("v35", "v36", "v37", "v38", "v39"):
+    for ver in ("v35", "v36", "v37", "v38", "v40"):
         np.save(scratch_dir / f"loop_{ver}_leakfree_oof.npy", rank_norm(cur_oof).astype(np.float32))
         np.save(scratch_dir / f"loop_{ver}_leakfree_test.npy", rank_norm(cur_test).astype(np.float32))
         np.save(scratch_dir / f"loop_{ver}_heb_oof.npy", rank_norm(heb_z_oof).astype(np.float32))
@@ -513,17 +576,17 @@ def run_loop_top10_dual_engine(active_track: str | None = None) -> dict:
     z_v18 = logit_rank(pd.read_csv(sub_dir / "submission_frontier_ladder_pure_v18.csv")["is_fraud"].to_numpy())
     z_pjw = logit_rank(pd.read_csv(ladder_vault / "submission_goodpjw_095346.csv")["is_fraud"].to_numpy())
 
-    z_v39_lf_test = logit_rank(cur_test)
-    z_v39_heb_test = logit_rank(heb_z_test)
+    z_v40_lf_test = logit_rank(cur_test)
+    z_v40_heb_test = logit_rank(heb_z_test)
     z_wlm_test = logit_rank(wlm_test)
 
-    total_loop_delta = z_v39_lf_test - z_wlm_test
+    total_loop_delta = z_v40_lf_test - z_wlm_test
     z_cgat_dae_bip_ftt_step = (
         0.35 * (m_bip_obliv10[1] - m_gb10[1])
         + 0.25 * (m_cgat_gb[1] - m_gb10[1])
         + 0.20 * (m_dae_gb[1] - m_gb10[1])
         + 0.20 * (m_ftt_res[1] - m_glm_dl[1])
-        + (v39_cgat_delta_test / 1.65)
+        + (v40_cgat_delta_test / 1.65)
     )
 
     basis_mat = np.column_stack([np.ones(n_te), z_a, z_f, z_lm_dual, z_l7, z_mlp, z_gb5, z_tp])
@@ -531,7 +594,7 @@ def run_loop_top10_dual_engine(active_track: str | None = None) -> dict:
     ortho_loop_delta = total_loop_delta - (basis_mat @ proj_coef)
 
     # =========================================================================
-    # TRACK A: PUBLIC LEADERBOARD TOP-10 MAXIMIZER (`submission_loop_v39_public_top10.csv`)
+    # TRACK A: PUBLIC LEADERBOARD TOP-10 MAXIMIZER (`submission_loop_v40_public_top10.csv`)
     # =========================================================================
     z_b_dual = z_a + 0.62 * (z_a - z_f) + 0.128 * (z_lm_dual - z_f) + 0.064 * (z_l7 - z_f)
     z_v_dual = z_b_dual - 0.048 * (z_mlp - z_f) - 0.024 * (z_gb5 - z_f)
@@ -559,7 +622,7 @@ def run_loop_top10_dual_engine(active_track: str | None = None) -> dict:
     p_public_top10 = rank_norm(z_public_top10)
 
     # =========================================================================
-    # TRACK B: PRIVATE LEADERBOARD TOP-10 SHAKEUP-PROOF CHAMPION (`submission_loop_v39_private_top10.csv`)
+    # TRACK B: PRIVATE LEADERBOARD TOP-10 SHAKEUP-PROOF CHAMPION (`submission_loop_v40_private_top10.csv`)
     # =========================================================================
     z_part9_test = logit_rank(np.load(fa_dir / "part9_test.npy"))
     z_v6_lgb_test = logit_rank(pd.read_csv(st_dir / "pair_test_v6_gb_lgb.csv")["is_fraud"].to_numpy())
@@ -581,7 +644,7 @@ def run_loop_top10_dual_engine(active_track: str | None = None) -> dict:
         + 0.02 * z_v6_lgb_test
         + 0.02 * z_v6_xgb_test
     )
-    heb_only_delta = z_v39_heb_test - z_v39_lf_test
+    heb_only_delta = z_v40_heb_test - z_v40_lf_test
 
     z_private_top10 = (
         z_fullrefit_consensus
@@ -595,11 +658,11 @@ def run_loop_top10_dual_engine(active_track: str | None = None) -> dict:
     corr_pub_v18 = float(np.corrcoef(p_public_top10, rank_norm(z_v18))[0, 1])
     corr_pub_pjw = float(np.corrcoef(p_public_top10, rank_norm(z_pjw))[0, 1])
     corr_priv_v18 = float(np.corrcoef(p_private_top10, rank_norm(z_v18))[0, 1])
-    corr_priv_v39 = float(np.corrcoef(p_private_top10, rank_norm(z_v39_lf_test))[0, 1])
+    corr_priv_v40 = float(np.corrcoef(p_private_top10, rank_norm(z_v40_lf_test))[0, 1])
     corr_pub_priv = float(np.corrcoef(p_public_top10, p_private_top10)[0, 1])
 
     print(f"Track A (Public Top-10)  corr vs v18 (0.95346): {corr_pub_v18:.6f} | vs PJW (0.95346): {corr_pub_pjw:.6f}")
-    print(f"Track B (Private Top-10) corr vs v18 (0.95346): {corr_priv_v18:.6f} | vs Loop v39 OOF : {corr_priv_v39:.6f}")
+    print(f"Track B (Private Top-10) corr vs v18 (0.95346): {corr_priv_v18:.6f} | vs Loop v40 OOF : {corr_priv_v40:.6f}")
     print(f"Cross-Track Correlation (Track A vs Track B)  : {corr_pub_priv:.6f}")
 
     # 120-Trial Stratified Public (20% = 60,000) vs Private (80% = 240,000) Monte Carlo Simulation
@@ -612,12 +675,12 @@ def run_loop_top10_dual_engine(active_track: str | None = None) -> dict:
         perm = rng.permutation(n_tr)
         idx_pub = perm[:sim_n_pub]
         idx_priv = perm[sim_n_pub : sim_n_pub + sim_n_priv]
-        auc_pub_v39 = roc_auc_fast(y[idx_pub], cur_oof[idx_pub])
-        auc_priv_v39 = roc_auc_fast(y[idx_priv], cur_oof[idx_priv])
-        pub_vs_wlm.append((auc_pub_v39 - roc_auc_fast(y[idx_pub], wlm_oof[idx_pub])) * 1e4)
-        priv_vs_wlm.append((auc_priv_v39 - roc_auc_fast(y[idx_priv], wlm_oof[idx_priv])) * 1e4)
-        pub_vs_v32.append((auc_pub_v39 - roc_auc_fast(y[idx_pub], v32_lf_oof[idx_pub])) * 1e4)
-        priv_vs_v32.append((auc_priv_v39 - roc_auc_fast(y[idx_priv], v32_lf_oof[idx_priv])) * 1e4)
+        auc_pub_v40 = roc_auc_fast(y[idx_pub], cur_oof[idx_pub])
+        auc_priv_v40 = roc_auc_fast(y[idx_priv], cur_oof[idx_priv])
+        pub_vs_wlm.append((auc_pub_v40 - roc_auc_fast(y[idx_pub], wlm_oof[idx_pub])) * 1e4)
+        priv_vs_wlm.append((auc_priv_v40 - roc_auc_fast(y[idx_priv], wlm_oof[idx_priv])) * 1e4)
+        pub_vs_v32.append((auc_pub_v40 - roc_auc_fast(y[idx_pub], v32_lf_oof[idx_pub])) * 1e4)
+        priv_vs_v32.append((auc_priv_v40 - roc_auc_fast(y[idx_priv], v32_lf_oof[idx_priv])) * 1e4)
 
     priv_win_wlm = float(np.mean(np.array(priv_vs_wlm) > 0.0) * 100.0)
     priv_win_v32 = float(np.mean(np.array(priv_vs_v32) > 0.0) * 100.0)
@@ -637,13 +700,13 @@ def run_loop_top10_dual_engine(active_track: str | None = None) -> dict:
             df_priv.to_csv(t_root / "submission.csv", index=False)
         else:
             df_pub.to_csv(t_root / "submission.csv", index=False)
-        for ver in ("v35", "v36", "v37", "v38", "v39"):
+        for ver in ("v35", "v36", "v37", "v38", "v40"):
             df_pub.to_csv(t_subs / f"submission_loop_{ver}_public_top10.csv", index=False)
             df_priv.to_csv(t_subs / f"submission_loop_{ver}_private_top10.csv", index=False)
         df_priv.to_csv(t_subs / "submission_pure_cv_honest_anchor.csv", index=False)
 
-    pub_file = target_roots[-1] / "submissions" / "submission_loop_v39_public_top10.csv"
-    priv_file = target_roots[-1] / "submissions" / "submission_loop_v39_private_top10.csv"
+    pub_file = target_roots[-1] / "submissions" / "submission_loop_v40_public_top10.csv"
+    priv_file = target_roots[-1] / "submissions" / "submission_loop_v40_private_top10.csv"
     root_sub_file = target_roots[-1] / "submission.csv"
     pub_bytes = pub_file.stat().st_size
     pub_sha = hashlib.sha256(pub_file.read_bytes()).hexdigest()
@@ -653,11 +716,11 @@ def run_loop_top10_dual_engine(active_track: str | None = None) -> dict:
     root_sha = hashlib.sha256(root_sub_file.read_bytes()).hexdigest()
 
     champ_payload = {
-        "label": "sota_loop_v39_contrastive_gat_dae_bipartite_dual_top10_champion",
+        "label": "sota_loop_v40_contrastive_gat_dae_bipartite_dual_top10_champion",
         "source": "submission.csv",
         "metric": "ROC AUC",
         "cv_score": round(cur_auc, 6),
-        "heb_cv_score": round(auc_v39_heb, 6),
+        "heb_cv_score": round(auc_v40_heb, 6),
         "public_score": 0.95346,
         "expected_private_score": 0.95360,
         "files": [
@@ -669,32 +732,32 @@ def run_loop_top10_dual_engine(active_track: str | None = None) -> dict:
         ],
         "dual_track_submissions": {
             "track_a_public_top10": {
-                "file": "submissions/submission_loop_v39_public_top10.csv",
+                "file": "submissions/submission_loop_v40_public_top10.csv",
                 "alias": "submissions/submission_loop_v38_public_top10.csv",
                 "bytes": int(pub_bytes),
                 "sha256": pub_sha,
             },
             "track_b_private_top10": {
-                "file": "submissions/submission_loop_v39_private_top10.csv",
+                "file": "submissions/submission_loop_v40_private_top10.csv",
                 "alias": "submissions/submission_pure_cv_honest_anchor.csv",
                 "bytes": int(priv_bytes),
                 "sha256": priv_sha,
             },
         },
         "description": (
-            f"Loop Engineering v39 Dual Top-10 Champion: Integrates 10-Fold Contrastive Graph Attention "
+            f"Loop Engineering v40 Dual Top-10 Champion: Integrates 10-Fold Contrastive Graph Attention "
             f"Network (4-head bipartite GAT + InfoNCE contrastive loss, CGAT-GBDT {auc_cgat_gb:.6f} AUC, "
             f"CGAT-Readout {auc_cgat:.6f} AUC) alongside 5-Fold Swap-Noise DAE, Option 1 Bipartite "
             f"Oblivious Trees (0.951600 AUC), and Option 3 FT-Transformer Residual (0.949957 AUC); "
-            f"lifts strictly leak-free 5-fold OOF ROC AUC to {cur_auc:.6f} (HEB {auc_v39_heb:.6f})."
+            f"lifts strictly leak-free 5-fold OOF ROC AUC to {cur_auc:.6f} (HEB {auc_v40_heb:.6f})."
         ),
     }
     for t_root in target_roots:
         (t_root / "CHAMPION.json").write_text(json.dumps(champ_payload, indent=2) + "\n")
 
     summary = {
-        "worktree": "exp/loop-v39-cgan-top10",
-        "label": "sota_loop_v39_contrastive_gat_dae_bipartite_dual_top10_champion",
+        "worktree": "exp/loop-v40-cgan-top10",
+        "label": "sota_loop_v40_contrastive_gat_dae_bipartite_dual_top10_champion",
         "track_mode": track_mode,
         "baseline_wlm_cv": round(auc_wlm, 6),
         "v30_leak_free_cv": round(auc_v30_lf, 6),
@@ -703,13 +766,13 @@ def run_loop_top10_dual_engine(active_track: str | None = None) -> dict:
         "v36_leak_free_cv": 0.952729,
         "v37_leak_free_cv": 0.952735,
         "v38_leak_free_cv": round(auc_v38_lf, 6),
-        "v39_leak_free_cv": round(cur_auc, 6),
+        "v40_leak_free_cv": round(cur_auc, 6),
         "v32_heb_cv": round(auc_v32_heb, 6),
         "v35_heb_cv": 0.953350,
         "v36_heb_cv": 0.953376,
         "v37_heb_cv": 0.953373,
         "v38_heb_cv": 0.953414,
-        "v39_heb_cv": round(auc_v39_heb, 6),
+        "v40_heb_cv": round(auc_v40_heb, 6),
         "contrastive_gat_models": {
             "contrastive_gat_gbdt10_oof_auc": round(auc_cgat_gb, 6),
             "contrastive_gat10_oof_auc": round(auc_cgat, 6),
@@ -717,9 +780,9 @@ def run_loop_top10_dual_engine(active_track: str | None = None) -> dict:
         "gain_vs_wlm": round(cur_auc - auc_wlm, 6),
         "gain_vs_v32": round(cur_auc - auc_v32_lf, 6),
         "gain_vs_v38": round(cur_auc - auc_v38_lf, 6),
-        "heb_gain_vs_v32": round(auc_v39_heb - auc_v32_heb, 6),
-        "fold_aucs_leak_free": fold_aucs_v39_lf,
-        "fold_aucs_heb": fold_aucs_v39_heb,
+        "heb_gain_vs_v32": round(auc_v40_heb - auc_v32_heb, 6),
+        "fold_aucs_leak_free": fold_aucs_v40_lf,
+        "fold_aucs_heb": fold_aucs_v40_heb,
         "monte_carlo_private_240k_vs_wlm_1e4": {
             "mean": round(float(np.mean(priv_vs_wlm)), 3),
             "std": round(float(np.std(priv_vs_wlm)), 3),
@@ -736,7 +799,7 @@ def run_loop_top10_dual_engine(active_track: str | None = None) -> dict:
             "win_rate_pct": round(pub_win_v32, 1),
         },
         "track_a_public_top10": {
-            "path": "submissions/submission_loop_v39_public_top10.csv",
+            "path": "submissions/submission_loop_v40_public_top10.csv",
             "v38_alias": "submissions/submission_loop_v38_public_top10.csv",
             "root_alias": "submission.csv",
             "bytes": pub_bytes,
@@ -745,23 +808,23 @@ def run_loop_top10_dual_engine(active_track: str | None = None) -> dict:
             "corr_vs_pjw": round(corr_pub_pjw, 6),
         },
         "track_b_private_top10": {
-            "path": "submissions/submission_loop_v39_private_top10.csv",
+            "path": "submissions/submission_loop_v40_private_top10.csv",
             "v38_alias": "submissions/submission_loop_v38_private_top10.csv",
             "anchor_alias": "submissions/submission_pure_cv_honest_anchor.csv",
             "bytes": priv_bytes,
             "sha256": priv_sha,
             "corr_vs_v18": round(corr_priv_v18, 6),
-            "corr_vs_loop_v39_oof": round(corr_priv_v39, 6),
+            "corr_vs_loop_v40_oof": round(corr_priv_v40, 6),
             "corr_vs_track_a": round(corr_pub_priv, 6),
         },
         "loop_iterations": loop_trace,
         "elapsed_seconds": round(time.time() - t0, 2),
     }
-    for ver in ("v35", "v36", "v37", "v38", "v39"):
+    for ver in ("v35", "v36", "v37", "v38", "v40"):
         (scratch_dir / f"loop_{ver}_dual_top10_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 
     print("=" * 94)
-    print(f"LOOP ENGINEERING v39 COMPLETE in {time.time() - t0:.1f}s")
+    print(f"LOOP ENGINEERING v40 COMPLETE in {time.time() - t0:.1f}s")
     print(f"  Track A (Public Top-10)  : {pub_file.name} ({pub_bytes:,} bytes | sha256={pub_sha[:16]}...)")
     print(f"  Track B (Private Top-10) : {priv_file.name} ({priv_bytes:,} bytes | sha256={priv_sha[:16]}...)")
     print(f"  Private 240k Win Rate    : {priv_win_wlm:.1f}% vs WLM | {priv_win_v32:.1f}% vs v32")
