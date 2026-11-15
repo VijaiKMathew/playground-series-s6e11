@@ -20,6 +20,18 @@ Binding rules for this competition repository. Facts that can go stale live in `
 | submissions | 10 per day, team size 3 |
 | license | CC BY 4.0 |
 
+## REA Synthetic Data & Generator Forensics Protocol
+
+Before finalizing features or ensembling for Kaggle synthetic datasets (CTGAN/TVAE):
+1. **Quantization & Decimal Screening**:
+   - Test first decimal digits (`d1 = floor(abs(x) % 1.0 * 10)`) across all continuous features using $\chi^2$ contingency tests against the target.
+   - If $p < 10^{-10}$, engineer explicit decimal modular features and in-fold interaction keys.
+2. **Exact Collision & Frequency Profiling**:
+   - Measure unique value counts across numerical features (e.g. `account_balance_usd`) in train vs test.
+   - Apply strictly out-of-fold Empirical Bayes smoothing on repeated clusters with test row coverage > 80%.
+3. **Multi-Architecture Disagreement Vectors**:
+   - Capture logit disagreement vectors between structurally distinct paradigms (e.g., PyTabKit RealMLP vs PyTorch RealMLP, or GBDT vs Transformer) to correct boundary probabilities.
+
 ## Global Kaggle MCP Protocol
 
 All interactions with Kaggle **MUST** use the **Kaggle MCP server** (`kaggle`) at the agent level:
@@ -43,6 +55,9 @@ All interactions with Kaggle **MUST** use the **Kaggle MCP server** (`kaggle`) a
    - Stream upload payload to returned `create_url` via `tools/kaggle/upload_blob.py`.
    - Finalize submission via `kaggle.submit_to_competition` with `blobFileTokens` and description.
    - Confirm upload and score via `kaggle.search_competition_submissions`.
+   - **Daily Quota Guard**:
+     - Track daily submission allowance (10 max per day, resetting at 00:00 UTC).
+     - If quota is exhausted (10/10), do not fail turn: prime candidate in `submission.csv`, run local checks (`check_submission.py`, `check_champion.py`), and log the reset timer.
 
 Do not rely on an external `kaggle` CLI binary or local `~/.kaggle/kaggle.json` credentials when MCP tools are available.
 
