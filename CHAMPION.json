@@ -1,17 +1,31 @@
 {
-  "label": "sota_loop_v35_dual_top10_champion",
+  "label": "sota_loop_v36_dual_top10_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.952722,
-  "heb_cv_score": 0.95335,
+  "cv_score": 0.952729,
+  "heb_cv_score": 0.953376,
   "public_score": 0.95346,
-  "expected_private_score": 0.95352,
+  "expected_private_score": 0.95355,
   "files": [
     {
       "name": "submission.csv",
       "bytes": 7880432,
-      "sha256": "f26899fe3187b2674422a32e5867e5338de91bd74cb3151811b056dc769bff39"
+      "sha256": "89dc9c9a3a3989d1b38bf5dd5c988929009830a21f09829504b8fa427777b946"
     }
   ],
-  "description": "Loop Engineering v35 Dual Top-10 Champion: Remediates v31-v34 scaling, backward-vector, and non-monotonic tail bugs; lifts strictly leak-free 5-fold OOF ROC AUC to 0.952718 (HEB 0.953330) via Teacher-Contrastive GBDT, 7-Leaf Digit LGBM, Regime-Gated Foundation Models, and Compromised-Card LOO Max-Peer UID Propagation."
+  "dual_track_submissions": {
+    "track_a_public_top10": {
+      "file": "submissions/submission_loop_v36_public_top10.csv",
+      "alias": "submissions/submission_loop_v35_public_top10.csv",
+      "bytes": 7880432,
+      "sha256": "89dc9c9a3a3989d1b38bf5dd5c988929009830a21f09829504b8fa427777b946"
+    },
+    "track_b_private_top10": {
+      "file": "submissions/submission_loop_v36_private_top10.csv",
+      "alias": "submissions/submission_pure_cv_honest_anchor.csv",
+      "bytes": 7880432,
+      "sha256": "bd4ae8a6d56961c78fc7920721c7fa83d942b879be9a372842c39424f1f661b8"
+    }
+  },
+  "description": "Loop Engineering v36 Dual Top-10 Champion: Remediates v31-v35 rank-invariance no-op, Track B 80%-fold-average drag, and Track A over-projection bugs; lifts strictly leak-free 5-fold OOF ROC AUC to 0.952729 (HEB 0.953376) via 14-Family Cross-Archive Stacking, Pre-Sum Boundary Tie-Breaking, Multi-UID Max-Peer Contagion, 2-Hop Bipartite Cardholder-Merchant Diffusion, and Leak-Free Newton Refinement."
 }
