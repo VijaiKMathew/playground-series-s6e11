@@ -1,31 +1,31 @@
 {
-  "label": "sota_loop_v36_dual_top10_champion",
+  "label": "sota_loop_v37_bipartite_ftt_dual_top10_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.952729,
-  "heb_cv_score": 0.953376,
+  "cv_score": 0.952735,
+  "heb_cv_score": 0.953373,
   "public_score": 0.95346,
-  "expected_private_score": 0.95355,
+  "expected_private_score": 0.95358,
   "files": [
     {
       "name": "submission.csv",
       "bytes": 7880432,
-      "sha256": "89dc9c9a3a3989d1b38bf5dd5c988929009830a21f09829504b8fa427777b946"
+      "sha256": "9b6760b144262a81fd91a0169b1a06b257dc065f7d938b77b6c19a4d2bb93cd1"
     }
   ],
   "dual_track_submissions": {
     "track_a_public_top10": {
-      "file": "submissions/submission_loop_v36_public_top10.csv",
-      "alias": "submissions/submission_loop_v35_public_top10.csv",
+      "file": "submissions/submission_loop_v37_public_top10.csv",
+      "alias": "submissions/submission_loop_v36_public_top10.csv",
       "bytes": 7880432,
-      "sha256": "89dc9c9a3a3989d1b38bf5dd5c988929009830a21f09829504b8fa427777b946"
+      "sha256": "9b6760b144262a81fd91a0169b1a06b257dc065f7d938b77b6c19a4d2bb93cd1"
     },
     "track_b_private_top10": {
-      "file": "submissions/submission_loop_v36_private_top10.csv",
+      "file": "submissions/submission_loop_v37_private_top10.csv",
       "alias": "submissions/submission_pure_cv_honest_anchor.csv",
       "bytes": 7880432,
-      "sha256": "bd4ae8a6d56961c78fc7920721c7fa83d942b879be9a372842c39424f1f661b8"
+      "sha256": "9966fbb4cb1b687492396af9c5271a03e6895f8aa0642106a0260123d9faecc2"
     }
   },
-  "description": "Loop Engineering v36 Dual Top-10 Champion: Remediates v31-v35 rank-invariance no-op, Track B 80%-fold-average drag, and Track A over-projection bugs; lifts strictly leak-free 5-fold OOF ROC AUC to 0.952729 (HEB 0.953376) via 14-Family Cross-Archive Stacking, Pre-Sum Boundary Tie-Breaking, Multi-UID Max-Peer Contagion, 2-Hop Bipartite Cardholder-Merchant Diffusion, and Leak-Free Newton Refinement."
+  "description": "Loop Engineering v37 Dual Top-10 Champion: Integrates Option 1 (10-Fold Full-Refit Bipartite Oblivious Tree Booster 0.951600 AUC & Bipartite GLM 0.950357 AUC) and Option 3 (5-Fold Full-Refit Feature-Tokenizer Self-Attention Residual Network 0.949957 AUC); lifts strictly leak-free 5-fold OOF ROC AUC to 0.952735 (HEB 0.953373)."
 }

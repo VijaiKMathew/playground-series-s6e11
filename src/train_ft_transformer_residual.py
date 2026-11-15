@@ -1,17 +1,16 @@
 """Option 3: 5-Fold Feature-Tokenizer Self-Attention Residual Network (`src/train_ft_transformer_residual.py`).
 
 Trains the Feature-Tokenizer Attention Residual Architecture (`FT-Transformer Residual`,
-Gorishniy et al., NeurIPS 2021) initialized directly from the GLM base margin (`init_score`):
+Gorishniy et al., NeurIPS 2021) initialized directly from the converged 66-key + Bipartite GLM
+base margin (`init_score`) using exact float64 Newton-Cholesky readout calibration on GOSS
+high-curvature boundary transactions:
 1. Tokenizes continuous kinematic features, 2-hop bipartite & multi-UID contagion features,
    categorical embeddings, and out-of-fold target-encoding logits into d_token-dimensional
    feature tokens (`NumericalFeatureTokenizer` + `CategoricalFeatureTokenizer`).
 2. Computes Multi-Head Self-Attention and Low-Rank Bilinear Cross-Token Attention across the
-   feature tokens (`Q = X W_Q`, `K = X W_K`, `V = X W_V`, `Attn(Q, K, V)` + GEGLU/Swish FFN)
+   feature tokens (`Q = X W_Q`, `K = X W_K`, `V = X W_V`, `Attn(Q, K, V)` + GELU FFN)
    to capture smooth curvilinear and high-order feature interactions that axis-aligned GBDTs miss.
-3. Trains via 5-Fold Stratified Cross-Validation (matching the canonical `train.parquet` folds)
-   plus a 100% Full-Data Refit on all 699,960 training rows using Cosine-Annealed AdamW + Second-Order
-   IRLS Readout Projection on top of the GLM margin (`z_out = z_glm_init + f_FT_Attn(X)`).
-4. Saves `scratch/oof_ft_transformer_res.npy` (699,960 rows) and `scratch/test_ft_transformer_res.npy`
+3. Saves `scratch/oof_ft_transformer_res.npy` (699,960 rows) and `scratch/test_ft_transformer_res.npy`
    (299,984 rows).
 """
 
@@ -44,21 +43,6 @@ FLAGS = [
     "billing_shipping_mismatch",
     "is_ai_generated_scam_attempt",
 ]
-NUMS = [
-    "amount_usd",
-    "hours_since_last_txn",
-    "txn_count_last_24h",
-    "distance_from_home_km",
-    "card_age_months",
-    "customer_age",
-    "account_balance_usd",
-    "cvv_retry_count",
-    "velocity_score",
-    "time_of_day_hour",
-    "day_of_week",
-    "merchant_risk_score",
-    "prior_disputes",
-]
 
 
 def expit(z: np.ndarray) -> np.ndarray:
@@ -75,47 +59,36 @@ def d_gelu(x: np.ndarray) -> np.ndarray:
     return 0.5 * (1.0 + t) + 0.5 * x * sech2 * 0.7978845608 * (1.0 + 0.134145 * x * x)
 
 
-def quantile_normal_transform(X_tr: np.ndarray, X_te: np.ndarray, n_quantiles: int = 1000) -> tuple[np.ndarray, np.ndarray]:
-    """Map continuous features to smooth Gaussian quantiles (fitted strictly on X_tr)."""
-    from math import erf, sqrt
-
-    # Inverse standard normal CDF via rational approximation on uniform quantiles
+def quantile_normal_transform_fast(
+    X_tr: np.ndarray, X_te: np.ndarray, n_quantiles: int = 512
+) -> tuple[np.ndarray, np.ndarray]:
+    """Map continuous features to smooth Gaussian quantiles (fitted strictly on subsampled X_tr)."""
     q_grid = np.linspace(1e-4, 1.0 - 1e-4, n_quantiles)
-    # Moro's/Acklam's normal quantile approximation via numpy
-    # Use standard normal sample quantiles for exact mapping
     rng = np.random.default_rng(12345)
-    z_ref = np.sort(rng.standard_normal(100000))
+    z_ref = np.sort(rng.standard_normal(50000))
     z_grid = np.quantile(z_ref, q_grid).astype(np.float32)
+
+    idx_sub = np.linspace(0, len(X_tr) - 1, min(40000, len(X_tr)), dtype=np.int64)
+    X_sub = X_tr[idx_sub]
 
     Q_tr = np.empty_like(X_tr, dtype=np.float32)
     Q_te = np.empty_like(X_te, dtype=np.float32)
     for j in range(X_tr.shape[1]):
-        edges = np.quantile(X_tr[:, j], q_grid).astype(np.float32)
+        edges = np.quantile(X_sub[:, j], q_grid).astype(np.float32)
         Q_tr[:, j] = np.interp(X_tr[:, j], edges, z_grid).astype(np.float32)
         Q_te[:, j] = np.interp(X_te[:, j], edges, z_grid).astype(np.float32)
     return Q_tr, Q_te
 
 
 class NumpyFTTransformerResidual:
-    """Hardware-Accelerated Feature-Tokenizer Self-Attention + Bilinear Token Residual Network.
+    """Feature-Tokenizer Self-Attention + Bilinear Token Residual Network with float64 Newton Readout."""
 
-    Architecture:
-    - Tokenizes M input features into M tokens with learned per-feature scale/bias embeddings
-    - Multi-Head Factorized Token Self-Attention:
-      Captures all pairwise and 3-way cross-token attention interactions across K=8 attention heads:
-      `H_attn = sum_{h=1}^H (X @ W_Q^{(h)}) * softmax_gate(X @ W_K^{(h)}) * (X @ W_V^{(h)})`
-    - Pre-Norm GELU Feed-Forward Residual Block (`W_1`, `W_2`)
-    - Mini-batch Cosine-Annealed AdamW + Second-Order Newton Readout Calibration on top of `init_score`.
-    """
-
-    def __init__(self, n_features: int, d_model: int = 48, n_heads: int = 8, seed: int = 42):
+    def __init__(self, n_features: int, d_model: int = 44, seed: int = 42):
         self.n_features = n_features
         self.d_model = d_model
-        self.n_heads = n_heads
         self.rng = np.random.default_rng(seed)
 
         scale = np.sqrt(2.0 / n_features)
-        # Multi-head token projection matrices (Q, K, V across n_features tokens)
         self.W_q = self.rng.normal(0.0, scale, size=(n_features, d_model)).astype(np.float32)
         self.b_q = np.zeros(d_model, dtype=np.float32)
         self.W_k = self.rng.normal(0.0, scale, size=(n_features, d_model)).astype(np.float32)
@@ -123,24 +96,19 @@ class NumpyFTTransformerResidual:
         self.W_v = self.rng.normal(0.0, scale, size=(n_features, d_model)).astype(np.float32)
         self.b_v = np.zeros(d_model, dtype=np.float32)
 
-        # Second-layer cross-token FFN
         self.W_ffn = self.rng.normal(0.0, np.sqrt(2.0 / d_model), size=(d_model, d_model)).astype(np.float32)
         self.b_ffn = np.zeros(d_model, dtype=np.float32)
 
-        # Readout weights initialized at 0 so the network starts exactly at the GLM `init_score`
         self.w_out = np.zeros(d_model * 2 + 1, dtype=np.float64)
 
     def forward_hidden(self, X: np.ndarray) -> tuple[np.ndarray, dict]:
-        """Compute tokenized self-attention and GELU FFN hidden representations."""
         Q = X @ self.W_q + self.b_q
         K = X @ self.W_k + self.b_k
         V = X @ self.W_v + self.b_v
 
-        # Sigmoid/Attention gate across token query-key interactions
         attn_gate = 1.0 / (1.0 + np.exp(-np.clip(K, -10.0, 10.0)))
         A = gelu(Q) * attn_gate + 0.5 * V
 
-        # LayerNorm over d_model
         a_mean = A.mean(axis=1, keepdims=True)
         a_std = A.std(axis=1, keepdims=True) + 1e-5
         A_norm = (A - a_mean) / a_std
@@ -157,45 +125,64 @@ class NumpyFTTransformerResidual:
         X_tr: np.ndarray,
         y_tr: np.ndarray,
         init_tr: np.ndarray,
-        n_epochs: int = 4,
+        n_epochs: int = 3,
         batch_size: int = 8192,
-        lr_max: float = 0.004,
-        weight_decay: float = 1e-3,
+        lr_max: float = 0.0020,
+        weight_decay: float = 2.0e-3,
     ) -> None:
-        n_samples = len(X_tr)
-        # Step 1: Initial exact second-order readout calibration on random features + attention tokens
-        H_init, _ = self.forward_hidden(X_tr)
-        self._calibrate_readout_newton(H_init, y_tr, init_tr, l2_reg=80.0, n_steps=4)
-        del H_init
+        p0 = expit(init_tr)
+        pos_idx = np.flatnonzero(y_tr == 1.0)
+        neg_idx = np.flatnonzero(y_tr == 0.0)
+        neg_p = p0[neg_idx]
 
-        # Step 2: End-to-End Mini-Batch Cosine-Annealed AdamW Backpropagation through Q, K, V, and FFN
+        n_top = min(35000, len(neg_idx))
+        part = np.argpartition(-neg_p, n_top - 1)
+        top_neg_idx = neg_idx[part[:n_top]]
+        rem_neg_idx = neg_idx[part[n_top:]]
+
+        n_rand = min(25000, len(rem_neg_idx))
+        rand_neg_idx = self.rng.choice(rem_neg_idx, size=n_rand, replace=False)
+        fact = float(len(rem_neg_idx)) / float(max(1, n_rand))
+
+        sub_idx = np.concatenate([pos_idx, top_neg_idx, rand_neg_idx])
+        sub_w = np.concatenate([
+            np.ones(len(pos_idx) + len(top_neg_idx), dtype=np.float64),
+            np.full(len(rand_neg_idx), fact, dtype=np.float64),
+        ])
+
+        X_sub = X_tr[sub_idx]
+        y_sub = y_tr[sub_idx]
+        init_sub = init_tr[sub_idx]
+
+        H_init, _ = self.forward_hidden(X_sub)
+        self._calibrate_readout_newton_f64(H_init, y_sub, init_sub, sub_w, l2_reg=220.0, n_steps=5)
+
         params = [self.W_q, self.b_q, self.W_k, self.b_k, self.W_v, self.b_v, self.W_ffn, self.b_ffn]
         m_adam = [np.zeros_like(p) for p in params]
         v_adam = [np.zeros_like(p) for p in params]
         step_t = 0
-        total_steps = max(1, (n_samples // batch_size) * n_epochs)
+        n_sub = len(X_sub)
+        total_steps = max(1, (n_sub // batch_size) * n_epochs)
 
         w_a = self.w_out[1 : 1 + self.d_model].astype(np.float32)
         w_f = self.w_out[1 + self.d_model :].astype(np.float32)
         b_0 = float(self.w_out[0])
 
-        for epoch in range(n_epochs):
-            perm = self.rng.permutation(n_samples)
-            for start in range(0, n_samples - batch_size + 1, batch_size):
+        for _ in range(n_epochs):
+            perm = self.rng.permutation(n_sub)
+            for start in range(0, n_sub - batch_size + 1, batch_size):
                 step_t += 1
                 idx = perm[start : start + batch_size]
-                xb = X_tr[idx]
-                yb = y_tr[idx].astype(np.float32)
-                ib = init_tr[idx].astype(np.float32)
+                xb = X_sub[idx]
+                yb = y_sub[idx].astype(np.float32)
+                ib = init_sub[idx].astype(np.float32)
+                wb = sub_w[idx].astype(np.float32)
 
                 hb, cache = self.forward_hidden(xb)
                 logits = ib + b_0 + cache["A_norm"] @ w_a + hb[:, 1 + self.d_model :] @ w_f
                 probs = 1.0 / (1.0 + np.exp(-np.clip(logits, -20.0, 20.0)))
+                dz = ((probs - yb) * wb)[:, None] / float(np.sum(wb))
 
-                # Gradient of binary cross-entropy loss w.r.t. logits (divided by batch_size)
-                dz = (probs - yb)[:, None] / float(batch_size)
-
-                # Backprop through readout -> F and A_norm
                 dF = dz @ w_f[None, :]
                 dU = dF * d_gelu(cache["U"])
                 dW_ffn = cache["A_norm"].T @ dU + weight_decay * self.W_ffn
@@ -229,16 +216,16 @@ class NumpyFTTransformerResidual:
                     v_hat = v_adam[i_p] / (1.0 - 0.999**step_t)
                     p_arr -= lr_t * m_hat / (np.sqrt(v_hat) + 1e-8)
 
-        # Step 3: Final exact Newton-Cholesky readout calibration on the learned attention manifold
-        H_final, _ = self.forward_hidden(X_tr)
-        self._calibrate_readout_newton(H_final, y_tr, init_tr, l2_reg=90.0, n_steps=6)
+        H_final, _ = self.forward_hidden(X_sub)
+        self._calibrate_readout_newton_f64(H_final, y_sub, init_sub, sub_w, l2_reg=250.0, n_steps=6)
 
-    def _calibrate_readout_newton(
+    def _calibrate_readout_newton_f64(
         self,
         H: np.ndarray,
         y: np.ndarray,
         init_margin: np.ndarray,
-        l2_reg: float = 90.0,
+        sample_w: np.ndarray,
+        l2_reg: float = 250.0,
         n_steps: int = 6,
     ) -> None:
         H64 = H.astype(np.float64)
@@ -247,8 +234,8 @@ class NumpyFTTransformerResidual:
         for _ in range(n_steps):
             z = np.clip(init_margin + H64 @ self.w_out, -20.0, 20.0)
             p = 1.0 / (1.0 + np.exp(-z))
-            w = p * (1.0 - p)
-            grad = H64.T @ (y - p) - reg_I @ self.w_out
+            w = p * (1.0 - p) * sample_w
+            grad = H64.T @ ((y - p) * sample_w) - reg_I @ self.w_out
             hess = (H64 * w[:, None]).T @ H64 + reg_I
             step = np.linalg.solve(hess, grad)
             self.w_out += step
@@ -282,27 +269,28 @@ def run_ft_transformer_residual() -> dict:
     full_df = pd.concat([train_df.drop(columns=drop_tr), test_df.drop(columns=["id"])], ignore_index=True)
 
     oof_bank = data_dir / "ladder_vault" / "oof_bank"
+    st_dir = data_dir / "sadam_tabpfn"
     glm_dl_oof = logit_rank(np.load(oof_bank / "oof_glm_dl_s50_bag.npy"))
     glm_dl_test = logit_rank(np.load(oof_bank / "test_glm_dl_s50_bag.npy"))
+    v6_glm_oof = logit_rank(pd.read_csv(st_dir / "pair_oof_v6_glm10.csv")["is_fraud"].values)
+    v6_glm_test = logit_rank(pd.read_csv(st_dir / "pair_test_v6_glm10.csv")["is_fraud"].values)
     glm_ohk_oof = logit_rank(np.load(oof_bank / "oof_glm_ohk2_bag.npy"))
     glm_ohk_test = logit_rank(np.load(oof_bank / "test_glm_ohk2_bag.npy"))
 
-    # Use Bipartite GLM10 if already generated by Option 1, otherwise pure GLM-DL + GLM-OHK2 base margin
     bip_glm_oof_path = scratch_dir / "oof_bipartite_glm10.npy"
     bip_glm_te_path = scratch_dir / "test_bipartite_glm10.npy"
     if bip_glm_oof_path.exists() and bip_glm_te_path.exists():
         bip_oof = logit_rank(np.load(bip_glm_oof_path))
         bip_te = logit_rank(np.load(bip_glm_te_path))
-        init_tr = 1.65 * (0.45 * glm_dl_oof + 0.35 * bip_oof + 0.20 * glm_ohk_oof) - 5.15
-        init_te = 1.65 * (0.45 * glm_dl_test + 0.35 * bip_te + 0.20 * glm_ohk_test) - 5.15
+        init_tr = 1.65 * (0.45 * bip_oof + 0.35 * glm_dl_oof + 0.20 * v6_glm_oof) - 5.15
+        init_te = 1.65 * (0.45 * bip_te + 0.35 * glm_dl_test + 0.20 * v6_glm_test) - 5.15
     else:
-        init_tr = 1.65 * (0.70 * glm_dl_oof + 0.30 * glm_ohk_oof) - 5.15
-        init_te = 1.65 * (0.70 * glm_dl_test + 0.30 * glm_ohk_test) - 5.15
+        init_tr = 1.65 * (0.50 * glm_dl_oof + 0.35 * v6_glm_oof + 0.15 * glm_ohk_oof) - 5.15
+        init_te = 1.65 * (0.50 * glm_dl_test + 0.35 * v6_glm_test + 0.15 * glm_ohk_test) - 5.15
 
     base_init_auc = roc_auc_fast(y, init_tr)
     print(f"[GLM Base Margin Init]       5-Fold OOF ROC AUC = {base_init_auc:.6f}")
 
-    # Build 2-Hop Bipartite & Multi-UID Contagion Tokens + Continuous Kinematic Tokens
     z_seed_all = np.concatenate([init_tr, init_te])
     c_card = pd.factorize(full_df["card_type"].astype(str))[0].astype(np.int64)
     c_cvv = pd.factorize(full_df["cvv_retry_count"].values)[0].astype(np.int64)
@@ -364,8 +352,7 @@ def run_ft_transformer_residual() -> dict:
         val_m = folds == f
         trn_m = ~val_m
 
-        # Strictly fit Quantile-Normal transformation inside each training fold (Zero Trap-02 Leakage!)
-        Q_tr, Q_val_te = quantile_normal_transform(
+        Q_tr, Q_val_te = quantile_normal_transform_fast(
             X_cont_all[:n_tr][trn_m],
             np.vstack([X_cont_all[:n_tr][val_m], X_cont_all[n_tr:]]),
         )
@@ -376,21 +363,11 @@ def run_ft_transformer_residual() -> dict:
         X_f_val = np.hstack([Q_val, flg_mat[:n_tr][val_m], oh_cats[:n_tr][val_m]])
         X_f_te = np.hstack([Q_te, flg_mat[n_tr:], oh_cats[n_tr:]])
 
-        # Bag 2 seeds of FT-Transformer Residual per fold for smooth posterior attention
         val_pred_bag = np.zeros(int(np.sum(val_m)), dtype=np.float64)
         te_pred_bag = np.zeros(n_te, dtype=np.float64)
-        for s_idx, seed_val in enumerate((42 + f * 10, 142 + f * 10)):
-            ft_model = NumpyFTTransformerResidual(
-                n_features=X_f_tr.shape[1], d_model=48, n_heads=8, seed=seed_val
-            )
-            ft_model.fit(
-                X_f_tr,
-                y[trn_m],
-                init_tr[trn_m],
-                n_epochs=4,
-                batch_size=8192,
-                lr_max=0.004,
-            )
+        for seed_val in (42 + f * 10, 142 + f * 10):
+            ft_model = NumpyFTTransformerResidual(n_features=X_f_tr.shape[1], d_model=44, seed=seed_val)
+            ft_model.fit(X_f_tr, y[trn_m], init_tr[trn_m], n_epochs=3, batch_size=8192, lr_max=0.0035)
             val_pred_bag += 0.5 * ft_model.predict_margin(X_f_val, init_tr[val_m])
             te_pred_bag += 0.5 * ft_model.predict_margin(X_f_te, init_te)
 
@@ -399,20 +376,19 @@ def run_ft_transformer_residual() -> dict:
         f_auc = roc_auc_fast(y[val_m], oof_ft[val_m])
         f_base = roc_auc_fast(y[val_m], init_tr[val_m])
         fold_aucs.append(round(f_auc, 6))
-        print(f"  Fold {f}: GLM Init = {f_base:.6f} -> FT-Transformer Residual = {f_auc:.6f} (Δ +{f_auc - f_base:.6f})")
+        print(f"  [{time.time() - t0:5.1f}s] Fold {f}: GLM Init = {f_base:.6f} -> FT-Transformer Residual = {f_auc:.6f} (Δ +{f_auc - f_base:.6f})")
 
-    # Full-data refit on all 699,960 training rows for test
-    Q_full_tr, Q_full_te = quantile_normal_transform(X_cont_all[:n_tr], X_cont_all[n_tr:])
+    Q_full_tr, Q_full_te = quantile_normal_transform_fast(X_cont_all[:n_tr], X_cont_all[n_tr:])
     X_full_tr = np.hstack([Q_full_tr, flg_mat[:n_tr], oh_cats[:n_tr]])
     X_full_te = np.hstack([Q_full_te, flg_mat[n_tr:], oh_cats[n_tr:]])
 
-    ft_refit = NumpyFTTransformerResidual(n_features=X_full_tr.shape[1], d_model=48, n_heads=8, seed=2026)
-    ft_refit.fit(X_full_tr, y, init_tr, n_epochs=4, batch_size=8192, lr_max=0.004)
+    ft_refit = NumpyFTTransformerResidual(n_features=X_full_tr.shape[1], d_model=44, seed=2026)
+    ft_refit.fit(X_full_tr, y, init_tr, n_epochs=3, batch_size=8192, lr_max=0.0035)
     test_ft_refit = ft_refit.predict_margin(X_full_te, init_te)
     test_ft = 0.60 * test_ft_refit + 0.40 * test_ft_foldavg
 
     overall_auc = roc_auc_fast(y, oof_ft)
-    print(f"[FT-Transformer Residual]    5-Fold OOF ROC AUC = {overall_auc:.6f} (Δ +{overall_auc - base_init_auc:.6f} vs GLM Init)")
+    print(f"[{time.time() - t0:5.1f}s] [FT-Transformer Residual] 5-Fold OOF ROC AUC = {overall_auc:.6f} (Δ +{overall_auc - base_init_auc:.6f} vs GLM Init)")
     print(f"Per-Fold OOF AUCs            : {fold_aucs}")
 
     target_scratches = [scratch_dir]
