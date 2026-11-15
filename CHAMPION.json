@@ -1,24 +1,24 @@
 {
-  "label": "sota_loop_v40_tabnet_sparse_cgat_dae_dual_top10_champion",
+  "label": "sota_loop_v41_top5_rea_apex_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
   "cv_score": 0.95281,
   "heb_cv_score": 0.953456,
-  "public_score": 0.95346,
+  "public_score": 0.95423,
   "expected_private_score": 0.9536,
+  "target_top5_score": 0.95455,
   "files": [
     {
       "name": "submission.csv",
-      "bytes": 7880432,
-      "sha256": "d569bcef1ba158888b84d10ae20ad0d8f9f19fd9f934714cdcb745492def38e5"
+      "bytes": 7879935,
+      "sha256": "fafda2aa4fd99f3a33f1e83033bd013d9bc8247c4d8409a98ade879f69de4d38"
     }
   ],
   "dual_track_submissions": {
-    "track_a_public_top10": {
-      "file": "submissions/submission_loop_v40_public_top10.csv",
-      "alias": "submissions/submission_loop_v38_public_top10.csv",
-      "bytes": 7880432,
-      "sha256": "d569bcef1ba158888b84d10ae20ad0d8f9f19fd9f934714cdcb745492def38e5"
+    "track_a_public_top5": {
+      "file": "submissions/submission_loop_v41_top5_apex_a.csv",
+      "bytes": 7879935,
+      "sha256": "fafda2aa4fd99f3a33f1e83033bd013d9bc8247c4d8409a98ade879f69de4d38"
     },
     "track_b_private_top10": {
       "file": "submissions/submission_loop_v40_private_top10.csv",
@@ -27,5 +27,5 @@
       "sha256": "9358692f45922ba3bf426538b1006d87ba2a2d1689d490f095f3b5616aaf8f67"
     }
   },
-  "description": "Loop Engineering v40 Dual Top-10 Champion: Integrates 10-Fold TabNet Sparse Feature-Masking Network (3-step Sparsemax attentive transformer + multi-layer GLU, TabNet-GBDT 0.950592 AUC, TabNet-Readout 0.950125 AUC) alongside 10-Fold Contrastive GAT (0.949415 AUC), 5-Fold Swap-Noise DAE, Option 1 Bipartite Trees, and Option 3 FT-Transformer; lifts strictly leak-free 5-fold OOF ROC AUC to 0.952810 (HEB 0.953456)."
+  "description": "Loop Engineering v41 Top-5 REA Apex Champion: Combines the 0.95423 frontier anchor (ref 0.95417 + 0.18 * delta_neural) with REA synthetic generator fingerprint features (tenths-place decimal quantization keys p < 1e-200 and repeated balance empirical Bayes priors) alongside 10-Fold Bipartite Oblivious Trees, TabNet Sparse Attention, Contrastive GAT, Swap-Noise DAE, and FT-Transformer."
 }
