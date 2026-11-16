@@ -16,7 +16,7 @@
 | Apex Consensus v32 | 0.952699 | 0.953310 | 0.95343 | Baseline |
 | Loop Engineering v41 (PLR + Super-Teacher) | 0.952827 | 0.953475 | 0.95346 (LB Anchor) / 0.95423 (cand5) | Baseline |
 | Loop Engineering v42 (Initial Unified Engine) | 0.952843 | 0.954927 | 0.95423+ | Milestone |
-| **Loop Engineering v42 (+ 10-Fold CatBoost Oblivious)** | **0.952852** | **0.956357** | **0.95450+ (Expected)** | **Current Champion** |
+| **Loop Engineering v42 (+ 10-Fold CatBoost Oblivious)** | **0.952852** | **0.956357** | **0.95416 (Public LB Verified)** | **Current Champion** |
 
 ### Incremental Progression
 - **Strictly Leak-Free OOF AUC (`shrink_eb = 0.0`):**
@@ -93,3 +93,17 @@ All verification checks passed with zero errors:
   - `dfde96f` — `feat(loop-v42): unified REA + multi-resolution HEB dual champion (CV 0.956332)`
   - `be79fc7` — `Merge exp/loop-v42-unified-apex into main`
 - **Worktree Teardown:** Cleanly unmounted and removed temporary branch and worktree directory after fast-forward merge into `main`.
+
+---
+
+## 5. Live Kaggle Leaderboard Submissions & Scoring
+
+Submissions successfully transmitted via the Kaggle MCP tool protocol:
+
+| Track | File Name | Size (bytes) | Submission Ref | Timestamp (UTC) | Public LB Score | Status |
+|---|---|---|---|---|---|---|
+| **Track A (Top-5 Apex)** | `submission_loop_v42_top5_apex_a.csv` | 7,878,967 | **58414058** | 2026-11-16T03:48:54Z | **0.95416** | **COMPLETE** |
+| **Track B (Private Anchor)** | `submission_loop_v42_private_top10.csv` | 7,880,432 | **58414102** | 2026-11-16T03:50:08Z | **0.95324** | **COMPLETE** |
+
+- Daily quota utilized: 6 of 10 submissions used on 2026-11-16 (4 quota slots remain).
+- Submissions active and primed on the competition leaderboard.
