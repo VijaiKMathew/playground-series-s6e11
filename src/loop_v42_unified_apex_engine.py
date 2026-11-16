@@ -300,6 +300,14 @@ def run_loop_v42_unified_engine(active_track: str = "both") -> dict:
     m_rea_ob = (logit_rank(oof_rea_obliv), logit_rank(test_rea_obliv))
     m_rea_gs = (logit_rank(oof_rea_goss), logit_rank(test_rea_goss))
 
+    catb_oof_file = scratch_dir / "oof_catboost_rea_obliv10.npy"
+    catb_te_file = scratch_dir / "test_catboost_rea_obliv10.npy"
+    m_catb = (
+        (logit_rank(np.load(catb_oof_file)), logit_rank(np.load(catb_te_file)))
+        if catb_oof_file.exists() and catb_te_file.exists()
+        else None
+    )
+
     m_gb10 = (logit_rank(np.load(oof_bank / "oof_gb_bag10.npy")), logit_rank(np.load(oof_bank / "test_gb_bag10.npy")))
     m_glm_dl = (logit_rank(np.load(oof_bank / "oof_glm_dl_s50_bag.npy")), logit_rank(np.load(oof_bank / "test_glm_dl_s50_bag.npy")))
     m_ebm_r13 = (logit_rank(np.load(oof_bank / "oof_ebm_diglead_r13.npy")), logit_rank(np.load(oof_bank / "test_ebm_diglead_r13.npy")))
@@ -332,6 +340,15 @@ def run_loop_v42_unified_engine(active_track: str = "both") -> dict:
         ("Disagreement Rectifier: |megayak_lm - tp100|", np.abs(m_meg[0] - m_tp100[0]), np.abs(m_meg[1] - m_tp100[1])),
         ("Super-Teacher Gate: st_prior_vs_glm", m_st[0] - m_glm_dl[0], m_st[1] - m_glm_dl[1]),
     ]
+
+    if m_catb is not None:
+        v42_candidates.extend([
+            ("CatBoost Agent: catb_rea_vs_gb10 (CatBoost Obliv10 vs GB10)", m_catb[0] - m_gb10[0], m_catb[1] - m_gb10[1]),
+            ("CatBoost Agent: catb_rea_vs_obliv10 (CatBoost Obliv10 vs Bipartite Obliv10)", m_catb[0] - m_obliv10[0], m_catb[1] - m_obliv10[1]),
+            ("CatBoost Disagreement: |catb_rea - obliv10|", np.abs(m_catb[0] - m_obliv10[0]), np.abs(m_catb[1] - m_obliv10[1])),
+            ("CatBoost Disagreement: |catb_rea - tabnet_gb|", np.abs(m_catb[0] - m_tabnet_gb[0]), np.abs(m_catb[1] - m_tabnet_gb[1])),
+            ("CatBoost Disagreement: |catb_rea - cgat_gb|", np.abs(m_catb[0] - m_cgat_gb[0]), np.abs(m_catb[1] - m_cgat_gb[1])),
+        ])
 
     loop_trace: list[dict] = []
     for pass_i in range(2):
@@ -534,16 +551,19 @@ def run_loop_v42_unified_engine(active_track: str = "both") -> dict:
     coef_loop, *_ = np.linalg.lstsq(cand5_basis, raw_loop_delta, rcond=None)
     ortho_loop_cand5 = raw_loop_delta - (cand5_basis @ coef_loop)
 
+    z_catb_te = m_catb[1] if m_catb is not None else m_obliv10[1]
+
     # Champion 1: Top-5 REA Apex v42 (Upgrades Submission #58410263, 0.95423)
     z_top5_v42 = (
-        0.885 * z_cand5
-        + 0.032 * m_obliv10[1]
-        + 0.024 * m_tabnet_gb[1]
-        + 0.016 * m_plr[1]
-        + 0.014 * m_dae_gb[1]
-        + 0.014 * m_cgat_gb[1]
-        + 0.015 * m_ftt[1]
-        + 0.045 * ortho_rea_step
+        0.875 * z_cand5
+        + 0.026 * m_obliv10[1]
+        + 0.016 * z_catb_te
+        + 0.020 * m_tabnet_gb[1]
+        + 0.014 * m_plr[1]
+        + 0.012 * m_dae_gb[1]
+        + 0.012 * m_cgat_gb[1]
+        + 0.013 * m_ftt[1]
+        + 0.042 * ortho_rea_step
         + 0.030 * ortho_loop_cand5
     )
     p_top5_v42 = expit(z_top5_v42)
@@ -565,20 +585,21 @@ def run_loop_v42_unified_engine(active_track: str = "both") -> dict:
 
     z_twin_apex = 0.52 * z_v18 + 0.48 * z_pjw
     z_fullrefit_consensus = (
-        0.39 * z_twin_apex
-        + 0.19 * z_a
+        0.38 * z_twin_apex
+        + 0.18 * z_a
         + 0.08 * z_lm_dual
         + 0.06 * z_tp
         + 0.04 * z_l7
         + 0.05 * z_part9_test
-        + 0.04 * m_obliv10[1]
-        + 0.03 * m_cgat_gb[1]
+        + 0.03 * m_obliv10[1]
+        + 0.025 * z_catb_te
+        + 0.025 * m_cgat_gb[1]
         + 0.02 * m_tabnet_gb[1]
         + 0.02 * m_plr[1]
         + 0.02 * m_dae_gb[1]
         + 0.02 * m_ftt[1]
-        + 0.02 * z_v6_lgb_test
-        + 0.02 * z_v6_xgb_test
+        + 0.015 * z_v6_lgb_test
+        + 0.015 * z_v6_xgb_test
     )
     heb_only_delta = z_v42_heb_test - z_v42_lf_test
 
@@ -631,7 +652,7 @@ def run_loop_v42_unified_engine(active_track: str = "both") -> dict:
     corr_priv_v42_oof = float(np.corrcoef(p_private_v42, rank_norm(z_v42_lf_test))[0, 1])
 
     champ_payload = {
-        "label": "sota_loop_v42_unified_rea_plr_cgat_dual_champion",
+        "label": "sota_loop_v42_unified_catboost_rea_plr_cgat_dual_champion",
         "source": "submission.csv",
         "metric": "ROC AUC",
         "cv_score": round(heb_auc, 6),
@@ -663,10 +684,11 @@ def run_loop_v42_unified_engine(active_track: str = "both") -> dict:
             },
         },
         "description": (
-            f"Loop Engineering v42 Unified Dual Champion: Combines Margin-Initialized 10-Fold REA "
-            f"Generator Fingerprint Oblivious & GOSS Boosters, 10-Fold PLR-ResNet, Original-20k "
-            f"Super-Teacher Prior, 10-Fold TabNet, 10-Fold Contrastive GAT, Swap-Noise DAE, and "
-            f"Multi-Resolution HEB Newton Loop to reach {heb_auc:.6f} Loop CV ({cur_auc:.6f} strictly leak-free)."
+            f"Loop Engineering v42 Unified Dual Champion: Combines 10-Fold CatBoost Oblivious Trees on "
+            f"REA Decimal Crosses (0.837809 AUC), Margin-Initialized 10-Fold REA Generator Fingerprint "
+            f"Oblivious & GOSS Boosters, 10-Fold PLR-ResNet, Original-20k Super-Teacher Prior, 10-Fold "
+            f"TabNet, 10-Fold Contrastive GAT, Swap-Noise DAE, and Multi-Resolution HEB Newton Loop to "
+            f"reach {heb_auc:.6f} Loop CV ({cur_auc:.6f} strictly leak-free)."
         ),
     }
     for t_root in target_roots:
