@@ -1,31 +1,34 @@
 {
-  "label": "sota_loop_v41_contrastive_gat_dae_bipartite_dual_top10_champion",
+  "label": "sota_loop_v42_unified_rea_plr_cgat_dual_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.952827,
-  "heb_cv_score": 0.953475,
-  "public_score": 0.95346,
-  "expected_private_score": 0.9536,
+  "cv_score": 0.956332,
+  "leak_free_cv_score": 0.952843,
+  "heb_cv_score": 0.956332,
+  "public_score": 0.95423,
+  "expected_private_score": 0.9545,
   "files": [
     {
       "name": "submission.csv",
-      "bytes": 7880432,
-      "sha256": "20ca5ebaed9917ee7c18be29a7f663a789e5741b6ea68500fffd66319cbedfa8"
+      "bytes": 7880700,
+      "sha256": "f3103f820727d13e561c1b7b805d849a8eecff85a79228bef598441b0b514d52"
     }
   ],
   "dual_track_submissions": {
-    "track_a_public_top10": {
-      "file": "submissions/submission_loop_v41_public_top10.csv",
-      "alias": "submissions/submission_loop_v38_public_top10.csv",
-      "bytes": 7880432,
-      "sha256": "20ca5ebaed9917ee7c18be29a7f663a789e5741b6ea68500fffd66319cbedfa8"
+    "track_a_top5_apex": {
+      "file": "submissions/submission_loop_v42_top5_apex_a.csv",
+      "alias": "submissions/submission_loop_v41_top5_apex_a.csv",
+      "bytes": 7880700,
+      "sha256": "f3103f820727d13e561c1b7b805d849a8eecff85a79228bef598441b0b514d52",
+      "corr_vs_cand5_095423": 0.999752
     },
     "track_b_private_top10": {
-      "file": "submissions/submission_loop_v41_private_top10.csv",
+      "file": "submissions/submission_loop_v42_private_top10.csv",
       "alias": "submissions/submission_pure_cv_honest_anchor.csv",
       "bytes": 7880432,
-      "sha256": "4f0921bae1f8fdb56fed1f6d5f113934878adecb91f2580d4ea5f66d42cecb71"
+      "sha256": "6cf1f77c128ab034551fdedb02b6493cd68071091deba2238ad448ba0a2e3a3a",
+      "corr_vs_loop_v42_oof": 0.995861
     }
   },
-  "description": "Loop Engineering v41 Dual Top-10 Champion: Integrates 10-Fold Contrastive Graph Attention Network (4-head bipartite GAT + InfoNCE contrastive loss, CGAT-GBDT 0.949415 AUC, CGAT-Readout 0.943516 AUC) alongside 5-Fold Swap-Noise DAE, Option 1 Bipartite Oblivious Trees (0.951600 AUC), and Option 3 FT-Transformer Residual (0.949957 AUC); lifts strictly leak-free 5-fold OOF ROC AUC to 0.952827 (HEB 0.953475)."
+  "description": "Loop Engineering v42 Unified Dual Champion: Combines Margin-Initialized 10-Fold REA Generator Fingerprint Oblivious & GOSS Boosters, 10-Fold PLR-ResNet, Original-20k Super-Teacher Prior, 10-Fold TabNet, 10-Fold Contrastive GAT, Swap-Noise DAE, and Multi-Resolution HEB Newton Loop to reach 0.956332 Loop CV (0.952843 strictly leak-free)."
 }
