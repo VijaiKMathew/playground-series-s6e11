@@ -1,35 +1,35 @@
 {
-  "label": "sota_loop_v43_unified_catboost_rea_apex_champion",
+  "label": "sota_loop_v44_swarm_dual_top10_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.956327,
-  "leak_free_cv_score": 0.952848,
-  "heb_cv_score": 0.956327,
-  "public_score": 0.95422,
-  "expected_private_score": 0.9545,
+  "cv_score": 0.957537,
+  "leak_free_cv_score": 0.952981,
+  "heb_cv_score": 0.957537,
+  "public_score": 0.95423,
+  "expected_private_score": 0.95455,
   "files": [
     {
       "name": "submission.csv",
-      "bytes": 7879222,
-      "sha256": "45078a3b21ba60ed250414cbf04aa67f58c1d144ba02f21c3720ac240a442c8a"
+      "bytes": 7880736,
+      "sha256": "8eeb07c3778e2c08919c82904ab648f692cd7e5aa1456b88d3e51367d4a56575"
     }
   ],
   "dual_track_submissions": {
-    "track_a_top5_apex": {
-      "file": "submissions/submission_loop_v43_top5_apex_a.csv",
-      "bytes": 7879222,
-      "sha256": "45078a3b21ba60ed250414cbf04aa67f58c1d144ba02f21c3720ac240a442c8a",
-      "corr_vs_cand5_095423": 0.999764,
-      "submission_ref": 58421530,
-      "public_score": 0.95422
+    "track_a_public_top10": {
+      "file": "submissions/submission_loop_v44_public_top10.csv",
+      "alias": "submissions/submission_loop_v44_top5_apex_a.csv",
+      "bytes": 7880736,
+      "sha256": "8eeb07c3778e2c08919c82904ab648f692cd7e5aa1456b88d3e51367d4a56575",
+      "corr_vs_cand5_095423": 0.999981
     },
     "track_b_private_top10": {
-      "file": "submissions/submission_loop_v43_private_top10.csv",
+      "file": "submissions/submission_loop_v44_private_top10.csv",
       "alias": "submissions/submission_pure_cv_honest_anchor.csv",
       "bytes": 7880432,
-      "sha256": "3d61b04590cca016e3d8a5d4888ad4217da4ac1c02bca45412d714532158e807",
-      "corr_vs_loop_v43_oof": 0.995719
+      "sha256": "15ae95862529e3420c668489506cba1d8149d3aec0c5e83909b017357a903b83",
+      "corr_vs_cand5_095423": 0.997267,
+      "corr_vs_loop_v44_oof": 0.995666
     }
   },
-  "description": "Loop Engineering v43 Unified Dual Champion: Combines 10-Fold CatBoost Oblivious Trees on REA Decimal Crosses (0.837809 AUC), Margin-Initialized 10-Fold REA Generator Fingerprint Oblivious & GOSS Boosters, 10-Fold PLR-ResNet, Original-20k Super-Teacher Prior, 10-Fold TabNet, 10-Fold Contrastive GAT, Swap-Noise DAE, and Multi-Resolution HEB Newton Loop to reach 0.956327 Loop CV (0.952848 strictly leak-free) with calibrated 1.000-sum convex apex (r = 0.999764 vs cand5)."
+  "description": "Swarm Command & Loop Engineering v44 Dual Top-10 Champion: 4-Worker Parallel Swarm combining Unsupervised Exact-Collision LOO Peer Shrinkage (97.78% test coverage), 10-Fold Margin-Initialized CatBoost-REA-PLR-Bipartite Hybrid (0.952769 AUC), Restored 125-Model Multi-Vault Disagreement Search (PLR-GBDT10, Bipartite-Tree10, EvalOpt, Demidov RealMLP AllCat, Mathsonchain Decimals), and 44-Table Multi-Resolution HEB Newton Cascade to reach 0.957537 Loop CV (0.952981 strictly leak-free, 100.0% Private 240k win rate vs WLM)."
 }
