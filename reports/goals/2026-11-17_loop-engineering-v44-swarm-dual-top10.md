@@ -33,3 +33,23 @@
 - `check_champion.py`: **PASS** (`CHAMPION.json` synchronized with `submission.csv` bytes and SHA-256)
 - `check_secrets.py`: **PASS** (zero local paths or secrets in tracked files)
 - `master_dl_integrity_linter.py`: **PASS** (`5/5` audit gates green)
+- `ruff check src/`: **PASS** (All checks passed)
+
+---
+
+## 4. Live Kaggle Leaderboard Submission Receipt
+
+Submission transmitted and verified via the Kaggle MCP tool protocol:
+
+| Attribute | Value |
+|---|---|
+| **Submission Ref** | **58468302** |
+| **File Name** | `submission_loop_v44_public_top10.csv` |
+| **Total Bytes** | 7,880,736 |
+| **SHA-256** | `8eeb07c3778e2c08919c82904ab648f692cd7e5aa1456b88d3e51367d4a56575` |
+| **Timestamp (UTC)** | 2026-11-17T12:20:53Z |
+| **Status** | **COMPLETE** |
+| **Public LB Score** | **0.95422** |
+| **Team Name** | `zoro-in-action` |
+| **Daily Quota Remaining** | 9 slots remaining today (1 of 10 used on 2026-11-17) |
+

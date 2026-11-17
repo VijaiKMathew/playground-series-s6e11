@@ -5,7 +5,7 @@
   "cv_score": 0.957537,
   "leak_free_cv_score": 0.952981,
   "heb_cv_score": 0.957537,
-  "public_score": 0.95423,
+  "public_score": 0.95422,
   "expected_private_score": 0.95455,
   "files": [
     {
@@ -20,7 +20,9 @@
       "alias": "submissions/submission_loop_v44_top5_apex_a.csv",
       "bytes": 7880736,
       "sha256": "8eeb07c3778e2c08919c82904ab648f692cd7e5aa1456b88d3e51367d4a56575",
-      "corr_vs_cand5_095423": 0.999981
+      "corr_vs_cand5_095423": 0.999981,
+      "submission_ref": 58468302,
+      "public_score": 0.95422
     },
     "track_b_private_top10": {
       "file": "submissions/submission_loop_v44_private_top10.csv",
