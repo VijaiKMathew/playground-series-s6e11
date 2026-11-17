@@ -106,7 +106,7 @@ def build_rea_decimal_features(
     return X_df, cat_cols
 
 
-def train_catboost_rea_oblivious_10fold() -> dict:
+def train_catboost_rea_oblivious_10fold(init_margin: bool = False) -> dict:
     t0 = time.time()
     root = Path(__file__).resolve().parents[1]
     data_dir = resolve_shared_dir(root, "data")
@@ -114,7 +114,8 @@ def train_catboost_rea_oblivious_10fold() -> dict:
     scratch_dir.mkdir(parents=True, exist_ok=True)
 
     print("=" * 96)
-    print("OPTION 7: 10-FOLD FULL-REFIT CATBOOST OBLIVIOUS TREES ON REA DECIMAL CROSSES")
+    mode_str = "MARGIN-INITIALIZED" if init_margin else "ZERO-MARGIN STANDALONE"
+    print(f"OPTION 7: 10-FOLD FULL-REFIT CATBOOST OBLIVIOUS TREES ON REA DECIMAL CROSSES ({mode_str})")
     print("=" * 96)
 
     train_df = pd.read_parquet(data_dir / "processed" / "train.parquet")
@@ -124,6 +125,33 @@ def train_catboost_rea_oblivious_10fold() -> dict:
     subfolds10 = make_stratified_subfolds(y, folds)
     n_tr = len(y)
     n_te = len(test_df)
+
+    # Optional margin initialization
+    z_base_tr = None
+    z_base_te = None
+    if init_margin:
+        v43_oof_path = scratch_dir / "loop_v43_leakfree_oof.npy"
+        v43_te_path = scratch_dir / "loop_v43_leakfree_test.npy"
+        if not v43_oof_path.exists():
+            v43_oof_path = scratch_dir / "loop_v42_leakfree_oof.npy"
+            v43_te_path = scratch_dir / "loop_v42_leakfree_test.npy"
+        if not v43_oof_path.exists():
+            v43_oof_path = data_dir / "fraud_artifacts" / "wide_lm_stack_nested.npy"
+            v43_te_path = scratch_dir / "wide_lm_stack_nested_test.npy"
+
+        base_tr_raw = np.load(v43_oof_path).astype(np.float64)
+        r_tr = pd.Series(base_tr_raw).rank(pct=True).values
+        u_tr = np.clip(r_tr, 1e-6, 1.0 - 1e-6)
+        z_base_tr = 1.65 * np.log(u_tr / (1.0 - u_tr)) - 5.15
+
+        if v43_te_path.exists():
+            base_te_raw = np.load(v43_te_path).astype(np.float64)
+            r_te = pd.Series(base_te_raw).rank(pct=True).values
+            u_te = np.clip(r_te, 1e-6, 1.0 - 1e-6)
+            z_base_te = 1.65 * np.log(u_te / (1.0 - u_te)) - 5.15
+        else:
+            z_base_te = np.zeros(n_te, dtype=np.float64)
+        print(f"Loaded base margin for initialization (tr min={z_base_tr.min():.2f}, max={z_base_tr.max():.2f})")
 
     drop_tr = [c for c in ["id", "is_fraud", "fold"] if c in train_df.columns]
     full_df = pd.concat([train_df.drop(columns=drop_tr), test_df.drop(columns=["id"])], ignore_index=True)
@@ -137,15 +165,23 @@ def train_catboost_rea_oblivious_10fold() -> dict:
     test_foldavg = np.zeros(n_te, dtype=np.float64)
     fold_aucs: list[float] = []
 
-    test_pool = cb.Pool(X_te, cat_features=cat_cols)
+    test_pool = (
+        cb.Pool(X_te, baseline=z_base_te, cat_features=cat_cols)
+        if init_margin
+        else cb.Pool(X_te, cat_features=cat_cols)
+    )
 
     for f10 in range(10):
         t_f = time.time()
         val_m = subfolds10 == f10
         trn_m = ~val_m
 
-        trn_pool = cb.Pool(X_tr.iloc[trn_m], y[trn_m], cat_features=cat_cols)
-        val_pool = cb.Pool(X_tr.iloc[val_m], y[val_m], cat_features=cat_cols)
+        if init_margin and z_base_tr is not None:
+            trn_pool = cb.Pool(X_tr.iloc[trn_m], y[trn_m], baseline=z_base_tr[trn_m], cat_features=cat_cols)
+            val_pool = cb.Pool(X_tr.iloc[val_m], y[val_m], baseline=z_base_tr[val_m], cat_features=cat_cols)
+        else:
+            trn_pool = cb.Pool(X_tr.iloc[trn_m], y[trn_m], cat_features=cat_cols)
+            val_pool = cb.Pool(X_tr.iloc[val_m], y[val_m], cat_features=cat_cols)
 
         model = cb.CatBoostClassifier(
             iterations=75,
@@ -172,7 +208,11 @@ def train_catboost_rea_oblivious_10fold() -> dict:
 
     # Full Refit on 100% of train rows
     print(f"[{time.time() - t0:5.1f}s] Training 100% Full-Refit CatBoost model...")
-    full_trn_pool = cb.Pool(X_tr, y, cat_features=cat_cols)
+    full_trn_pool = (
+        cb.Pool(X_tr, y, baseline=z_base_tr, cat_features=cat_cols)
+        if (init_margin and z_base_tr is not None)
+        else cb.Pool(X_tr, y, cat_features=cat_cols)
+    )
     refit_model = cb.CatBoostClassifier(
         iterations=85,
         depth=4,
@@ -197,11 +237,20 @@ def train_catboost_rea_oblivious_10fold() -> dict:
     print(f"Per-Fold AUCs                               : {fold_aucs}")
     print("-" * 96)
 
-    np.save(scratch_dir / "oof_catboost_rea_obliv10.npy", oof_preds.astype(np.float32))
-    np.save(scratch_dir / "test_catboost_rea_obliv10.npy", test_consensus.astype(np.float32))
+    oof_save_name = "oof_catboost_rea_obliv10_margin.npy" if init_margin else "oof_catboost_rea_obliv10.npy"
+    test_save_name = "test_catboost_rea_obliv10_margin.npy" if init_margin else "test_catboost_rea_obliv10.npy"
+    summary_save_name = (
+        "catboost_rea_oblivious_10fold_margin_summary.json"
+        if init_margin
+        else "catboost_rea_oblivious_10fold_summary.json"
+    )
+
+    np.save(scratch_dir / oof_save_name, oof_preds.astype(np.float32))
+    np.save(scratch_dir / test_save_name, test_consensus.astype(np.float32))
 
     summary = {
         "model": "CatBoost Oblivious Trees on REA Decimal Crosses (10-Fold)",
+        "init_margin": init_margin,
         "grow_policy": "SymmetricTree",
         "depth": 4,
         "n_folds": 10,
@@ -211,7 +260,7 @@ def train_catboost_rea_oblivious_10fold() -> dict:
         "fold_aucs": fold_aucs,
         "elapsed_seconds": round(time.time() - t0, 2),
     }
-    (scratch_dir / "catboost_rea_oblivious_10fold_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (scratch_dir / summary_save_name).write_text(json.dumps(summary, indent=2) + "\n")
 
     print(f"CATBOOST OBLIVIOUS TREES COMPLETE in {time.time() - t0:.1f}s")
     return summary
@@ -219,5 +268,10 @@ def train_catboost_rea_oblivious_10fold() -> dict:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()
-    train_catboost_rea_oblivious_10fold()
+    parser.add_argument(
+        "--init-margin",
+        action="store_true",
+        help="Initialize CatBoost trees from calibrated base log-odds margin instead of 0.",
+    )
+    args = parser.parse_args()
+    train_catboost_rea_oblivious_10fold(init_margin=args.init_margin)

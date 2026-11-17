@@ -30,7 +30,9 @@
       "bytes": 7880432,
       "sha256": "15ae95862529e3420c668489506cba1d8149d3aec0c5e83909b017357a903b83",
       "corr_vs_cand5_095423": 0.997267,
-      "corr_vs_loop_v44_oof": 0.995666
+      "corr_vs_loop_v44_oof": 0.995666,
+      "submission_ref": 58468376,
+      "public_score": 0.95384
     }
   },
   "description": "Swarm Command & Loop Engineering v44 Dual Top-10 Champion: 4-Worker Parallel Swarm combining Unsupervised Exact-Collision LOO Peer Shrinkage (97.78% test coverage), 10-Fold Margin-Initialized CatBoost-REA-PLR-Bipartite Hybrid (0.952769 AUC), Restored 125-Model Multi-Vault Disagreement Search (PLR-GBDT10, Bipartite-Tree10, EvalOpt, Demidov RealMLP AllCat, Mathsonchain Decimals), and 44-Table Multi-Resolution HEB Newton Cascade to reach 0.957537 Loop CV (0.952981 strictly leak-free, 100.0% Private 240k win rate vs WLM)."
