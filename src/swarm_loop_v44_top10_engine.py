@@ -1103,7 +1103,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--command",
         default="swarm",
-        choices=["swarm", "loop", "audit"],
+        choices=["boost", "swarm", "loop", "audit"],
         help="Execution command mode (default: swarm)",
     )
     parser.add_argument(
@@ -1113,4 +1113,9 @@ if __name__ == "__main__":
         help="Active track to promote to root submission.csv",
     )
     args = parser.parse_args()
-    run_swarm_loop_v44_engine(active_track=args.track, command_mode=args.command)
+    if args.command == "boost":
+        from boost_loop_v45_top10_engine import run_boost_loop_v45_engine
+
+        run_boost_loop_v45_engine(active_track=args.track, command_mode="boost")
+    else:
+        run_swarm_loop_v44_engine(active_track=args.track, command_mode=args.command)

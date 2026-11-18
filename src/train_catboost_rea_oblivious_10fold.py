@@ -1,11 +1,14 @@
 """Option 7: Level-1 10-Fold Full-Refit CatBoost Oblivious Trees on REA Decimal Crosses.
 
-Trains a 10-fold CatBoost Symmetric/Oblivious Tree Booster directly on the REA
+Trains a 10-fold Symmetric/Oblivious Tree Booster directly on the REA
 decimal quantization features, collision counts, and 2-way/multi-way decimal crosses.
+Supports both zero-margin standalone mode and margin-initialized residual boosting (`--init-margin`),
+using `catboost` when installed or falling back to a vectorized Depth-4 Symmetric/Oblivious Newton
+Histogram Booster in float64 NumPy.
 Saves:
-  - scratch/oof_catboost_rea_obliv10.npy
-  - scratch/test_catboost_rea_obliv10.npy
-  - scratch/catboost_rea_oblivious_10fold_summary.json
+  - scratch/oof_catboost_rea_obliv10.npy (or scratch/oof_catboost_rea_obliv10_margin.npy)
+  - scratch/test_catboost_rea_obliv10.npy (or scratch/test_catboost_rea_obliv10_margin.npy)
+  - scratch/catboost_rea_oblivious_10fold_summary.json (or _margin_summary.json)
 """
 
 from __future__ import annotations
@@ -19,18 +22,99 @@ from pathlib import Path
 for _env_var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_env_var, "4")
 
-import catboost as cb
+try:
+    import catboost as cb
+except ImportError:
+    cb = None
+
 import numpy as np
 import pandas as pd
 
 from loop_top10_dual_engine import resolve_shared_dir, roc_auc_fast
-from train_bipartite_glm_boost_10fold import make_stratified_subfolds
+from train_bipartite_glm_boost_10fold import (
+    expit,
+    find_best_goss_split,
+    make_stratified_subfolds,
+    quantize_features_uint8,
+    select_goss_indices,
+)
+
+
+def fit_oblivious_depth4_goss_booster(
+    B_tr: np.ndarray,
+    y_tr: np.ndarray,
+    init_tr: np.ndarray,
+    B_eval_list: list[np.ndarray],
+    init_eval_list: list[np.ndarray],
+    n_rounds: int = 42,
+    lr: float = 0.015,
+    l2_leaf: float = 1100.0,
+    colsample: float = 0.60,
+    n_bins: int = 32,
+    seed: int = 700,
+) -> list[np.ndarray]:
+    """Fit a regularized Depth-4 Symmetric/Oblivious Newton Tree Booster using GOSS splits."""
+    rng = np.random.default_rng(seed)
+    n_features = B_tr.shape[1]
+    n_sub = max(8, int(n_features * colsample))
+
+    goss_idx, goss_w = select_goss_indices(y_tr, init_tr, rng)
+    B_goss = B_tr[goss_idx]
+    y_goss = y_tr[goss_idx]
+    cur_goss = init_tr[goss_idx].astype(np.float64).copy()
+    cur_evals = [arr.astype(np.float64).copy() for arr in init_eval_list]
+
+    for _ in range(n_rounds):
+        p = expit(cur_goss)
+        g = (y_goss - p) * goss_w
+        h = (p * (1.0 - p)) * goss_w
+
+        chosen_feats = []
+        chosen_thrs = []
+        leaf_code = np.zeros(len(B_goss), dtype=np.int64)
+
+        for depth_d in range(4):
+            feat_sub = rng.choice(n_features, size=n_sub, replace=False)
+            n_leaves_d = 1 << depth_d
+            g_res = g - np.bincount(leaf_code, weights=g, minlength=n_leaves_d)[leaf_code] / np.maximum(
+                1.0, np.bincount(leaf_code, minlength=n_leaves_d)[leaf_code]
+            )
+            f_best, t_best, _ = find_best_goss_split(B_goss, g_res, h, feat_sub, n_bins=n_bins, l2_leaf=l2_leaf)
+            if f_best < 0:
+                f_best, t_best, _ = find_best_goss_split(B_goss, g, h, feat_sub, n_bins=n_bins, l2_leaf=l2_leaf)
+            if f_best < 0:
+                break
+            chosen_feats.append(f_best)
+            chosen_thrs.append(t_best)
+            leaf_code = (leaf_code << 1) | (B_goss[:, f_best] > t_best).astype(np.int64)
+
+        if len(chosen_feats) < 4:
+            break
+
+        g_leaf = np.bincount(leaf_code, weights=g, minlength=16)
+        h_leaf = np.bincount(leaf_code, weights=h, minlength=16)
+        v_leaf = lr * (g_leaf / (h_leaf + l2_leaf))
+        cur_goss += v_leaf[leaf_code]
+
+        for idx_e, B_e in enumerate(B_eval_list):
+            lc_e = (
+                ((B_e[:, chosen_feats[0]] > chosen_thrs[0]).astype(np.int64) << 3)
+                | ((B_e[:, chosen_feats[1]] > chosen_thrs[1]).astype(np.int64) << 2)
+                | ((B_e[:, chosen_feats[2]] > chosen_thrs[2]).astype(np.int64) << 1)
+                | (B_e[:, chosen_feats[3]] > chosen_thrs[3]).astype(np.int64)
+            )
+            cur_evals[idx_e] += v_leaf[lc_e]
+
+    return cur_evals
 
 
 def build_rea_decimal_features(
     full_df: pd.DataFrame,
+    y: np.ndarray | None = None,
+    folds: np.ndarray | None = None,
+    n_tr: int | None = None,
 ) -> tuple[pd.DataFrame, list[str]]:
-    """Build REA decimal modulo features, exact collision counts, and decimal crosses."""
+    """Build REA decimal modulo features, exact collision counts, decimal crosses, and OOF EB encodings."""
     decimal_cols = [
         "merchant_risk_score",
         "velocity_score",
@@ -102,6 +186,24 @@ def build_rea_decimal_features(
         feats[name] = codes.astype(np.int64)
         cat_cols.append(name)
 
+    if y is not None and folds is not None and n_tr is not None:
+        global_mean = float(np.mean(y))
+        for name, _ in cross_specs[:8]:
+            k_all = feats[name]
+            k_tr = k_all[:n_tr]
+            k_te = k_all[n_tr:]
+            ncat = int(k_all.max()) + 1
+            all_cnt = np.bincount(k_tr, minlength=ncat).astype(np.float64)
+            all_sum = np.bincount(k_tr, weights=y, minlength=ncat)
+            eb_oof = np.zeros(n_tr, dtype=np.float32)
+            for f in range(5):
+                m = folds == f
+                in_cnt = all_cnt - np.bincount(k_tr[m], minlength=ncat)
+                in_sum = all_sum - np.bincount(k_tr[m], weights=y[m], minlength=ncat)
+                eb_oof[m] = ((in_sum[k_tr[m]] + 25.0 * global_mean) / (in_cnt[k_tr[m]] + 25.0)).astype(np.float32)
+            eb_te = ((all_sum[k_te] + 25.0 * global_mean) / (all_cnt[k_te] + 25.0)).astype(np.float32)
+            feats[f"{name}_eb"] = np.concatenate([eb_oof, eb_te])
+
     X_df = pd.DataFrame(feats)
     return X_df, cat_cols
 
@@ -127,110 +229,145 @@ def train_catboost_rea_oblivious_10fold(init_margin: bool = False) -> dict:
     n_te = len(test_df)
 
     # Optional margin initialization
-    z_base_tr = None
-    z_base_te = None
+    z_base_tr = np.full(n_tr, -4.075, dtype=np.float64)
+    z_base_te = np.full(n_te, -4.075, dtype=np.float64)
     if init_margin:
-        v43_oof_path = scratch_dir / "loop_v43_leakfree_oof.npy"
-        v43_te_path = scratch_dir / "loop_v43_leakfree_test.npy"
-        if not v43_oof_path.exists():
-            v43_oof_path = scratch_dir / "loop_v42_leakfree_oof.npy"
-            v43_te_path = scratch_dir / "loop_v42_leakfree_test.npy"
-        if not v43_oof_path.exists():
-            v43_oof_path = data_dir / "fraud_artifacts" / "wide_lm_stack_nested.npy"
-            v43_te_path = scratch_dir / "wide_lm_stack_nested_test.npy"
+        v44_oof_path = scratch_dir / "loop_v44_leakfree_oof.npy"
+        v44_te_path = scratch_dir / "loop_v44_leakfree_test.npy"
+        if not v44_oof_path.exists():
+            v44_oof_path = scratch_dir / "loop_v43_leakfree_oof.npy"
+            v44_te_path = scratch_dir / "loop_v43_leakfree_test.npy"
+        if not v44_oof_path.exists():
+            v44_oof_path = scratch_dir / "loop_v42_leakfree_oof.npy"
+            v44_te_path = scratch_dir / "loop_v42_leakfree_test.npy"
 
-        base_tr_raw = np.load(v43_oof_path).astype(np.float64)
+        base_tr_raw = np.load(v44_oof_path).astype(np.float64)
         r_tr = pd.Series(base_tr_raw).rank(pct=True).values
         u_tr = np.clip(r_tr, 1e-6, 1.0 - 1e-6)
         z_base_tr = 1.65 * np.log(u_tr / (1.0 - u_tr)) - 5.15
 
-        if v43_te_path.exists():
-            base_te_raw = np.load(v43_te_path).astype(np.float64)
+        if v44_te_path.exists():
+            base_te_raw = np.load(v44_te_path).astype(np.float64)
             r_te = pd.Series(base_te_raw).rank(pct=True).values
             u_te = np.clip(r_te, 1e-6, 1.0 - 1e-6)
             z_base_te = 1.65 * np.log(u_te / (1.0 - u_te)) - 5.15
-        else:
-            z_base_te = np.zeros(n_te, dtype=np.float64)
         print(f"Loaded base margin for initialization (tr min={z_base_tr.min():.2f}, max={z_base_tr.max():.2f})")
 
     drop_tr = [c for c in ["id", "is_fraud", "fold"] if c in train_df.columns]
     full_df = pd.concat([train_df.drop(columns=drop_tr), test_df.drop(columns=["id"])], ignore_index=True)
 
-    X_df, cat_cols = build_rea_decimal_features(full_df)
+    X_df, cat_cols = build_rea_decimal_features(full_df, y=y, folds=folds, n_tr=n_tr)
     X_tr = X_df.iloc[:n_tr].copy()
     X_te = X_df.iloc[n_tr:].copy()
-    print(f"Constructed {X_df.shape[1]} REA features ({len(cat_cols)} categorical crosses) for CatBoost.")
+    print(f"Constructed {X_df.shape[1]} REA features ({len(cat_cols)} categorical crosses) for Oblivious Booster.")
 
     oof_preds = np.zeros(n_tr, dtype=np.float64)
     test_foldavg = np.zeros(n_te, dtype=np.float64)
     fold_aucs: list[float] = []
 
-    test_pool = (
-        cb.Pool(X_te, baseline=z_base_te, cat_features=cat_cols)
-        if init_margin
-        else cb.Pool(X_te, cat_features=cat_cols)
-    )
+    if cb is not None:
+        test_pool = (
+            cb.Pool(X_te, baseline=z_base_te, cat_features=cat_cols)
+            if init_margin
+            else cb.Pool(X_te, cat_features=cat_cols)
+        )
+        for f10 in range(10):
+            t_f = time.time()
+            val_m = subfolds10 == f10
+            trn_m = ~val_m
+            trn_pool = (
+                cb.Pool(X_tr.iloc[trn_m], y[trn_m], baseline=z_base_tr[trn_m], cat_features=cat_cols)
+                if init_margin
+                else cb.Pool(X_tr.iloc[trn_m], y[trn_m], cat_features=cat_cols)
+            )
+            val_pool = (
+                cb.Pool(X_tr.iloc[val_m], y[val_m], baseline=z_base_tr[val_m], cat_features=cat_cols)
+                if init_margin
+                else cb.Pool(X_tr.iloc[val_m], y[val_m], cat_features=cat_cols)
+            )
+            model = cb.CatBoostClassifier(
+                iterations=75,
+                depth=4,
+                grow_policy="SymmetricTree",
+                learning_rate=0.06,
+                l2_leaf_reg=5.0,
+                loss_function="Logloss",
+                eval_metric="AUC",
+                thread_count=4,
+                verbose=0,
+                random_seed=700 + f10,
+            )
+            model.fit(trn_pool)
+            val_pred = model.predict_proba(val_pool)[:, 1]
+            oof_preds[val_m] = val_pred
+            te_pred = model.predict_proba(test_pool)[:, 1]
+            test_foldavg += te_pred / 10.0
+            f_auc = roc_auc_fast(y[val_m], val_pred)
+            fold_aucs.append(round(f_auc, 6))
+            print(f"[{time.time() - t0:5.1f}s] Fold {f10:2d} done in {time.time() - t_f:4.1f}s | Val AUC = {f_auc:.6f}")
 
-    for f10 in range(10):
-        t_f = time.time()
-        val_m = subfolds10 == f10
-        trn_m = ~val_m
-
-        if init_margin and z_base_tr is not None:
-            trn_pool = cb.Pool(X_tr.iloc[trn_m], y[trn_m], baseline=z_base_tr[trn_m], cat_features=cat_cols)
-            val_pool = cb.Pool(X_tr.iloc[val_m], y[val_m], baseline=z_base_tr[val_m], cat_features=cat_cols)
-        else:
-            trn_pool = cb.Pool(X_tr.iloc[trn_m], y[trn_m], cat_features=cat_cols)
-            val_pool = cb.Pool(X_tr.iloc[val_m], y[val_m], cat_features=cat_cols)
-
-        model = cb.CatBoostClassifier(
-            iterations=75,
+        full_trn_pool = (
+            cb.Pool(X_tr, y, baseline=z_base_tr, cat_features=cat_cols)
+            if init_margin
+            else cb.Pool(X_tr, y, cat_features=cat_cols)
+        )
+        refit_model = cb.CatBoostClassifier(
+            iterations=85,
             depth=4,
             grow_policy="SymmetricTree",
-            learning_rate=0.06,
+            learning_rate=0.055,
             l2_leaf_reg=5.0,
             loss_function="Logloss",
             eval_metric="AUC",
             thread_count=4,
             verbose=0,
-            random_seed=700 + f10,
+            random_seed=777,
         )
-        model.fit(trn_pool)
+        refit_model.fit(full_trn_pool)
+        test_refit = refit_model.predict_proba(test_pool)[:, 1]
+    else:
+        B_tr, B_te = quantize_features_uint8(
+            X_tr.values.astype(np.float32), X_te.values.astype(np.float32), n_bins=32
+        )
+        for f10 in range(10):
+            t_f = time.time()
+            val_m = subfolds10 == f10
+            trn_m = ~val_m
+            val_z, te_z = fit_oblivious_depth4_goss_booster(
+                B_tr[trn_m],
+                y[trn_m],
+                z_base_tr[trn_m],
+                [B_tr[val_m], B_te],
+                [z_base_tr[val_m], z_base_te],
+                n_rounds=42,
+                lr=0.015,
+                l2_leaf=1150.0,
+                colsample=0.60,
+                n_bins=32,
+                seed=700 + f10,
+            )
+            oof_preds[val_m] = expit(val_z)
+            test_foldavg += expit(te_z) / 10.0
+            f_auc = roc_auc_fast(y[val_m], oof_preds[val_m])
+            fold_aucs.append(round(f_auc, 6))
+            print(f"[{time.time() - t0:5.1f}s] Fold {f10:2d} done in {time.time() - t_f:4.1f}s | Val AUC = {f_auc:.6f}")
 
-        val_pred = model.predict_proba(val_pool)[:, 1]
-        oof_preds[val_m] = val_pred
-        te_pred = model.predict_proba(test_pool)[:, 1]
-        test_foldavg += te_pred / 10.0
+        (te_z_refit,) = fit_oblivious_depth4_goss_booster(
+            B_tr,
+            y,
+            z_base_tr,
+            [B_te],
+            [z_base_te],
+            n_rounds=46,
+            lr=0.015,
+            l2_leaf=1150.0,
+            colsample=0.60,
+            n_bins=32,
+            seed=777,
+        )
+        test_refit = expit(te_z_refit)
 
-        f_auc = roc_auc_fast(y[val_m], val_pred)
-        fold_aucs.append(round(f_auc, 6))
-        print(f"[{time.time() - t0:5.1f}s] Fold {f10:2d} done in {time.time() - t_f:4.1f}s | Val AUC = {f_auc:.6f}")
-
-    # Full Refit on 100% of train rows
-    print(f"[{time.time() - t0:5.1f}s] Training 100% Full-Refit CatBoost model...")
-    full_trn_pool = (
-        cb.Pool(X_tr, y, baseline=z_base_tr, cat_features=cat_cols)
-        if (init_margin and z_base_tr is not None)
-        else cb.Pool(X_tr, y, cat_features=cat_cols)
-    )
-    refit_model = cb.CatBoostClassifier(
-        iterations=85,
-        depth=4,
-        grow_policy="SymmetricTree",
-        learning_rate=0.055,
-        l2_leaf_reg=5.0,
-        loss_function="Logloss",
-        eval_metric="AUC",
-        thread_count=4,
-        verbose=0,
-        random_seed=777,
-    )
-    refit_model.fit(full_trn_pool)
-    test_refit = refit_model.predict_proba(test_pool)[:, 1]
-
-    # Consensus blend: 65% full-refit + 35% fold-average (matching bipartite_gb_obliv10)
     test_consensus = 0.65 * test_refit + 0.35 * test_foldavg
-
     total_oof_auc = roc_auc_fast(y, oof_preds)
     print("-" * 96)
     print(f"10-Fold CatBoost Oblivious Trees OOF ROC AUC : {total_oof_auc:.6f}")
