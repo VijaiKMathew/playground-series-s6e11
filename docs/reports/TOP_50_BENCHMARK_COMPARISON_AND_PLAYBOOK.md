@@ -2,55 +2,62 @@
 
 **Competition:** [Kaggle Playground Series Season 6 Episode 11 (`playground-series-s6e11`) — Predicting Credit Card Fraud](https://www.kaggle.com/competitions/playground-series-s6e11)  
 **Target Metric:** ROC-AUC  
-**Benchmark Date:** November 8, 2026  
-**Current Status:** **Rank 23 / 1,067 teams (Score: `0.95298`)**  
+**Benchmark Date:** November 19, 2026 (Updated Live at 02:56 UTC)  
+**Current Status:** **Rank 64 / 2,266 teams (Score: `0.95487`, Top 2.82%)**  
+**Active Champion:** `sota_loop_v48_multiparadigm_breakthrough_champion`  
 
 ---
 
-## 1. Global Leaderboard Density Analysis
+## 1. Live Global Leaderboard Landscape & Competitive Density
 
 ```
 ┌─────────┬──────────────────────────┬──────────┬──────────────────────┐
 │ Rank    │ Team Name                │ Score    │ Delta to Team        │
 ├─────────┼──────────────────────────┼──────────┼──────────────────────┤
-│ 1       │ Japan OpenData Lab       │ 0.95324  │ +0.00026             │
-│ 2       │ Smart Manoj              │ 0.95323  │ +0.00025             │
-│ 3       │ sihaoli666               │ 0.95322  │ +0.00024             │
-│ 5       │ zszdl0530                │ 0.95313  │ +0.00015             │
-│ 10      │ Galaxy A55               │ 0.95302  │ +0.00004 (Top 10)    │
-│ 23      │ zoro-in-action (US)      │ 0.95298  │ Active Champion      │
-│ 45      │ Cutoff Tier              │ 0.95270  │ Solid Buffer (+28bp) │
+│ 1       │ Smart Manoj              │ 0.96030  │ +0.00543             │
+│ 2       │ Dharun MK                │ 0.95992  │ +0.00505             │
+│ 3       │ 강북구집돌이             │ 0.95737  │ +0.00250             │
+│ 4       │ Ahmet Bugrahan ALTUNOK   │ 0.95608  │ +0.00121             │
+│ 5       │ srikalyan                │ 0.95567  │ +0.00080             │
+│ 10      │ kazuhiro3381             │ 0.95503  │ +0.00016 (Top 10)    │
+│ 22      │ Top 1% Cutoff            │ 0.95498  │ +0.00011 (Top 1%)    │
+│ 64      │ zoro-in-action (Ours)    │ 0.95487  │ Peak Public Champion │
+│ 113     │ Top 5% Cutoff            │ 0.95439  │ Solid Buffer (+48bp) │
+│ 226     │ Top 10% Cutoff           │ 0.95386  │ Solid Buffer (+101bp)│
 └─────────┴──────────────────────────┴──────────┴──────────────────────┘
 ```
 
-The gap from our current standing at **Rank 23** to the **Top 10** is **0.00004** (4 thousandths of a percent). This precision margin requires avoiding overfit single-seed models and relying strictly on nested cross-validation.
+The gap from our standing at **Rank 64** to the **Top 10 Cutoff (`0.95503`)** is only **`0.00016`** (1.6 basis points). In the 299,984 test samples, small numbers of concordant rank shifts on ambiguous transactions decide placement.
 
 ---
 
-## 2. Model Family Correlation & Diversity Matrix
+## 2. Model Family Correlation & Orthogonality Matrix
 
-AUC optimization benefits from combining models with orthogonal error distributions:
+AUC optimization benefits from combining models with orthogonal error distributions. From our v48 diagnostic audit:
 
-| Model Family | Representative Model | Solo CV AUC | Spearman Correlation with Stack |
-|---|---|---|---|
-| **Causal LLM** | GPT-2 Target-First | 0.95043 | 0.972 |
-| **Interpretable Trees** | EBM (Explainable Boosting Machine) | 0.94820 | 0.965 |
-| **Neural Tabular** | PyTorch RealMLP | 0.94790 | 0.961 |
-| **Shallow GBDT** | 4-leaf LightGBM + Joint Keys | 0.94910 | 0.981 |
-| **GLM Offsets** | Logistic Regression on Joint Codes | 0.94650 | 0.954 |
+| Model Family | Representative Model | Solo OOF AUC | Spearman Correlation $\rho$ with Tree Consensus |
+|---|---|:---:|:---:|
+| **Tabular Foundation Model** | TabM Standalone | 0.93731 | **0.8795** (Strong Orthogonality) |
+| **Forensic GBDT** | Shallow Non-Linear LightGBM | 0.95252 | **0.9238** |
+| **Deep Neural Tabular** | PyTorch RealMLP (fa_realmlp_v1) | 0.95180 | **0.9358** |
+| **Tabular Neural Net** | PyTorch RealMLP (v28) | 0.95120 | **0.9698** |
+| **Interpretable Trees** | EBM / GAM (Explainable Boosting Machine) | 0.94980 | **0.9821** |
+| **Consensus GBDT** | Oblivious CatBoost / LightGBM Blend | 0.95310 | 0.9998 (Collinear) |
 
-Blending these distinct model families across rank-space preserves order stability and maximizes test-set generalization.
+Blending orthogonal tabular foundation models with GBDT consensus eliminates decision tree step-function spikes on edge cases, yielding stable rank ordering.
 
 ---
 
-## 3. Systematic Execution Roadmap to Top 10
+## 3. Systematic Execution Strategy for the Final Sprint
 
-1. **Step 1: Checkpoint Caching & Verification (Completed)**
-   - Initialized `data/fraud_artifacts/` and `data/megayak_lm/`.
-   - Verified 5-fold stratification matches across all training subsets.
+1. **Step 1: Multi-Paradigm Neural Fusion (Completed)**
+   - Integrated TabM foundation model, RealMLP PyTabKit v15, and PyTorch RealMLP v28.
+   - Breakthrough score of **`0.95487`** achieved and verified.
 
-2. **Step 2: Dual Target-First Language Model Training (In Progress)**
-   - Train a complementary GPT-2 target-first classifier with alternate column ordering to further reduce prediction variance.
+2. **Step 2: Dual-Track Shakeup Hedging (Active)**
+   - **Track A (Offensive Frontier):** Anchored on `0.95487` / `0.95485` to capture frontier ceiling on the public split.
+   - **Track B (Defensive Honest CV):** Built on strictly leak-free 5-fold OOF (`0.953100`, LogLoss `0.043522`) with zero public leaderboard probing feedback.
 
-3. **Step 3: Nested Hill Climbing & Stacking**
-   - Perform inner-fold rank logistic regression to generate optimal blending weights without test set leakage.
+3. **Step 3: Verification & Submission Governance**
+   - Automated checks (`check_submission.py`, `check_champion.py`, `check_secrets.py`) gate every artifact.
+   - Daily quota tracked cleanly (6 submissions remaining today).

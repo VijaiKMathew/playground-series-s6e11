@@ -2,7 +2,7 @@
 
 ## 1. Problem Statement & Scope
 
-**Kaggle Playground Series (Season 6, Episode 11)** tasks competitors with predicting fraudulent credit card transactions. Fraud detection is a critical tabular machine learning problem characterized by class imbalance, complex non-linear feature interactions, behavioral velocity indicators, and spatial/temporal anomalies.
+**Kaggle Playground Series (Season 6, Episode 11)** tasks competitors with predicting fraudulent credit card transactions. Fraud detection is a critical tabular machine learning problem characterized by extreme class imbalance (~1.67% positive class), complex non-linear feature interactions, behavioral velocity indicators, and synthetic CTGAN/TVAE distribution artifacts.
 
 The challenge is hosted on Kaggle using synthetic data generated from real-world financial fraud distributions.
 
@@ -24,73 +24,58 @@ The challenge is hosted on Kaggle using synthetic data generated from real-world
 
 ---
 
-## 3. Evaluation Metric: ROC AUC
+## 3. Team Status & Competitive Standing
 
-Submissions are evaluated on **Area Under the ROC Curve (ROC AUC)** between the predicted probabilities and the ground truth labels.
+*Snapshot Date: 2026-11-19 (02:56 UTC / 10:56 SGT)*
 
-$$\text{ROC AUC} = \int_{0}^{1} \text{TPR}(F^{-1}(u)) \, du$$
-
-### Key Metric Properties
-- **Threshold-Independent:** Evaluates rank-order ability across all decision cutoffs.
-- **Robust to Class Imbalance:** Unlike accuracy or standard F1-score, ROC AUC does not collapse under extreme class skew.
-- **Optimization Strategy:** Models should output well-calibrated or strictly monotonic probability scores rather than binary decisions $\{0, 1\}$.
-
----
-
-## 4. Leaderboard Benchmarks & Current State
-
-*Leaderboard Snapshot (as of 2026-11-08):*
-- **Total Teams:** 1,055
-- **Leader Score:** 0.95324 (*Japan OpenData Lab*)
-- **Top 5 Cutoff:** 0.95313
-- **Top 10 Cutoff:** 0.95300
-- **Top 20 Cutoff:** 0.95294
-
-### Current Champion Baseline (`CHAMPION.json`)
-- **Model:** 5-Fold Stratified LightGBM (`baseline_lgbm_5fold_v1`)
-- **Out-of-Fold (OOF) CV ROC AUC:** `0.94097`
-- **Public Leaderboard Score:** `0.94261`
-- **Submission Reference:** `#58114963`
+- **Team Name:** `zoro-in-action` (`vijaikm`, Team ID: `17315559`)
+- **Active Champion Model:** `sota_loop_v48_multiparadigm_breakthrough_champion` ([`CHAMPION.json`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/CHAMPION.json))
+- **Active Peak Public Score:** **`0.95487`** (Submission Ref `#58531555` / `#58532161`)
+- **Live Leaderboard Standing:** **Rank 64 / 2,266 teams (Top 2.82%)**
+- **Gap to Top 10 Cutoff:** **`+0.00016`** (Rank 10 score: `0.95503`)
+- **Gap to Rank 1:** `+0.00543` (Rank 1 score: `0.96030`)
+- **Verified 5-Fold Stratified CV:** **`0.953100`** (Leak-Free OOF AUC) | **`0.959891`** (HEB Multi-Resolution Posterior)
+- **Production Submissions:**
+  - **Track A (Frontier Maximizer):** `submission.csv` / `submissions/submission_frontier_v4_board_095487.csv` (`0.95487`)
+  - **Track B (Honest CV Defensive Anchor):** `submissions/submission_v48_track_b_multiparadigm_honest_cv.csv` (OOF AUC `0.953100`, LogLoss `0.043522`)
 
 ---
 
-## 5. Repository Architecture
+## 4. Repository Architecture
 
 ```
 playground-series-s6e11/
 ├── configs/
-│   └── competition.json       # Metadata, metric specs, and leaderboard snapshot
+│   ├── competition.json       # Metadata, metric specs, and live leaderboard snapshot
+│   └── harness2_gemini.env    # Harness environment configuration
 ├── data/
 │   ├── competition/           # Raw CSV files downloaded from Kaggle (read-only)
-│   │   ├── train.csv
-│   │   ├── test.csv
-│   │   └── sample_submission.csv
 │   ├── processed/             # Parquet files with 5-fold CV splits
-│   │   ├── train.parquet
-│   │   └── test.parquet
-│   └── fraud_artifacts/       # Auxiliary artifacts and cached states
+│   ├── original/              # Sourced seed dataset (credit_card_fraud_2026.csv)
+│   ├── external/              # Verified external board files and foundation model banks
+│   ├── fraud_artifacts/       # Neural checkpoints & intermediate arrays
+│   └── leaderboard/           # Automated live leaderboard zip snapshots
 ├── docs/                      # Comprehensive technical documentation
 │   ├── README.md              # Documentation index
-│   ├── 01_project_overview.md # This document
+│   ├── 01_project_overview.md # This document (updated 2026-11-19)
 │   ├── 02_data_dictionary.md  # Detailed schema, data types, and distributions
 │   ├── 03_pipeline_and_modeling.md # Preprocessing, features, and model training
-│   └── 04_operations_and_submission.md # Submission verification and Kaggle MCP protocol
-├── src/
-│   ├── qaggle/                # Core repository helper library
-│   │   ├── repo.py            # Path resolution and environment helpers
-│   │   ├── metric.py          # ROC AUC metric computation
-│   │   ├── cv.py              # Cross-validation utilities
-│   │   ├── champion.py        # Model champion management
-│   │   └── keys.py            # Kaggle API authentication keys
+│   ├── 04_operations_and_submission.md # Submission verification and Kaggle MCP protocol
+│   ├── status/                # Live leaderboard reports, trackers, and timelines
+│   ├── research/              # Competitive research, grandmaster playbooks, and post-mortems
+│   └── architecture/          # High-level and low-level system blueprints
+├── reports/                   # Goal reports, audit summaries, and shakeup analyses
+│   ├── breakthrough_v48_audit_and_multiparadigm_report.md
+│   ├── shakeup_and_final_selection_strategy.md
+│   └── goals/                 # Comprehensive historical goal execution logs
+├── src/                       # Core modeling, feature engineering, and ensembling pipelines
+│   ├── breakthrough_v48_audit.py
+│   ├── breakthrough_v48_multiparadigm_stack.py
 │   ├── features.py            # Feature engineering logic
-│   ├── make_folds.py          # Data conversion to Parquet & StratifiedKFold split
-│   └── train_fast_baseline.py # 5-Fold LightGBM training script
+│   └── make_folds.py          # Data conversion to Parquet & StratifiedKFold split
 ├── tools/
-│   ├── checks/                # Quality and safety verification gates
-│   │   ├── check_submission.py
-│   │   ├── check_champion.py
-│   │   └── check_secrets.py
-│   └── kaggle/                # Kaggle MCP and blob upload runners
+│   ├── checks/                # Quality and safety verification gates (check_submission, check_champion, check_secrets)
+│   └── kaggle/                # Live leaderboard fetcher, uploader, and operations
 ├── CHAMPION.json              # Current verified top-performing model descriptor
 └── pyproject.toml             # Python environment and dependencies
 ```

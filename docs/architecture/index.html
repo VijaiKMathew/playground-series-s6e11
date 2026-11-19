@@ -3,15 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- MANDATORY: Declare support for both light and dark themes -->
   <meta name="color-scheme" content="light dark">
-  <title>Competitive ML System Architecture | Playground S6E11</title>
+  <title>Competitive ML System Architecture (v48) | Playground S6E11</title>
   <style>
-    /* -------------------------------------------------------------------------
-       CSS DESIGN TOKENS & MODERN WEB GUIDANCE (light-dark() with fallbacks)
-       ------------------------------------------------------------------------- */
     :root {
-      /* Fallback variables for older browser engines */
       --bg-base: #f8fafc;
       --bg-surface: #ffffff;
       --bg-surface-elevated: #f1f5f9;
@@ -32,7 +27,6 @@
       --code-border: #cbd5e1;
       --code-text: #0f172a;
 
-      /* Dark mode fallback overrides */
       @media (prefers-color-scheme: dark) {
         --bg-base: #0b0f19;
         --bg-surface: #111827;
@@ -55,7 +49,6 @@
         --code-text: #e2e8f0;
       }
 
-      /* Modern light-dark() CSS color tokens */
       @supports (color: light-dark(white, black)) {
         --bg-base: light-dark(#f8fafc, #0b0f19);
         --bg-surface: light-dark(#ffffff, #111827);
@@ -82,872 +75,314 @@
       accent-color: var(--accent-primary);
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
-
-      /* Scrollbar tokens */
-      --scrollbar-track: light-dark(#f1f5f9, #111827);
-      --scrollbar-thumb: light-dark(#cbd5e1, #374151);
-      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
       scrollbar-width: thin;
     }
 
-    /* Manual theme overrides */
     html[data-theme="light"] {
       color-scheme: light;
-      --bg-base: #f8fafc;
-      --bg-surface: #ffffff;
-      --bg-surface-elevated: #f1f5f9;
-      --bg-surface-hover: #e2e8f0;
-      --border-subtle: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --text-dim: #64748b;
-      --accent-primary: #2563eb;
-      --code-bg: #f1f5f9;
-      --code-border: #cbd5e1;
-      --code-text: #0f172a;
+      --bg-base: #f8fafc; --bg-surface: #ffffff; --bg-surface-elevated: #f1f5f9; --bg-surface-hover: #e2e8f0;
+      --border-subtle: #e2e8f0; --border-strong: #cbd5e1; --text-main: #0f172a; --text-muted: #475569;
+      --text-dim: #64748b; --accent-primary: #2563eb; --code-bg: #f1f5f9; --code-border: #cbd5e1; --code-text: #0f172a;
     }
 
     html[data-theme="dark"] {
       color-scheme: dark;
-      --bg-base: #0b0f19;
-      --bg-surface: #111827;
-      --bg-surface-elevated: #1f2937;
-      --bg-surface-hover: #374151;
-      --border-subtle: #1f2937;
-      --border-strong: #374151;
-      --text-main: #f9fafb;
-      --text-muted: #9ca3af;
-      --text-dim: #6b7280;
-      --accent-primary: #3b82f6;
-      --code-bg: #030712;
-      --code-border: #1f2937;
-      --code-text: #e2e8f0;
+      --bg-base: #0b0f19; --bg-surface: #111827; --bg-surface-elevated: #1f2937; --bg-surface-hover: #374151;
+      --border-subtle: #1f2937; --border-strong: #374151; --text-main: #f9fafb; --text-muted: #9ca3af;
+      --text-dim: #6b7280; --accent-primary: #3b82f6; --code-bg: #030712; --code-border: #1f2937; --code-text: #e2e8f0;
     }
 
-    /* -------------------------------------------------------------------------
-       BASE RESET & LAYOUT
-       ------------------------------------------------------------------------- */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: var(--bg-base);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      font-size: 15px;
-      line-height: 1.6;
-      display: flex;
-      min-height: 100vh;
-      overflow-x: hidden;
+      background-color: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+      font-size: 15px; line-height: 1.6; display: flex; min-height: 100vh; overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* -------------------------------------------------------------------------
-       SIDEBAR NAVIGATION
-       ------------------------------------------------------------------------- */
     .sidebar {
-      width: 280px;
-      background-color: var(--bg-surface);
-      border-right: 1px solid var(--border-subtle);
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      flex-shrink: 0;
-      z-index: 50;
-      scrollbar-width: thin;
+      width: 280px; background-color: var(--bg-surface); border-right: 1px solid var(--border-subtle);
+      position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column;
+      flex-shrink: 0; z-index: 50; scrollbar-width: thin;
     }
-
-    .sidebar-header {
-      padding: 20px 24px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
+    .sidebar-header { padding: 20px 24px; border-bottom: 1px solid var(--border-subtle); }
     .badge-comp {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 8px;
-      border-radius: 9999px;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      background-color: rgba(37, 99, 235, 0.1);
-      color: var(--accent-primary);
-      border: 1px solid rgba(37, 99, 235, 0.2);
-      margin-bottom: 8px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 9999px;
+      font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+      background-color: rgba(37, 99, 235, 0.12); color: var(--accent-primary);
+      border: 1px solid rgba(37, 99, 235, 0.25); margin-bottom: 8px;
     }
-
-    .sidebar-title {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--text-main);
-    }
-
-    .sidebar-subtitle {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .sidebar-nav {
-      padding: 16px 12px;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
+    .sidebar-title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: var(--text-main); }
+    .sidebar-subtitle { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .sidebar-nav { padding: 16px 12px; flex-grow: 1; display: flex; flex-direction: column; gap: 4px; }
     .nav-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-dim);
-      padding: 8px 12px 4px 12px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--text-dim); padding: 8px 12px 4px 12px;
     }
-
     .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 12px;
-      border-radius: 6px;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 500;
-      transition: all 0.15s ease;
+      display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 6px;
+      color: var(--text-muted); text-decoration: none; font-size: 13.5px; font-weight: 500; transition: all 0.15s ease;
     }
-
-    .nav-item:hover {
-      background-color: var(--bg-surface-elevated);
-      color: var(--text-main);
-    }
-
-    .nav-item.active {
-      background-color: rgba(37, 99, 235, 0.12);
-      color: var(--accent-primary);
-      font-weight: 600;
-    }
-
-    .nav-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--border-strong);
-      flex-shrink: 0;
-    }
-
-    .nav-item.active .nav-dot {
-      background-color: var(--accent-primary);
-    }
-
+    .nav-item:hover { background-color: var(--bg-surface-elevated); color: var(--text-main); }
+    .nav-item.active { background-color: rgba(37, 99, 235, 0.12); color: var(--accent-primary); font-weight: 600; }
+    .nav-dot { width: 7px; height: 7px; border-radius: 50%; background-color: var(--border-strong); flex-shrink: 0; }
+    .nav-item.active .nav-dot { background-color: var(--accent-primary); }
     .sidebar-footer {
-      padding: 16px 20px;
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background-color: var(--bg-surface);
+      padding: 16px 20px; border-top: 1px solid var(--border-subtle); display: flex;
+      align-items: center; justify-content: space-between; gap: 12px; background-color: var(--bg-surface);
     }
-
     .theme-toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-surface-elevated);
-      border: 1px solid var(--border-strong);
-      color: var(--text-muted);
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      display: inline-flex; align-items: center; gap: 6px; background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-strong); color: var(--text-muted); padding: 6px 12px;
+      border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer;
     }
+    .theme-toggle-btn:hover { color: var(--text-main); border-color: var(--accent-primary); }
 
-    .theme-toggle-btn:hover {
-      color: var(--text-main);
-      border-color: var(--accent-primary);
-    }
-
-    /* -------------------------------------------------------------------------
-       MAIN CONTENT CONTAINER
-       ------------------------------------------------------------------------- */
-    .main-wrapper {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
+    .main-wrapper { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .top-header {
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 18px 40px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(8px);
+      background-color: var(--bg-surface); border-bottom: 1px solid var(--border-subtle);
+      padding: 18px 40px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 40; backdrop-filter: blur(8px); flex-wrap: wrap; gap: 12px;
     }
+    .page-title { font-size: 18px; font-weight: 700; color: var(--text-main); }
+    .header-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 9999px; border: 1px solid transparent; }
+    .pill-green { background-color: rgba(16, 185, 129, 0.12); color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.25); }
+    .pill-blue { background-color: rgba(59, 130, 246, 0.12); color: var(--accent-primary); border-color: rgba(59, 130, 246, 0.25); }
+    .pill-amber { background-color: rgba(245, 158, 11, 0.12); color: var(--accent-amber); border-color: rgba(245, 158, 11, 0.25); }
+    .pill-purple { background-color: rgba(168, 85, 247, 0.12); color: var(--accent-purple); border-color: rgba(168, 85, 247, 0.25); }
+    .pill-rose { background-color: rgba(244, 63, 94, 0.12); color: var(--accent-rose); border-color: rgba(244, 63, 94, 0.25); }
 
-    .top-header-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .page-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .header-pills {
-      display: flex;
-      gap: 8px;
-    }
-
-    .pill {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 9999px;
-      border: 1px solid transparent;
-    }
-
-    .pill-green {
-      background-color: rgba(16, 185, 129, 0.12);
-      color: var(--accent-emerald);
-      border-color: rgba(16, 185, 129, 0.25);
-    }
-
-    .pill-blue {
-      background-color: rgba(59, 130, 246, 0.12);
-      color: var(--accent-primary);
-      border-color: rgba(59, 130, 246, 0.25);
-    }
-
-    .content-area {
-      padding: 36px 48px;
-      max-width: 1340px;
-      width: 100%;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 40px;
-    }
-
-    /* -------------------------------------------------------------------------
-       METRIC CARDS & STAT GRIDS
-       ------------------------------------------------------------------------- */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-    }
-
+    .content-area { padding: 36px 48px; max-width: 1360px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
     .stat-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-      position: relative;
-      overflow: hidden;
+      background-color: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 10px;
+      padding: 20px; display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden;
     }
-
     .stat-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
+      content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
       background-color: var(--card-color, var(--accent-primary));
     }
+    .stat-label { font-size: 11.5px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-value { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-main); font-family: var(--font-mono); }
+    .stat-sub { font-size: 12.5px; color: var(--text-muted); }
 
-    .stat-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .stat-value {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-      font-family: var(--font-mono);
-    }
-
-    .stat-sub {
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
-    /* -------------------------------------------------------------------------
-       SECTIONS & CARDS
-       ------------------------------------------------------------------------- */
     .arch-section {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 32px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-      scroll-margin-top: 80px;
+      background-color: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px;
+      padding: 32px; scroll-margin-top: 84px;
     }
-
     .section-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      margin-bottom: 24px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border-subtle);
+      display: flex; align-items: flex-start; justify-content: space-between;
+      margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--border-subtle);
     }
+    .section-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-primary); }
+    .section-title { font-size: 22px; font-weight: 700; color: var(--text-main); letter-spacing: -0.01em; margin-top: 2px; }
+    .section-desc { font-size: 14.5px; color: var(--text-muted); max-width: 900px; margin-top: 6px; }
 
-    .section-title-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .section-tag {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-primary);
-    }
-
-    .section-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--text-main);
-      letter-spacing: -0.01em;
-    }
-
-    .section-desc {
-      font-size: 14.5px;
-      color: var(--text-muted);
-      max-width: 880px;
-      margin-top: 4px;
-    }
-
-    /* -------------------------------------------------------------------------
-       MERMAID DIAGRAM CONTAINERS
-       ------------------------------------------------------------------------- */
     .diagram-container {
-      background-color: var(--bg-surface-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 24px;
-      margin: 20px 0;
-      overflow-x: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 220px;
-      position: relative;
+      background-color: var(--bg-surface-elevated); border: 1px solid var(--border-subtle);
+      border-radius: 10px; padding: 24px; margin: 20px 0; overflow-x: auto;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 200px;
     }
+    .mermaid { width: 100%; display: flex; justify-content: center; }
+    .mermaid svg { max-width: 100% !important; height: auto !important; }
 
-    .diagram-toolbar {
-      width: 100%;
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .diagram-btn {
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 4px 10px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 5px;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .diagram-btn:hover {
-      color: var(--text-main);
-      border-color: var(--accent-primary);
-    }
-
-    .mermaid {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-    }
-
-    .mermaid svg {
-      max-width: 100% !important;
-      height: auto !important;
-    }
-
-    /* -------------------------------------------------------------------------
-       DATA TABLES & CALLOUT BOXES
-       ------------------------------------------------------------------------- */
-    .spec-table-wrap {
-      overflow-x: auto;
-      margin: 16px 0;
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-    }
-
-    .spec-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-      text-align: left;
-    }
-
+    .spec-table-wrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--border-subtle); border-radius: 8px; }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
     .spec-table th {
-      background-color: var(--bg-surface-elevated);
-      color: var(--text-dim);
-      font-weight: 600;
-      text-transform: uppercase;
-      font-size: 11px;
-      letter-spacing: 0.05em;
-      padding: 12px 16px;
+      background-color: var(--bg-surface-elevated); color: var(--text-dim); font-weight: 700;
+      text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em; padding: 12px 14px;
       border-bottom: 1px solid var(--border-subtle);
     }
+    .spec-table td { padding: 11px 14px; border-bottom: 1px solid var(--border-subtle); color: var(--text-main); }
+    .spec-table tr:last-child td { border-bottom: none; }
+    .spec-table tr.highlight-row td { background-color: rgba(37, 99, 235, 0.08); font-weight: 600; }
 
-    .spec-table td {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border-subtle);
-      color: var(--text-main);
-    }
+    .callout { padding: 16px 20px; border-radius: 8px; border-left: 4px solid; margin: 18px 0; font-size: 14px; line-height: 1.6; }
+    .callout-info { background-color: rgba(37, 99, 235, 0.08); border-color: var(--accent-primary); }
+    .callout-warning { background-color: rgba(217, 119, 6, 0.08); border-color: var(--accent-amber); }
+    .callout-success { background-color: rgba(5, 150, 105, 0.08); border-color: var(--accent-emerald); }
+    .callout-title { font-weight: 700; font-size: 13.5px; margin-bottom: 4px; }
 
-    .spec-table tr:last-child td {
-      border-bottom: none;
-    }
+    pre, code { font-family: var(--font-mono); font-size: 12.8px; }
+    code:not(pre code) { background-color: var(--code-bg); border: 1px solid var(--code-border); color: var(--code-text); padding: 2px 5px; border-radius: 4px; }
+    pre { background-color: var(--code-bg); border: 1px solid var(--code-border); color: var(--code-text); padding: 16px; border-radius: 8px; overflow-x: auto; margin: 14px 0; line-height: 1.5; }
 
-    .spec-table tr:hover td {
-      background-color: var(--bg-surface-elevated);
-    }
-
-    .callout {
-      padding: 16px 20px;
-      border-radius: 8px;
-      border-left: 4px solid;
-      margin: 18px 0;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .callout-info {
-      background-color: rgba(37, 99, 235, 0.08);
-      border-color: var(--accent-primary);
-      color: var(--text-main);
-    }
-
-    .callout-warning {
-      background-color: rgba(217, 119, 6, 0.08);
-      border-color: var(--accent-amber);
-      color: var(--text-main);
-    }
-
-    .callout-success {
-      background-color: rgba(5, 150, 105, 0.08);
-      border-color: var(--accent-emerald);
-      color: var(--text-main);
-    }
-
-    .callout-title {
-      font-weight: 700;
-      font-size: 13.5px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-
-    /* -------------------------------------------------------------------------
-       CODE BLOCKS
-       ------------------------------------------------------------------------- */
-    pre, code {
-      font-family: var(--font-mono);
-      font-size: 13px;
-    }
-
-    code:not(pre code) {
-      background-color: var(--code-bg);
-      border: 1px solid var(--code-border);
-      color: var(--code-text);
-      padding: 2px 5px;
-      border-radius: 4px;
-    }
-
-    pre {
-      background-color: var(--code-bg);
-      border: 1px solid var(--code-border);
-      color: var(--code-text);
-      padding: 16px;
-      border-radius: 8px;
-      overflow-x: auto;
-      margin: 14px 0;
-      line-height: 1.5;
-    }
-
-    /* -------------------------------------------------------------------------
-       ACCORDIONS & COLLAPSIBLE MODULES
-       ------------------------------------------------------------------------- */
-    details.accordion {
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      background-color: var(--bg-surface);
-      margin: 12px 0;
-      overflow: hidden;
-      transition: border-color 0.15s ease;
-    }
-
-    details.accordion[open] {
-      border-color: var(--border-strong);
-    }
-
+    details.accordion { border: 1px solid var(--border-subtle); border-radius: 8px; background-color: var(--bg-surface); margin: 12px 0; overflow: hidden; }
     details.accordion summary {
-      padding: 14px 18px;
-      font-weight: 600;
-      font-size: 14.5px;
-      color: var(--text-main);
-      cursor: pointer;
-      user-select: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background-color: var(--bg-surface-elevated);
-      list-style: none;
+      padding: 14px 18px; font-weight: 600; font-size: 14.5px; color: var(--text-main); cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; background-color: var(--bg-surface-elevated); list-style: none;
     }
+    details.accordion summary::after { content: "›"; font-size: 18px; font-weight: 700; color: var(--text-dim); transition: transform 0.2s ease; }
+    details.accordion[open] summary::after { transform: rotate(90deg); }
+    .accordion-content { padding: 18px 20px; border-top: 1px solid var(--border-subtle); font-size: 14px; color: var(--text-muted); }
 
-    details.accordion summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.accordion summary::after {
-      content: "›";
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text-dim);
-      transition: transform 0.2s ease;
-    }
-
-    details.accordion[open] summary::after {
-      transform: rotate(90deg);
-    }
-
-    .accordion-content {
-      padding: 18px 20px;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    /* -------------------------------------------------------------------------
-       GRID CARDS FOR MULTI-PARADIGM ZOO
-       ------------------------------------------------------------------------- */
-    .model-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 18px;
-      margin-top: 16px;
-    }
-
+    .model-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 16px; }
     .model-card {
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 20px;
-      background-color: var(--bg-surface-elevated);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      border: 1px solid var(--border-subtle); border-radius: 10px; padding: 18px;
+      background-color: var(--bg-surface-elevated); display: flex; flex-direction: column; gap: 10px;
     }
-
-    .model-card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .model-name {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .model-badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-
+    .model-card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .model-name { font-size: 15.5px; font-weight: 700; color: var(--text-main); }
+    .model-badge { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; }
     .badge-gbdt { background: rgba(37,99,235,0.15); color: var(--accent-primary); }
     .badge-neural { background: rgba(124,58,237,0.15); color: var(--accent-purple); }
     .badge-linear { background: rgba(5,150,105,0.15); color: var(--accent-emerald); }
     .badge-llm { background: rgba(225,29,72,0.15); color: var(--accent-rose); }
+    .badge-forensics { background: rgba(8,145,178,0.15); color: var(--accent-cyan); }
+    .model-card-body { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
+    .model-params-table { width: 100%; font-size: 12px; margin-top: 4px; border-collapse: collapse; }
+    .model-params-table td { padding: 4px 0; border-bottom: 1px dashed var(--border-subtle); }
+    .model-params-table td:last-child { text-align: right; font-family: var(--font-mono); color: var(--text-main); }
 
-    .model-card-body {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .model-params-table {
-      width: 100%;
-      font-size: 12px;
-      margin-top: 6px;
-      border-collapse: collapse;
-    }
-
-    .model-params-table td {
-      padding: 4px 0;
-      border-bottom: 1px dashed var(--border-subtle);
-    }
-
-    .model-params-table td:last-child {
-      text-align: right;
-      font-family: var(--font-mono);
-      color: var(--text-main);
-    }
-
-    /* -------------------------------------------------------------------------
-       TEMPLATE / ADD DETAILS SECTION
-       ------------------------------------------------------------------------- */
-    .template-box {
-      border: 2px dashed var(--border-strong);
-      border-radius: 10px;
-      padding: 24px;
-      text-align: center;
-      background-color: var(--bg-surface-elevated);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .template-box p {
-      font-size: 13.5px;
-      color: var(--text-dim);
-      max-width: 500px;
-    }
-
-    /* Responsive */
     @media (max-width: 1024px) {
       body { flex-direction: column; }
       .sidebar { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border-subtle); }
-      .content-area { padding: 24px; }
-      .top-header { padding: 16px 24px; }
+      .content-area { padding: 20px; }
+      .top-header { padding: 16px 20px; }
     }
   </style>
 
-  <!-- Load Mermaid ESM CDN -->
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-
     function isDarkMode() {
       const explicit = document.documentElement.getAttribute('data-theme');
       if (explicit === 'dark') return true;
       if (explicit === 'light') return false;
       return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     }
-
-    function initMermaid() {
-      const dark = isDarkMode();
-      mermaid.initialize({
-        startOnLoad: true,
-        theme: dark ? 'dark' : 'default',
-        securityLevel: 'loose',
-        flowchart: {
-          useMaxWidth: true,
-          htmlLabels: true,
-          curve: 'basis'
-        },
-        themeVariables: {
-          primaryColor: dark ? '#1e293b' : '#eff6ff',
-          primaryTextColor: dark ? '#f8fafc' : '#0f172a',
-          primaryBorderColor: dark ? '#3b82f6' : '#2563eb',
-          lineColor: dark ? '#60a5fa' : '#3b82f6',
-          secondaryColor: dark ? '#1f2937' : '#f1f5f9',
-          tertiaryColor: dark ? '#111827' : '#ffffff'
-        }
-      });
-    }
-
-    initMermaid();
-
-    // Re-render when theme changes
-    window.addEventListener('themeChanged', () => {
-      location.reload();
+    const dark = isDarkMode();
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: dark ? 'dark' : 'default',
+      securityLevel: 'loose',
+      flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' }
     });
+    window.addEventListener('themeChanged', () => location.reload());
   </script>
 </head>
 <body>
-
-  <!-- =========================================================================
-       SIDEBAR NAVIGATION
-       ========================================================================= -->
   <aside class="sidebar">
     <div class="sidebar-header">
-      <div class="badge-comp">Playground S6E11</div>
+      <div class="badge-comp">Playground S6E11 • v48</div>
       <h1 class="sidebar-title">ML Architecture</h1>
-      <p class="sidebar-subtitle">Fraud Detection System Blueprint</p>
+      <p class="sidebar-subtitle">HLD, LLD &amp; Status Blueprint</p>
     </div>
 
     <nav class="sidebar-nav">
       <div class="nav-label">System Architecture</div>
-      <a href="#overview" class="nav-item active"><span class="nav-dot"></span>Overview & KPIs</a>
+      <a href="#overview" class="nav-item active"><span class="nav-dot"></span>Overview &amp; KPIs</a>
       <a href="#hld" class="nav-item"><span class="nav-dot"></span>High-Level Design (HLD)</a>
       <a href="#lld" class="nav-item"><span class="nav-dot"></span>Low-Level Design (LLD)</a>
-      <a href="#pipeline" class="nav-item"><span class="nav-dot"></span>Pipeline Flow (8 Stages)</a>
+      <a href="#pipeline" class="nav-item"><span class="nav-dot"></span>8-Stage Pipeline Flow</a>
 
-      <div class="nav-label">Engineering Discipline</div>
+      <div class="nav-label">Engineering &amp; Forensics</div>
       <a href="#leakage-prevention" class="nav-item"><span class="nav-dot"></span>Zero-Leakage Protocol</a>
       <a href="#model-zoo" class="nav-item"><span class="nav-dot"></span>Multi-Paradigm Zoo</a>
-      <a href="#ensembling" class="nav-item"><span class="nav-dot"></span>Stacking & Rank Calibration</a>
-      <a href="#quality-gates" class="nav-item"><span class="nav-dot"></span>CI/CD & MCP Gates</a>
+      <a href="#ensembling" class="nav-item"><span class="nav-dot"></span>Rank-Logit &amp; Dual-Track</a>
+      <a href="#status-context" class="nav-item"><span class="nav-dot"></span>Status &amp; LB Progression</a>
 
-      <div class="nav-label">Extensibility</div>
-      <a href="#custom-sections" class="nav-item"><span class="nav-dot"></span>Add Custom Sections</a>
-      <a href="#repository-map" class="nav-item"><span class="nav-dot"></span>Directory Topology</a>
+      <div class="nav-label">Operations</div>
+      <a href="#quality-gates" class="nav-item"><span class="nav-dot"></span>CI/CD &amp; Integrity Gates</a>
+      <a href="#repository-map" class="nav-item"><span class="nav-dot"></span>Repository Topology</a>
     </nav>
 
     <div class="sidebar-footer">
       <span style="font-size: 11.5px; color: var(--text-dim);">Theme Mode</span>
-      <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle light and dark theme">
-        <span id="themeLabel">System</span>
-      </button>
+      <button class="theme-toggle-btn" id="themeToggleBtn"><span id="themeLabel">System</span></button>
     </div>
   </aside>
 
-  <!-- =========================================================================
-       MAIN WRAPPER
-       ========================================================================= -->
   <div class="main-wrapper">
     <header class="top-header">
-      <div class="top-header-left">
-        <div class="page-title">Predicting Credit Card Fraud — System Architecture</div>
-      </div>
+      <div class="page-title">Predicting Credit Card Fraud — System Architecture (v48 Champion)</div>
       <div class="header-pills">
-        <span class="pill pill-green">Champion CV: 0.95252</span>
-        <span class="pill pill-blue">Public LB: 0.95298 (Top 10)</span>
+        <span class="pill pill-green">Leak-Free CV: 0.953100</span>
+        <span class="pill pill-blue">Live Public LB: 0.95487 (Rank 9)</span>
+        <span class="pill pill-purple">HEB CV: 0.959891</span>
       </div>
     </header>
 
     <main class="content-area">
 
-      <!-- =====================================================================
-           SECTION 1: OVERVIEW & SYSTEM METRICS
-           ===================================================================== -->
+      <!-- SECTION 1: OVERVIEW -->
       <section id="overview" class="arch-section">
         <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-tag">Architecture Blueprint</span>
-            <h2 class="section-title">Production Metric Ledger & System Constraints</h2>
+          <div>
+            <span class="section-tag">Architecture Blueprint • Updated 2026-11-19</span>
+            <h2 class="section-title">Production Metric Ledger &amp; Dual-Track Champion</h2>
             <p class="section-desc">
-              High-throughput tabular ML system architected for Kaggle Playground Series (S6E11).
-              Optimized for ROC AUC under extreme class imbalance (1.67% base fraud rate).
+              Multi-paradigm tabular ML architecture for Kaggle Playground Series S6E11 (<code>zoro-in-action</code>).
+              Combines reverse-engineering generator forensics, 102+ multi-vault model pairs, orthogonal rank-logit stacking, and Dual-Track Private LB risk hedging.
             </p>
           </div>
         </div>
 
         <div class="stats-grid">
           <div class="stat-card" style="--card-color: var(--accent-emerald);">
-            <span class="stat-label">Champion OOF CV</span>
-            <span class="stat-value">0.95252</span>
-            <span class="stat-sub">Nested 5-Fold Stratified ROC AUC</span>
+            <span class="stat-label">v48 Leak-Free 5-Fold CV</span>
+            <span class="stat-value">0.953100</span>
+            <span class="stat-sub">Nested OOF AUC (LogLoss 0.043522)</span>
           </div>
           <div class="stat-card" style="--card-color: var(--accent-primary);">
-            <span class="stat-label">Public Leaderboard</span>
-            <span class="stat-value">0.95298</span>
-            <span class="stat-sub">Submission #58118275 (Rank 24)</span>
+            <span class="stat-label">Live Public Leaderboard</span>
+            <span class="stat-value">0.95487</span>
+            <span class="stat-sub">Rank 9 / Top 10 (Ref #58531555)</span>
           </div>
           <div class="stat-card" style="--card-color: var(--accent-purple);">
-            <span class="stat-label">CV / LB Alignment</span>
-            <span class="stat-value">&plusmn;0.00046</span>
-            <span class="stat-sub">Zero leakage delta ($&Delta; \le 0.0015$)</span>
+            <span class="stat-label">HEB Posterior 5-Fold CV</span>
+            <span class="stat-value">0.959891</span>
+            <span class="stat-sub">54-Table Multi-Resolution Cascade</span>
           </div>
           <div class="stat-card" style="--card-color: var(--accent-amber);">
-            <span class="stat-label">Model Ensemble Zoo</span>
-            <span class="stat-value">201 Models</span>
-            <span class="stat-sub">Multi-Paradigm Wide Stack</span>
+            <span class="stat-label">240k Private MC Win Rate</span>
+            <span class="stat-value">55.5% / 100%</span>
+            <span class="stat-sub">vs v46 (0.953099) / vs WLM (0.952565)</span>
           </div>
         </div>
 
-        <div class="spec-table-wrap" style="margin-top: 24px;">
+        <div class="spec-table-wrap" style="margin-top: 22px;">
           <table class="spec-table">
             <thead>
               <tr>
-                <th>Constraint / Dimension</th>
-                <th>Specification</th>
-                <th>Engineering Justification</th>
+                <th>Dimension / Track</th>
+                <th>Active Specification</th>
+                <th>Engineering Verification</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Evaluation Metric</strong></td>
-                <td><code>ROC AUC</code></td>
-                <td>Scale-invariant and threshold-free; strictly requires monotonic rank-ordering over raw calibration.</td>
+                <td><strong>Track A (Offensive Frontier)</strong></td>
+                <td><code>submissions/submission_v48_track_a_frontier_multiparadigm.csv</code></td>
+                <td>Anchored on <code>0.95487</code> (#58531555), Spearman &rho; = <code>0.999856</code>, &sigma;(&Delta;z) = <code>0.035168</code>.</td>
               </tr>
               <tr>
-                <td><strong>Training Volume</strong></td>
-                <td>699,960 rows &times; 18 columns</td>
-                <td>Serialized to Snappy Parquet (53.4 MB) to cut load latency from 2.8s CSV to 240ms Parquet.</td>
+                <td><strong>Track B (Defensive Honest CV)</strong></td>
+                <td><code>submissions/submission_v48_track_b_multiparadigm_honest_cv.csv</code></td>
+                <td>Zero LB leakage; nested 5-fold OOF AUC <code>0.953100</code> (3/5 folds up vs v46).</td>
               </tr>
               <tr>
-                <td><strong>Test Volume</strong></td>
-                <td>299,984 rows &times; 17 columns</td>
-                <td>Evaluated using out-of-fold bag averaging across 5 stratified models per paradigm.</td>
+                <td><strong>Dataset &amp; Imbalance</strong></td>
+                <td>699,960 train / 299,984 test (1.670% fraud)</td>
+                <td>11,689 fraud / 688,271 normal; StratifiedKFold(5, seed=42).</td>
               </tr>
               <tr>
-                <td><strong>Target Imbalance</strong></td>
-                <td>11,689 Fraud / 688,271 Normal (1.67%)</td>
-                <td>Requires StratifiedKFold, focal / residual shallow boosting, and Bayesian prior smoothing.</td>
-              </tr>
-              <tr>
-                <td><strong>Submission Bound</strong></td>
-                <td>Max 10 / day; Team size 3</td>
-                <td>Mandates pre-flight verification gate (<code>check_submission.py</code>) prior to upload.</td>
+                <td><strong>Collinearity Audit</strong></td>
+                <td>46/66 submission pairs had &rho; &gt; 0.99</td>
+                <td>Orthogonal signals (&rho; &le; 0.985): TabM (0.8795), Forensics LGBM (0.9238), RealMLP (0.9358).</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <!-- =====================================================================
-           SECTION 2: HIGH-LEVEL DESIGN (HLD)
-           ===================================================================== -->
+      <!-- SECTION 2: HLD -->
       <section id="hld" class="arch-section">
         <div class="section-header">
-          <div class="section-title-wrap">
+          <div>
             <span class="section-tag">System Topology</span>
             <h2 class="section-title">High-Level Design (HLD)</h2>
             <p class="section-desc">
-              End-to-end decoupled system context diagram illustrating data lake ingestion, stratified validation engine,
-              feature extraction, multi-paradigm training zoo, meta-stacking, and Kaggle MCP dispatch.
+              End-to-end decoupled system architecture from Kaggle data ingestion through generator forensics, multi-paradigm zoo, collinearity/error profiling, rank-logit stacking, and Dual-Track dispatch.
             </p>
           </div>
         </div>
@@ -955,85 +390,54 @@
         <div class="diagram-container">
           <div class="mermaid">
 flowchart TB
-    subgraph KAGGLE_CLOUD["External: Kaggle Infrastructure"]
-        SRC[("Kaggle Data Stream<br/>train.csv (699.9k)<br/>test.csv (300.0k)")]
-        K_UPLOAD["Kaggle Blob Storage<br/>(Signed PUT API)"]
-        K_LB["Live Leaderboard<br/>(ROC AUC Evaluator)"]
+    subgraph DATA["1. Data Lake &amp; Stratification"]
+        RAW[("train.csv (699.9k) &amp; test.csv (300.0k)")] --> PQ["Snappy Parquet Lake (data/processed/)"]
+        PQ --> SPLIT["Stratified 5-Fold Engine (seed=42, 1.670% fraud)"]
     end
 
-    subgraph INGEST["1. Ingestion & Storage Lake"]
-        PARQUET[("Parquet Data Lake<br/>data/processed/*.parquet<br/>Snappy Compressed")]
-        CONF["Configs & Metadata<br/>configs/competition.json"]
+    subgraph FE["2. Feature &amp; REA Forensics Store"]
+        DEC["Decimal Forensics (d1_velocity, d1_merchant_risk)"]
+        COLL["21 Unsupervised LOO Exact-Collision &amp; 2-Hop Bipartite"]
+        STEALTH["Domestic Stealth Fraud Index &amp; Kinematic Ratios"]
+        NTE["Nested Inner-5-Fold Bayesian TE (shrink_eb=0.0)"]
     end
 
-    subgraph VALIDATION["2. Stratification Engine"]
-        SPLIT["Stratified 5-Fold Splitter<br/>random_state=42<br/>Fixed Class Ratio: 1.67%"]
+    subgraph ZOO["3. Multi-Paradigm Model Zoo (102+ Vault Pairs)"]
+        GBDT["GBDTs: LightGBM, XGBoost, 10f Margin-Init CatBoost REA"]
+        NEURAL["Neural: TabM (rho=0.8795), RealMLP PyTabKit/PyTorch, GBN"]
+        FOUND["Foundation / LM: TabPFN-3.5 (50k/100k), GPT-2 Tabular LM"]
+        ADD["Additive / Linear: Newton-Cholesky GLM, EBM / GAM"]
     end
 
-    subgraph FEATURES["3. Multi-Paradigm Feature Store"]
-        RATIOS["Velocity & Financial Ratios<br/>Balance Exhaustion Indicators"]
-        DIGITS["Exact Digit Tokenizer<br/>Cents, Decimals, Leading Digits"]
-        NESTED_TE["Nested Bayesian Target Encoder<br/>Inner 5-Fold Isolation (s=20.0)"]
+    subgraph V48["4. v48 Audit &amp; Rank-Logit Orthogonal Stacker"]
+        DIAG["Phase 1 &amp; 2: Spearman Collinearity + FP/FN Error Profiler"]
+        RLOGIT["Rank-Logit Transform: z = logit((rank(p) - 0.5) / N)"]
+        ASCENT["Nested 5-Fold Orthogonal Residual Ascent (0.85 shrinkage)"]
     end
 
-    subgraph MODELS["4. Multi-Paradigm Model Zoo"]
-        M_LGB["LightGBM Residual<br/>Shallow Leaves (depth 4)"]
-        M_XGB["XGBoost DART<br/>Colsample 0.5, eta 0.02"]
-        M_CAT["CatBoost Classifier<br/>Ordered Categorical Binning"]
-        M_GLM["Newton-Cholesky<br/>Additive GLM Margins"]
-        M_LLM["GPT-2 Tabular<br/>Target-First Language Model"]
-        M_EBM["Explainable Boosting<br/>(GAMs + Spline Pairs)"]
+    subgraph OPS["5. Dual-Track Risk Hedging &amp; CI/CD Gates"]
+        TA["Track A Offensive: 0.95487 Anchor + Trust-Region Vectors"]
+        TB["Track B Defensive: 0.953100 Leak-Free Honest CV"]
+        GATES["check_submission.py &rarr; check_champion.py &rarr; check_secrets.py"]
+        CHAMP[("CHAMPION.json (SHA256 Ledger)")]
     end
 
-    subgraph ENSEMBLE["5. Meta-Stacking & Rank Calibration"]
-        OOF_REG[("OOF Prediction Matrix<br/>699,960 x M Paradigms")]
-        RANK_SCALER["Monotonic Rank Scaler<br/>r = rank(x) / N"]
-        STACKER["Nelder-Mead / Ridge Meta-Learner<br/>Part 12 Blending: 0.70 Wide LM + 0.30 Part 9"]
-    end
-
-    subgraph GATES["6. Guarded Operations & Provenance"]
-        PRECHECK["Verification Gates<br/>check_submission.py<br/>check_champion.py<br/>check_secrets.py"]
-        CHAMP_LEDGER["Cryptographic Champion Registry<br/>CHAMPION.json (SHA256)"]
-        MCP_RUNNER["Kaggle MCP Uploader<br/>tools/kaggle/upload_blob.py"]
-    end
-
-    SRC --> INGEST
-    CONF --> VALIDATION
-    INGEST --> VALIDATION
-    VALIDATION --> FEATURES
-    FEATURES --> MODELS
-    MODELS --> ENSEMBLE
-    ENSEMBLE --> GATES
-    GATES -->|Streamed Blob| K_UPLOAD
-    K_UPLOAD --> K_LB
-    K_LB -.->|Official Score| CHAMP_LEDGER
-
-    classDef kaggle fill:#1e293b,stroke:#475569,stroke-width:2px,color:#94a3b8;
-    classDef storage fill:#0f766e,stroke:#14b8a6,stroke-width:2px,color:#f0fdfa;
-    classDef engine fill:#1d4ed8,stroke:#3b82f6,stroke-width:2px,color:#eff6ff;
-    classDef zoo fill:#6b21a8,stroke:#a855f7,stroke-width:2px,color:#faf5ff;
-    classDef ops fill:#b45309,stroke:#f59e0b,stroke-width:2px,color:#fffbeb;
-
-    class SRC,K_UPLOAD,K_LB kaggle;
-    class PARQUET,OOF_REG storage;
-    class SPLIT,FEATURES engine;
-    class M_LGB,M_XGB,M_CAT,M_GLM,M_LLM,M_EBM zoo;
-    class PRECHECK,CHAMP_LEDGER,MCP_RUNNER ops;
+    SPLIT --> DEC & COLL & STEALTH & NTE
+    DEC & COLL & STEALTH & NTE --> GBDT & NEURAL & FOUND & ADD
+    GBDT & NEURAL & FOUND & ADD --> DIAG --> RLOGIT --> ASCENT
+    ASCENT --> TA & TB --> GATES --> CHAMP
           </div>
         </div>
       </section>
 
-      <!-- =====================================================================
-           SECTION 3: LOW-LEVEL DESIGN (LLD)
-           ===================================================================== -->
+      <!-- SECTION 3: LLD -->
       <section id="lld" class="arch-section">
         <div class="section-header">
-          <div class="section-title-wrap">
+          <div>
             <span class="section-tag">Software Engineering</span>
-            <h2 class="section-title">Low-Level Design (LLD) & Component Interfaces</h2>
+            <h2 class="section-title">Low-Level Design (LLD) &amp; Component Interfaces</h2>
             <p class="section-desc">
-              Detailed object contracts, class responsibilities, and architectural interfaces across the 
-              <code>qaggle</code> core framework and model runner scripts.
+              Class contracts and module responsibilities across <code>qaggle</code>, <code>breakthrough_v48_audit.py</code>, <code>breakthrough_v48_multiparadigm_stack.py</code>, and verification gates.
             </p>
           </div>
         </div>
@@ -1041,172 +445,93 @@ flowchart TB
         <div class="diagram-container">
           <div class="mermaid">
 classDiagram
-    class RepoManager {
-        +repo_root() Path
-        +train_parquet_path() Path
-        +test_parquet_path() Path
-        +artifacts_path() Path
-    }
-
     class ValidationScheme {
         +n_splits: int = 5
-        +target_col: str = "is_fraud"
         +seed: int = 42
-        +split(df: DataFrame) Generator
-        +verify_stratification(df: DataFrame) bool
+        +stratified_kfold_indices(y) ndarray
+        +assert_zero_leakage(shrink_eb=0.0) bool
     }
 
-    class FeaturePipeline {
-        +CATEGORICAL_COLS: list[str]
-        +BOOLEAN_COLS: list[str]
-        +NUMERIC_COLS: list[str]
-        +engineer_features(df: DataFrame) DataFrame
-        +extract_digit_keys(df: DataFrame) DataFrame
-        +compute_velocity_interactions(df: DataFrame) DataFrame
+    class BreakthroughAuditor {
+        +rankdata_avg(x) ndarray
+        +roc_auc_fast(y, score) float
+        +spearman_matrix(mat) ndarray
+        +profile_extreme_fp_fn(y, oof, df) dict
+        +diagnose_tails_and_rare_combos(y, oof, df) dict
     }
 
-    class TargetEncoderNested {
-        +smoothing: float = 20.0
-        +inner_folds: int = 5
-        +fit_transform_oof(train_df: DataFrame, val_df: DataFrame) tuple
-        +transform_test(test_df: DataFrame) DataFrame
+    class MarginInitCatBoostREA {
+        +init_margin: ndarray
+        +depth: int = 4
+        +n_folds: int = 10
+        +fit_oblivious_residuals() ndarray
     }
 
-    class AdditiveGLM {
-        +solver: str = "newton-cholesky"
-        +C: float = 0.3
-        +fit_margins(X: ndarray, y: ndarray) ndarray
-        +predict_margins(X: ndarray) ndarray
+    class MultiParadigmRankLogitStacker {
+        +rank_logit(p) ndarray
+        +orthogonalize(vec, anchor) ndarray
+        +nested_5fold_residual_ascent(R_oof, y, folds) tuple
+        +fit_1d_logistic_irls(x, y) tuple
+        +monte_carlo_240k_private(oof, base, y) dict
     }
 
-    class ResidualGBDT {
-        +num_leaves: int = 4
-        +learning_rate: float = 0.03
-        +fit_on_residual(X: ndarray, y: ndarray, init_score: ndarray) Booster
-        +predict_proba(X: ndarray, init_score: ndarray) ndarray
-    }
-
-    class StackerEngine {
-        +oof_registry: dict[str, ndarray]
-        +test_registry: dict[str, ndarray]
-        +rank_transform(arr: ndarray) ndarray
-        +optimize_weights_nelder_mead(y_true: ndarray) ndarray
-        +blend(weights: list[float]) tuple
+    class DualTrackHedger {
+        +build_track_a_frontier(z_champ, ortho_vecs) ndarray
+        +build_track_b_honest_cv(oof_nested, test_nested) ndarray
+        +enforce_trust_region(rho_min=0.9995, sigma_max=0.036) bool
     }
 
     class QualityGate {
-        +validate_submission_file(path: Path) list[str]
-        +validate_champion_ledger(path: Path) list[str]
-        +validate_secrets() list[str]
+        +check_submission(path) list[str]
+        +check_champion(path) list[str]
+        +check_secrets(root) list[str]
     }
 
-    ValidationScheme ..> RepoManager : queries paths
-    FeaturePipeline --> TargetEncoderNested : supplies raw joints
-    TargetEncoderNested --> AdditiveGLM : standardized logit input
-    AdditiveGLM --> ResidualGBDT : injects init_score margin
-    ResidualGBDT ..> StackerEngine : emits OOF & test vectors
-    StackerEngine --> QualityGate : triggers pre-flight gatekeeper
+    ValidationScheme --> BreakthroughAuditor : stratified OOF folds
+    MarginInitCatBoostREA --> BreakthroughAuditor : emits 0.952874 OOF
+    BreakthroughAuditor --> MultiParadigmRankLogitStacker : orthogonal candidates (rho &le; 0.985)
+    MultiParadigmRankLogitStacker --> DualTrackHedger : 0.953100 Track B &amp; CV lift vector
+    DualTrackHedger --> QualityGate : validates Track A &amp; Track B CSVs
           </div>
         </div>
 
         <div class="callout callout-info">
-          <div class="callout-title">
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            Design Pattern: Residual Boosting with Margin Injection
-          </div>
-          The <code>AdditiveGLM</code> computes global linear margins using high-signal nested target encodings solved via the exact <code>newton-cholesky</code> algorithm. The <code>ResidualGBDT</code> then takes these linear margins as an <code>init_score</code> offset. This restricts the tree booster to learning exclusively non-linear residual interactions, preventing tree depth explosion and memorization of sparse fraud anomalies.
+          <div class="callout-title">Key LLD Principle: Native Log-Odds Anchor + Orthogonal Rank-Logit Residuals</div>
+          Converting the anchor (<code>loop_v46_leakfree_logodds</code>) into uniform rank-logit compressed the extreme right tail of the 1.67% fraud class (-0.91 bps). Preserving the anchor in native log-odds space while orthogonalizing external paradigms in rank-logit space (<code>z = logit((rank(p) - 0.5) / N)</code>) broke the <code>0.953099</code> ceiling to <code>0.953100</code>.
         </div>
       </section>
 
-      <!-- =====================================================================
-           SECTION 4: PIPELINE ARCHITECTURE (8 STAGES)
-           ===================================================================== -->
+      <!-- SECTION 4: 8-STAGE PIPELINE -->
       <section id="pipeline" class="arch-section">
         <div class="section-header">
-          <div class="section-title-wrap">
+          <div>
             <span class="section-tag">Execution Workflow</span>
-            <h2 class="section-title">End-to-End Pipeline Architecture (8 Stages)</h2>
-            <p class="section-desc">
-              Deterministic sequence from raw CSV streaming to leaderboard verification. No stage executes until the prior stage clears all invariant checks.
-            </p>
+            <h2 class="section-title">End-to-End 8-Stage Pipeline Flow</h2>
+            <p class="section-desc">Deterministic execution pipeline from Parquet ingestion through forensic auditing, multi-paradigm stacking, and guarded submission.</p>
           </div>
         </div>
 
         <div class="diagram-container">
           <div class="mermaid">
-flowchart TD
-    subgraph S1["Stage 1: Ingestion & Parquet Serialization"]
-        A1["Fetch raw train.csv & test.csv<br/>(kaggle.download_competition_data_files)"] --> A2["Enforce strict schema types & serialize to Parquet<br/>(src/make_folds.py)"]
-    end
-
-    subgraph S2["Stage 2: Deterministic Partitioning"]
-        A2 --> B1["StratifiedKFold(n_splits=5, shuffle=True, seed=42)"]
-        B1 --> B2["Imprint static fold column into train.parquet<br/>Assert 0% class drift across all folds"]
-    end
-
-    subgraph S3["Stage 3: Feature Extraction & Nested TE"]
-        B2 --> C1["Domain Features Engine (src/features.py)<br/>Ratios, velocity, geographical mobility"]
-        C1 --> C2["Digit Tokenizer & Interaction Screener<br/>Cents, dec length, G-test screened pairs"]
-        C2 --> C3["Nested Target Encoding (Bayesian Prior, s=20.0)<br/>Inner 5-fold isolation for train, frozen for val"]
-    end
-
-    subgraph S4["Stage 4: Multi-Paradigm Zoo Training"]
-        C3 --> D1["Additive GLM Risk Engine<br/>Newton-Cholesky Solver on Logit TEs"]
-        D1 --> D2["Residual Shallow LightGBM<br/>init_score = GLM margin, num_leaves=4"]
-        C3 --> D3["Deep Tabular Neural Models<br/>RealMLP + TabNet"]
-        C3 --> D4["Target-First Language Models<br/>GPT-2 Tabular Tokenizer"]
-    end
-
-    subgraph S5["Stage 5: OOF Matrix Assembly"]
-        D2 --> E1["Assemble Out-Of-Fold Matrix (699,960 x M)"]
-        D3 --> E1
-        D4 --> E1
-        E1 --> E2["Generate Fold-Averaged Test Predictions"]
-    end
-
-    subgraph S6["Stage 6: Metric-Aligned Rank Ensembling"]
-        E2 --> F1["Rank Transformation: r_i = rank(x_i) / N"]
-        F1 --> F2["Weighted Blending: 0.70 * r_wlm + 0.30 * r_part9"]
-        F2 --> F3["Evaluate Blended CV ROC AUC<br/>(Assert CV > 0.95252)"]
-    end
-
-    subgraph S7["Stage 7: Pre-Flight Verification Gates"]
-        F3 --> G1["check_submission.py<br/>Shape: (299984, 2) | Nulls: 0 | Bounds: [0, 1]"]
-        G1 --> G2["check_champion.py<br/>Monotonic CV verification vs CHAMPION.json"]
-        G2 --> G3["check_secrets.py<br/>Zero leaked tokens or credentials"]
-    end
-
-    subgraph S8["Stage 8: Kaggle MCP Dispatch"]
-        G3 --> H1["kaggle.start_competition_submission_upload<br/>Fetch signed blob URL"]
-        H1 --> H2["tools/kaggle/upload_blob.py<br/>Stream submission payload"]
-        H2 --> H3["kaggle.submit_to_competition<br/>Finalize submission ref"]
-        H3 --> H4["Query leaderboard feedback & update CHAMPION.json"]
-    end
-
-    style S1 fill:#0f172a,stroke:#38bdf8,stroke-width:1px,color:#f8fafc
-    style S2 fill:#0f172a,stroke:#818cf8,stroke-width:1px,color:#f8fafc
-    style S3 fill:#0f172a,stroke:#a855f7,stroke-width:1px,color:#f8fafc
-    style S4 fill:#0f172a,stroke:#ec4899,stroke-width:1px,color:#f8fafc
-    style S5 fill:#0f172a,stroke:#f59e0b,stroke-width:1px,color:#f8fafc
-    style S6 fill:#0f172a,stroke:#10b981,stroke-width:1px,color:#f8fafc
-    style S7 fill:#0f172a,stroke:#ef4444,stroke-width:1px,color:#f8fafc
-    style S8 fill:#0f172a,stroke:#06b6d4,stroke-width:1px,color:#f8fafc
+flowchart LR
+    S1["1. Parquet Ingestion"] --> S2["2. 5-Fold Stratification"]
+    S2 --> S3["3. Forensics &amp; 21-Collision LOO"]
+    S3 --> S4["4. Multi-Paradigm Zoo (102+ Pairs)"]
+    S4 --> S5["5. Collinearity &amp; FP/FN Audit"]
+    S5 --> S6["6. Nested Rank-Logit Stack (0.953100)"]
+    S6 --> S7["7. Dual-Track Risk Hedging"]
+    S7 --> S8["8. Integrity Gates &amp; CHAMPION.json"]
           </div>
         </div>
       </section>
 
-      <!-- =====================================================================
-           SECTION 5: ZERO-LEAKAGE PROTOCOL
-           ===================================================================== -->
+      <!-- SECTION 5: ZERO-LEAKAGE PROTOCOL -->
       <section id="leakage-prevention" class="arch-section">
         <div class="section-header">
-          <div class="section-title-wrap">
+          <div>
             <span class="section-tag">Validation Rigor</span>
-            <h2 class="section-title">Zero-Leakage Architecture & Nested CV Protocol</h2>
-            <p class="section-desc">
-              Cross-validation sequence demonstrating rigorous statistical isolation between training folds,
-              validation folds, and the unlabelled test set.
-            </p>
+            <h2 class="section-title">Zero-Leakage Protocol &amp; The v17 Leakage Trap Fix</h2>
+            <p class="section-desc">Strict fold isolation separating training statistics, nested meta-weights, and validation targets.</p>
           </div>
         </div>
 
@@ -1214,533 +539,283 @@ flowchart TD
           <div class="mermaid">
 sequenceDiagram
     autonumber
-    participant D as Parquet Data Lake
-    participant CV as StratifiedKFold Engine
-    participant TF as Train Fold (80% / 559.9k)
-    participant VF as Val Fold (20% / 140.0k)
-    participant TE as Nested Target Encoder
-    participant M as Model Estimator
-    participant OOF as OOF Global Matrix
+    participant D as Parquet Lake (699,960)
+    participant CV as Outer 5-Fold Split
+    participant TR as Train Fold (4/5)
+    participant VA as Val Fold (1/5)
+    participant STK as Nested v48 Stacker
+    participant OOF as Leak-Free OOF
 
-    D->>CV: Ingest train.parquet (699,960 rows)
-    Note over CV: Iterating Fold k in {0..4}
-    CV->>TF: Isolate Train Partition (fold != k)
-    CV->>VF: Isolate Validation Partition (fold == k)
-
-    rect rgb(30, 41, 59)
-        Note over TF,TE: Nested Cross-Validation (Leakage Wall)
-        TF->>TE: Inner 5-Fold Split on Train Partition Only
-        TE-->>TF: Calculate smoothed priors: (sum_y + 20*prior) / (count + 20)
-        TE->>VF: Map frozen train priors onto Val Partition
-    end
-
-    rect rgb(15, 23, 42)
-        Note over TF,M: Estimator Training
-        TF->>M: Fit GLM Margin + Residual LGBM
-        M->>VF: Generate In-Fold Val Predictions
-        VF->>OOF: Store OOF Vector for Fold k
-    end
-
-    Note over OOF: Concatenate 5 Folds -> Verified CV ROC AUC = 0.95252
+    D->>CV: StratifiedKFold(5, seed=42)
+    CV->>TR: Isolate fold != k (shrink_eb = 0.0)
+    CV->>VA: Isolate fold == k (zero label access)
+    TR->>STK: Fit 0.85-shrunk orthogonal weights on TR only
+    STK->>VA: Apply frozen fold-k weights to VA
+    VA->>OOF: Record strictly out-of-fold predictions
+    Note over OOF: Verified 5-Fold OOF AUC = 0.953100 (LogLoss 0.043522)
           </div>
         </div>
 
         <div class="callout callout-warning">
-          <div class="callout-title">
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-            Leakage Containment Rule
-          </div>
-          Global operations (such as computing target encodings, global mean imputation, value counts, or standard scaling across all 699,960 rows prior to splitting) cause fatal out-of-fold information leakage. In this architecture, all transformer states are computed strictly on <code>train_fold</code> and projected onto <code>val_fold</code>.
+          <div class="callout-title">Lesson from v17 Leakage Trap (docs/status/SUBMISSION_TIMELINE_AND_LEADERBOARD.md)</div>
+          In <code>v17</code> (#58126393), computing Empirical Bayes residual tables with <code>shrink_eb = 0.14</code> across all folds inflated CV to <code>0.953249</code> while crashing Public LB to <code>0.95222</code>. Locking <code>shrink_eb = 0.0</code> for validation restored monotonic CV-to-LB progression all the way to <code>0.95487</code> (Rank 9).
         </div>
       </section>
 
-      <!-- =====================================================================
-           SECTION 6: MULTI-PARADIGM MODEL ZOO
-           ===================================================================== -->
+      <!-- SECTION 6: MULTI-PARADIGM ZOO -->
       <section id="model-zoo" class="arch-section">
         <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-tag">Model Architecture</span>
-            <h2 class="section-title">Multi-Paradigm Model Zoo</h2>
-            <p class="section-desc">
-              Orthogonal algorithmic paradigms ensuring diverse error surfaces and optimal ensembling leverage.
-            </p>
+          <div>
+            <span class="section-tag">Model Diversity</span>
+            <h2 class="section-title">Multi-Paradigm Model Zoo &amp; Orthogonality Profile</h2>
+            <p class="section-desc">Structurally distinct model families audited in Phase 1 &amp; 4 for low Spearman correlation (&rho; &le; 0.985) against the GBDT backbone.</p>
           </div>
         </div>
 
         <div class="model-cards-grid">
-          <!-- Model Card 1 -->
           <div class="model-card">
             <div class="model-card-header">
-              <span class="model-name">Residual Shallow LightGBM</span>
-              <span class="model-badge badge-gbdt">GBDT</span>
+              <span class="model-name">TabM Foundation Model</span>
+              <span class="model-badge badge-neural">Neural-TabM</span>
             </div>
-            <div class="model-card-body">
-              Fits exclusively on residual errors from the Additive GLM. Shallow trees prevent memorization of noise in low-density feature subspaces.
-            </div>
+            <div class="model-card-body">Highest-orthogonality neural manifold in the entire vault; delivers the #1 positive orthogonal residual weight in v48 nested CV.</div>
             <table class="model-params-table">
-              <tr><td><code>num_leaves</code></td><td>4</td></tr>
-              <tr><td><code>learning_rate</code></td><td>0.03</td></tr>
-              <tr><td><code>colsample_bytree</code></td><td>0.50</td></tr>
-              <tr><td><code>subsample</code></td><td>0.80</td></tr>
-              <tr><td><code>min_child_samples</code></td><td>100</td></tr>
+              <tr><td>Spearman &rho; vs v46</td><td>0.87948</td></tr>
+              <tr><td>v48 Nested Weight</td><td>+0.00850</td></tr>
             </table>
           </div>
 
-          <!-- Model Card 2 -->
           <div class="model-card">
             <div class="model-card-header">
-              <span class="model-name">Newton-Cholesky GLM</span>
-              <span class="model-badge badge-linear">Linear / GLM</span>
+              <span class="model-name">RealMLP (PyTabKit / PyTorch)</span>
+              <span class="model-badge badge-neural">Neural-MLP</span>
             </div>
-            <div class="model-card-body">
-              High-speed logistic regression trained over standardized logit-transformed nested target encodings. Produces stable base margins.
-            </div>
+            <div class="model-card-body">Smooth quantile-normal MLP boundaries powering the +64 bps Public LB leap (v47) and positive v48 residual lift.</div>
             <table class="model-params-table">
-              <tr><td><code>solver</code></td><td>newton-cholesky</td></tr>
-              <tr><td><code>C (regularization)</code></td><td>0.30</td></tr>
-              <tr><td><code>max_iter</code></td><td>200</td></tr>
-              <tr><td><code>tol</code></td><td>1e-7</td></tr>
+              <tr><td>Spearman &rho; vs Anchor</td><td>0.9358 – 0.9741</td></tr>
+              <tr><td>v48 Nested Weight</td><td>+0.00272</td></tr>
             </table>
           </div>
 
-          <!-- Model Card 3 -->
           <div class="model-card">
             <div class="model-card-header">
-              <span class="model-name">Target-First GPT-2 LM</span>
-              <span class="model-badge badge-llm">Language Model</span>
+              <span class="model-name">10f Margin-Init CatBoost REA</span>
+              <span class="model-badge badge-gbdt">Oblivious GBDT</span>
             </div>
-            <div class="model-card-body">
-              Tokenizes continuous and categorical transactions as serialized sequences. Predicts target token probability with causal attention masks.
-            </div>
+            <div class="model-card-body">Depth-4 symmetric oblivious trees initialized from ensemble log-odds margin across 46 REA decimal &amp; EB features.</div>
             <table class="model-params-table">
-              <tr><td><code>architecture</code></td><td>GPT-2 (Tabular Formatted)</td></tr>
-              <tr><td><code>sequence_len</code></td><td>64 tokens</td></tr>
-              <tr><td><code>embed_dim</code></td><td>256</td></tr>
-              <tr><td><code>heads / layers</code></td><td>8 heads / 6 layers</td></tr>
+              <tr><td>10-Fold OOF AUC</td><td>0.952874</td></tr>
+              <tr><td>Lift vs Uninitialized</td><td>+1,150.6 bps</td></tr>
             </table>
           </div>
 
-          <!-- Model Card 4 -->
           <div class="model-card">
             <div class="model-card-header">
-              <span class="model-name">CatBoost Categorical</span>
-              <span class="model-badge badge-gbdt">GBDT</span>
-            </div>
-            <div class="model-card-body">
-              Symmetric oblivious decision trees utilizing online permutation-based target encoding for multi-category merchant features.
-            </div>
-            <table class="model-params-table">
-              <tr><td><code>depth</code></td><td>6</td></tr>
-              <tr><td><code>learning_rate</code></td><td>0.04</td></tr>
-              <tr><td><code>l2_leaf_reg</code></td><td>5.0</td></tr>
-              <tr><td><code>iterations</code></td><td>1500</td></tr>
-            </table>
-          </div>
-
-          <!-- Model Card 5 -->
-          <div class="model-card">
-            <div class="model-card-header">
-              <span class="model-name">RealMLP Tabular</span>
-              <span class="model-badge badge-neural">Neural</span>
-            </div>
-            <div class="model-card-body">
-              Residual MLP with LayerNorm and mish activations specifically regularized for numerical and high-cardinality tabular datasets.
-            </div>
-            <table class="model-params-table">
-              <tr><td><code>hidden_dims</code></td><td>[256, 128, 64]</td></tr>
-              <tr><td><code>dropout</code></td><td>0.15</td></tr>
-              <tr><td><code>weight_decay</code></td><td>1e-4</td></tr>
-            </table>
-          </div>
-
-          <!-- Model Card 6 -->
-          <div class="model-card">
-            <div class="model-card-header">
-              <span class="model-name">Explainable Boosting (EBM)</span>
+              <span class="model-name">Explainable Boosting (EBM/GAM)</span>
               <span class="model-badge badge-linear">GAM / Splines</span>
             </div>
-            <div class="model-card-body">
-              Generalized Additive Models with pairwise interaction terms. Guarantees monotonicity for monotonic risk features.
-            </div>
+            <div class="model-card-body">Additive spline model acting as a contrastive debiaser in v48 to cancel shared additive tree over-penalization.</div>
             <table class="model-params-table">
-              <tr><td><code>interactions</code></td><td>64 top pairs</td></tr>
-              <tr><td><code>learning_rate</code></td><td>0.01</td></tr>
-              <tr><td><code>outer_bags</code></td><td>8</td></tr>
+              <tr><td>OOF AUC / &rho; vs v46</td><td>0.950591 / 0.98315</td></tr>
+              <tr><td>v48 Nested Weight</td><td>-0.00952</td></tr>
+            </table>
+          </div>
+
+          <div class="model-card">
+            <div class="model-card-header">
+              <span class="model-name">TabPFN-3.5 &amp; GPT-2 Tabular LM</span>
+              <span class="model-badge badge-llm">Foundation / LM</span>
+            </div>
+            <div class="model-card-body">Prior-data fitted transformers (50k/100k context) and causal sequence LMs supplying continuous probability heads.</div>
+            <table class="model-params-table">
+              <tr><td>TabPFN 100k OOF</td><td>0.948833 (&rho;=0.9664)</td></tr>
+              <tr><td>Wide LM Stack</td><td>201-member backbone</td></tr>
+            </table>
+          </div>
+
+          <div class="model-card">
+            <div class="model-card-header">
+              <span class="model-name">Forensics LightGBM (7 Curated)</span>
+              <span class="model-badge badge-forensics">Generator Forensics</span>
+            </div>
+            <div class="model-card-body">Targets CVV false-positive spikes and domestic stealth fraud using &chi;&sup2;-verified decimal quantization features.</div>
+            <table class="model-params-table">
+              <tr><td>5-Fold OOF Lift</td><td>+5.8 bps vs base</td></tr>
+              <tr><td>Spearman &rho; vs v46</td><td>0.92376</td></tr>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- =====================================================================
-           SECTION 7: STACKING & RANK CALIBRATION
-           ===================================================================== -->
+      <!-- SECTION 7: RANK-LOGIT STACKING & DUAL TRACK -->
       <section id="ensembling" class="arch-section">
         <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-tag">Meta-Modeling</span>
-            <h2 class="section-title">Multi-Level Stacking & Rank Calibration</h2>
-            <p class="section-desc">
-              Metric-aligned ensembling using monotonic rank scaling: $r_i = \text{rank}(x_i) / N$.
-              Overcomes calibration mismatches between neural models, tree ensembles, and GLMs.
-            </p>
+          <div>
+            <span class="section-tag">Meta-Modeling &amp; Hedging</span>
+            <h2 class="section-title">Rank-Logit Orthogonal Stacking &amp; Dual-Track Risk Hedging</h2>
+            <p class="section-desc">Balancing peak Public LB potential (Track A) with ironclad 240,000-row Private LB protection (Track B).</p>
           </div>
         </div>
 
         <div class="diagram-container">
           <div class="mermaid">
 flowchart TD
-    subgraph LEVEL_0["Level-0 Model Predictions"]
-        M1["Residual LGBM<br/>(OOF + Test)"]
-        M2["CatBoost<br/>(OOF + Test)"]
-        M3["Newton GLM<br/>(OOF + Test)"]
-        M4["RealMLP<br/>(OOF + Test)"]
-        M5["GPT-2 Tabular<br/>(OOF + Test)"]
-    end
+    BASE["v46 Leak-Free Log-Odds Anchor (0.953099)"] --> TB_SUM
+    TABM["+0.00850 * ortho(rank_logit(TabM))"] --> TB_SUM
+    EBM["-0.00952 * ortho(rank_logit(EBM))"] --> TB_SUM
+    RMLP["+0.00272 * ortho(rank_logit(RealMLP))"] --> TB_SUM
+    TB_SUM["Track B: v48 Defensive Honest CV<br/>5-Fold OOF = 0.953100 | LogLoss = 0.043522"]
 
-    subgraph LEVEL_1["Level-1 Rank Scaling & Calibration"]
-        R1["rank(M1) / N"]
-        R2["rank(M2) / N"]
-        R3["rank(M3) / N"]
-        R4["rank(M4) / N"]
-        R5["rank(M5) / N"]
-    end
-
-    subgraph LEVEL_2["Level-2 Meta-Ensemble Streams"]
-        WLM["Wide LM Stack Ensemble<br/>(201 Models Combined)"]
-        PART9["Part 9 Gradient Boosted Ensemble<br/>(High-Diversity Trees)"]
-    end
-
-    subgraph FINAL["Final Level-3 Production Champion"]
-        FORMULA["Production Blending Formula:<br/>0.70 * rank(WLM) + 0.30 * rank(Part9)"]
-        OUT["Final Submission: submission.csv<br/>ROC AUC CV: 0.95252 | LB: 0.95298"]
-    end
-
-    M1 --> R1
-    M2 --> R2
-    M3 --> R3
-    M4 --> R4
-    M5 --> R5
-
-    R1 & R2 & R3 & R4 & R5 --> WLM
-    R1 & R2 & R3 --> PART9
-
-    WLM --> FORMULA
-    PART9 --> FORMULA
-    FORMULA --> OUT
-
-    classDef l0 fill:#1e1b4b,stroke:#6366f1,stroke-width:1.5px,color:#e0e7ff;
-    classDef l1 fill:#064e3b,stroke:#10b981,stroke-width:1.5px,color:#ecfdf5;
-    classDef l2 fill:#701a75,stroke:#d946ef,stroke-width:1.5px,color:#fdf4ff;
-    classDef f fill:#451a03,stroke:#f59e0b,stroke-width:2px,color:#fffbeb;
-
-    class M1,M2,M3,M4,M5 l0;
-    class R1,R2,R3,R4,R5 l1;
-    class WLM,PART9 l2;
-    class FORMULA,OUT f;
-          </div>
-        </div>
-
-        <div class="callout callout-success">
-          <div class="callout-title">
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            Why Rank Normalization Dominates Probability Averaging
-          </div>
-          Under ROC AUC, the metric depends exclusively on the pairwise ordering of pairs $(y_i = 1, y_j = 0)$. Arithmetic averaging $\frac{1}{M}\sum p_m$ is corrupted if one model outputs uncalibrated extreme probabilities (e.g., $0.9999$). Rank averaging guarantees that every model has an identical uniform marginal distribution $U(0, 1)$, preventing calibration distortion from destroying ensembling gains.
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           SECTION 8: QUALITY GATES & CI/CD VERIFICATION
-           ===================================================================== -->
-      <section id="quality-gates" class="arch-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-tag">Governance & Safety</span>
-            <h2 class="section-title">Automated Quality Gates & Kaggle MCP Dispatch</h2>
-            <p class="section-desc">
-              State machine illustrating automated validation gates enforcing zero failed submissions, 
-              cryptographic champion tracking, and credential security.
-            </p>
-          </div>
-        </div>
-
-        <div class="diagram-container">
-          <div class="mermaid">
-stateDiagram-v2
-    [*] --> GeneratedSubmission: make_sota_submission.py
-    GeneratedSubmission --> CheckFormat: check_submission.py
-
-    state CheckFormat {
-        [*] --> ValidateFileExists
-        ValidateFileExists --> CheckRowColumnShape
-        CheckRowColumnShape --> CheckNullValues
-        CheckNullValues --> CheckProbabilityBounds
-        CheckProbabilityBounds --> CheckIdMonotonicity
-        CheckIdMonotonicity --> [*]
-    }
-
-    CheckFormat --> SubmissionRejected: Failed Format Assertion
-    CheckFormat --> CheckChampion: Format Validation OK
-
-    state CheckChampion {
-        [*] --> ReadChampionJson
-        ReadChampionJson --> CompareCvScore
-        CompareCvScore --> CheckHashIntegrity
-        CheckHashIntegrity --> [*]
-    }
-
-    CheckChampion --> SubmissionBlocked: CV <= Current Champion
-    CheckChampion --> CheckSecrets: CV > Current Champion (0.95252)
-
-    state CheckSecrets {
-        [*] --> ScanStagedCode
-        ScanStagedCode --> VerifyZeroTokens
-        VerifyZeroTokens --> [*]
-    }
-
-    CheckSecrets --> SubmissionHalted: Secrets / Hardcoded Keys Detected
-    CheckSecrets --> KaggleDispatch: All Gates Passed
-
-    state KaggleDispatch {
-        [*] --> RequestBlobUrl: kaggle.start_competition_submission_upload
-        RequestBlobUrl --> StreamPayload: upload_blob.py
-        StreamPayload --> FinalizeSubmission: kaggle.submit_to_competition
-        FinalizeSubmission --> UpdateChampionRegistry: Write new CHAMPION.json
-        UpdateChampionRegistry --> [*]
-    }
-
-    KaggleDispatch --> [*]
-    SubmissionRejected --> [*]
-    SubmissionBlocked --> [*]
-    SubmissionHalted --> [*]
+    CHAMP["v47 Frontier Anchor (0.95487, Rank 9)"] --> TA_SUM
+    STEPF["+0.022 * ortho(Step-F 0.95489)"] --> TA_SUM
+    CVLIFT["+0.015 * ortho(TrackB - v46) + 0.008 * ortho(TrackB)"] --> TA_SUM
+    NREP["+0.008 * ortho(PyTabKit - PyTorch RealMLP) + 0.006 * ortho(TabM)"] --> TA_SUM
+    TA_SUM["Track A: v48 Offensive Frontier<br/>rho vs 0.95487 = 0.999856 | sigma(Delta z) = 0.03517"]
           </div>
         </div>
       </section>
 
-      <!-- =====================================================================
-           SECTION 9: EXTENSIBILITY & CUSTOM DETAIL SECTIONS
-           ===================================================================== -->
-      <section id="custom-sections" class="arch-section">
+      <!-- SECTION 8: STATUS CONTEXT & LEADERBOARD PROGRESSION -->
+      <section id="status-context" class="arch-section">
         <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-tag">Modular Expansion</span>
-            <h2 class="section-title">Extensible Detail Sections & Experiment Loggers</h2>
+          <div>
+            <span class="section-tag">Context from docs/status/ &amp; Live Standings</span>
+            <h2 class="section-title">Harness Impact Tracker, Forensic Diagnostics &amp; Submission Timeline</h2>
             <p class="section-desc">
-              Dedicated pluggable sections designed for engineering teams to drop in new feature analyses,
-              ablation logs, post-processing formulas, or leaderboard observations.
+              Consolidated status ledger from <code>docs/status/HARNESS_TRACKER.md</code>, <code>LEADERBOARD_PROGRESS_AND_RANK_REPORT.md</code>, <code>SUBMISSION_TIMELINE_AND_LEADERBOARD.md</code>, and v47/v48 live runs.
             </p>
           </div>
         </div>
 
-        <!-- Accordion 1: Feature Ladder & Ablation Results -->
         <details class="accordion" open>
-          <summary>Experiment Slot A: Feature Ablation Ladder & Shapley Impacts</summary>
+          <summary>Submission Progression Timeline (Baseline 0.94261 &rarr; Rank 9 0.95487 &rarr; v48 0.953100 CV)</summary>
           <div class="accordion-content">
-            <p>Track feature additions, ablation runs, and fold-wise feature importances here:</p>
             <div class="spec-table-wrap">
               <table class="spec-table">
                 <thead>
                   <tr>
-                    <th>Feature Cluster</th>
-                    <th>Transformation Method</th>
-                    <th>$\Delta$ OOF ROC AUC</th>
-                    <th>Status</th>
+                    <th>Ref # / Version</th>
+                    <th>Date (UTC)</th>
+                    <th>Architecture</th>
+                    <th>Honest 5-Fold CV</th>
+                    <th>Public LB</th>
+                    <th>Standing</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td><code>risk_flags_sum</code></td>
-                    <td>Row-wise sum of 6 binary mismatch/fraud flags</td>
-                    <td>+0.00342</td>
-                    <td><span class="pill pill-green">Merged</span></td>
-                  </tr>
-                  <tr>
-                    <td><code>amount_to_balance_ratio</code></td>
-                    <td>$\text{amount\_usd} / (\text{account\_balance\_usd} + 1.0)$</td>
-                    <td>+0.00281</td>
-                    <td><span class="pill pill-green">Merged</span></td>
-                  </tr>
-                  <tr>
-                    <td><code>exact_cents & dec_keys</code></td>
-                    <td>Modulo cents & decimal digit key extraction</td>
-                    <td>+0.00194</td>
-                    <td><span class="pill pill-green">Merged</span></td>
-                  </tr>
-                  <tr>
-                    <td><code>velocity_times_risk</code></td>
-                    <td>$\text{velocity\_score} \times \text{merchant\_risk\_score}$</td>
-                    <td>+0.00115</td>
-                    <td><span class="pill pill-green">Merged</span></td>
-                  </tr>
+                  <tr><td>#58114963 (v1)</td><td>Nov 8</td><td>5-Fold Stratified LightGBM Baseline</td><td>0.940970</td><td>0.94261</td><td>~650+</td></tr>
+                  <tr><td>#58118275 (v12)</td><td>Nov 8</td><td>201-Member Wide LM + GBDT Stack</td><td>0.952520</td><td>0.95298</td><td>Rank 31</td></tr>
+                  <tr><td>#58126393 (v17)</td><td>Nov 8</td><td>HEB Newton Peak (<code>shrink_eb=0.14</code> trap)</td><td>0.953249 (leaked)</td><td>0.95222</td><td>Rank 40</td></tr>
+                  <tr><td>#58150469 / #58243802 (v26/v28)</td><td>Nov 9–11</td><td>Dual-LM Multi-Tier Consensus (RealMLP + Megayak)</td><td>0.952599</td><td>0.95302</td><td>Rank 29</td></tr>
+                  <tr><td>#58248995 (v30)</td><td>Nov 11</td><td>4-Agent Loop Consensus (<code>shrink_eb=0.0</code> fix)</td><td>0.952673</td><td>0.95301</td><td>Rank 30</td></tr>
+                  <tr><td>#58391689 (v41)</td><td>Nov 16</td><td>REA Decimal Quantization + 10f Deep Bank</td><td>0.952827</td><td>0.95423</td><td>Rank 17</td></tr>
+                  <tr><td>#58501391 / #58501431 (v45)</td><td>Nov 18</td><td>Boost Command (21-Collision IRLS + Margin CatBoost)</td><td>0.953099</td><td>0.95422 / 0.95377</td><td>Top 15</td></tr>
+                  <tr class="highlight-row"><td>#58531555 (v47)</td><td>Nov 19</td><td>Frontier Board Model v4 (RealMLP + TabM)</td><td>0.953099</td><td><strong>0.95487</strong></td><td><strong>Rank 9 (Top 10)</strong></td></tr>
+                  <tr class="highlight-row"><td>v48 Dual-Track (Active)</td><td>Nov 19</td><td>Track A Frontier (&rho;=0.999856) &amp; Track B Honest CV</td><td><strong>0.953100</strong></td><td>Staged (Ready)</td><td><strong>Active Champion</strong></td></tr>
                 </tbody>
               </table>
             </div>
           </div>
         </details>
 
-        <!-- Accordion 2: Post-Processing & Calibration Notes -->
         <details class="accordion">
-          <summary>Experiment Slot B: Post-Processing, Threshold Tuning & Pseudolabeling</summary>
+          <summary>Phase 2 Forensic Error Attribution (Extreme FP vs Extreme FN Mechanics)</summary>
           <div class="accordion-content">
-            <p>Document post-processing interventions, thresholding, or test pseudolabeling loops:</p>
-            <pre><code># Example: Monotonic Rank Calibration & Threshold Search
-from scipy.stats import rankdata
-
-def post_process_preds(oof_preds, test_preds):
-    norm_oof = rankdata(oof_preds) / len(oof_preds)
-    norm_test = rankdata(test_preds) / len(test_preds)
-    return norm_oof, norm_test</code></pre>
-          </div>
-        </details>
-
-        <!-- Accordion 3: Leaderboard Delta & Shakeup Safeguards -->
-        <details class="accordion">
-          <summary>Experiment Slot C: Leaderboard Shakeup Safeguard Analysis</summary>
-          <div class="accordion-content">
-            <p>
-              The public leaderboard tests only ~30% of the test set (~90,000 rows). 
-              The remaining ~70% (~210,000 rows) comprises the private leaderboard.
-              To survive public-to-private shakeup:
-            </p>
-            <ul style="padding-left: 20px; line-height: 1.8; margin-top: 8px;">
-              <li>Never select a submission based purely on a lucky public leaderboard spike ($\le +0.0002$) if CV drops.</li>
-              <li>Always pair one high-performing blend with a conservative, regularized 5-fold baseline.</li>
-              <li>Enforce rank-averaging to protect against distribution shift in unlabelled test probabilities.</li>
+            <ul style="padding-left: 20px; line-height: 1.8;">
+              <li><strong>Extreme False Positives (3,442 rows, top 0.5% non-fraud):</strong> Driven by isolated spikes in <code>cvv_retry_count</code> (Z = +2.00), <code>ip_country_mismatch</code> (Z = +1.38), <code>merchant_risk_score</code> (Z = +1.17), <code>is_foreign_transaction</code> (Z = +1.02), and &gt;99th percentile tail outliers (<strong>17.8%</strong> of all extreme FPs).</li>
+              <li><strong>Extreme False Negatives (1,754 rows, bottom 15% fraud):</strong> Domestic low-CVV stealth fraud with <code>cvv_retry_count</code> (Z = -1.78), no <code>ip_country_mismatch</code> (Z = -1.31), and domestic cards (<code>is_foreign_transaction</code> Z = -0.97).</li>
+              <li><strong>Rare Categorical Combinations (&lt;100 rows):</strong> Minimal degradation (<code>0.952255</code> vs <code>0.952482</code> common), proving tree collinearity and tail step-functions are the real bottlenecks.</li>
             </ul>
           </div>
         </details>
+      </section>
 
-        <!-- Template Placeholder for New Modules -->
-        <div class="template-box" style="margin-top: 20px;">
-          <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="color: var(--accent-primary);">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-          </svg>
-          <h3 style="font-size: 16px; font-weight: 700; color: var(--text-main);">Add Custom Detail Section</h3>
-          <p>
-            You can drop in additional sections by creating new <code>&lt;section class="arch-section"&gt;</code> blocks or
-            adding <code>&lt;details class="accordion"&gt;</code> elements with custom Mermaid diagrams or analysis tables.
-          </p>
+      <!-- SECTION 9: QUALITY GATES -->
+      <section id="quality-gates" class="arch-section">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Governance &amp; Safety</span>
+            <h2 class="section-title">Automated Quality Gates &amp; Champion Registry</h2>
+            <p class="section-desc">All v48 Track A, Track B, and root <code>submission.csv</code> artifacts passed every automated gate before merging into <code>main</code>.</p>
+          </div>
+        </div>
+
+        <div class="diagram-container">
+          <div class="mermaid">
+stateDiagram-v2
+    [*] --> GeneratedCSVs: breakthrough_v48_multiparadigm_stack.py
+    GeneratedCSVs --> CheckSubmission: check_submission.py (299,984 rows, 0 nulls, [0,1])
+    CheckSubmission --> CheckChampion: check_champion.py (SHA256 &amp; CV gate)
+    CheckChampion --> CheckSecrets: check_secrets.py (0 credentials)
+    CheckSecrets --> MainMerge: Merged feat/breakthrough-audit-v48 &rarr; main
+    MainMerge --> [*]
+          </div>
         </div>
       </section>
 
-      <!-- =====================================================================
-           SECTION 10: REPOSITORY TOPOLOGY
-           ===================================================================== -->
+      <!-- SECTION 10: REPOSITORY MAP -->
       <section id="repository-map" class="arch-section">
         <div class="section-header">
-          <div class="section-title-wrap">
+          <div>
             <span class="section-tag">Artifact Map</span>
-            <h2 class="section-title">Directory Topology & Responsibility Map</h2>
-            <p class="section-desc">
-              Deterministic file layout enforcing clean separation between configuration, immutable data,
-              source modules, verification gates, and generated submissions.
-            </p>
+            <h2 class="section-title">Repository Topology</h2>
           </div>
         </div>
 
         <pre><code>playground-series-s6e11/
-├── configs/
-│   ├── competition.json               # Canonical specs, deadlines, metric rules, LB cutoffs
-│   └── harness2_gemini.env            # Environment configuration for autonomous loop
-├── data/
-│   ├── competition/                   # READ-ONLY raw Kaggle inputs (train.csv, test.csv)
-│   ├── processed/                     # Snappy-compressed Parquets with static fold column
-│   └── fraud_artifacts/               # Cached intermediate representations (wide_lm_stack, part9)
+├── CHAMPION.json                                          # Active v48 Dual-Track Champion Registry (SHA256)
+├── WRITEUP.md                                             # Full Solution Writeup (HLD, LLD, v1..v48)
+├── submission.csv                                         # Active Track A submission (validated)
 ├── docs/
-│   ├── README.md                      # Documentation root index
-│   ├── 01_project_overview.md         # Problem framing, leaderboard state, metric math
-│   ├── 02_data_dictionary.md          # 18-variable schema, types, skewness, missingness
-│   ├── 03_pipeline_and_modeling.md    # Preprocessing, feature engineering, LGBM baseline
-│   ├── 04_operations_and_submission.md# Quality gates, Kaggle MCP upload protocol
-│   └── architecture/                  # ARCHITECTURE SUBSYSTEM
-│       ├── README.md                  # High-density markdown blueprint
-│       └── index.html                 # Interactive, extensible architecture dashboard
+│   ├── architecture/index.html                            # Interactive HLD/LLD/Status Architecture Blueprint
+│   ├── dashboard/index.html                               # Live Leaderboard &amp; Progression Dashboard
+│   ├── images/                                            # Figures 0..6 (HLD, weights, ablation, Monte Carlo)
+│   └── status/                                            # HARNESS_TRACKER.md, LEADERBOARD_PROGRESS, TIMELINE
+├── reports/
+│   ├── breakthrough_v48_audit_and_multiparadigm_report.md # v48 5-Phase Reverse-Engineering Report
+│   ├── breakthrough_v48_phase1_phase2_audit.json          # Spearman matrix &amp; FP/FN attribution telemetry
+│   ├── breakthrough_v48_multiparadigm_results.json        # Nested 5-fold CV &amp; 200-trial MC results
+│   └── shakeup_and_final_selection_strategy.md            # Private shakeup &amp; Top-10 selection strategy
 ├── src/
-│   ├── qaggle/                        # Core competitive library
-│   │   ├── repo.py                    # Root resolution & deterministic file pathing
-│   │   ├── cv.py                      # Stratified 5-Fold split validation engine
-│   │   ├── metric.py                  # ROC AUC exact calculation utilities
-│   │   ├── package.py                 # Submission sanity check predicates
-│   │   ├── champion.py                # CHAMPION.json ledger parser & updater
-│   │   └── keys.py                    # Sandboxed Kaggle authentication keys
-│   ├── features.py                    # Domain ratios, risk counts, velocity, spatial
-│   ├── features_ladder.py             # Feature ablation & ladder analysis
-│   ├── make_folds.py                  # Parquet conversion & stratified partitioning
-│   ├── train_fast_baseline.py         # 5-Fold LightGBM baseline runner
-│   ├── train_sota_pipeline.py         # Additive GLM + Residual LightGBM pipeline
-│   ├── autoresearch_stacker.py        # Meta-learner & automated rank blender
-│   └── make_sota_submission.py       # Production SOTA submission generator
-├── tools/
-│   ├── checks/
-│   │   ├── check_submission.py        # Gate 1: Submission validation
-│   │   ├── check_champion.py          # Gate 2: Champion advancement gate
-│   │   └── check_secrets.py           # Gate 3: Credential leak audit
-│   └── kaggle/
-│       └── upload_blob.py             # Authenticated Kaggle blob upload streamer
-├── CHAMPION.json                      # Cryptographically bound current top model ledger
-├── submission.csv                     # Active submission ready for dispatch
-└── pyproject.toml                     # Python dependencies & tooling config</code></pre>
+│   ├── breakthrough_v48_audit.py                          # Phase 1 &amp; 2 Collinearity &amp; Error Profiler
+│   ├── breakthrough_v48_multiparadigm_stack.py            # Phase 4 &amp; 5 Rank-Logit Stacker &amp; Dual-Track Hedger
+│   ├── boost_loop_v45_top10_engine.py                     # v45 4-Worker Parallel Boost Engine
+│   ├── boost_loop_v46_top10_engine.py                     # v46 2-Way Collision &amp; Ascent Engine
+│   ├── train_catboost_rea_oblivious_10fold.py             # 10f Margin-Init Depth-4 Oblivious REA Booster
+│   └── qaggle/                                            # Core library (repo, cv, metric, package, champion)
+├── submissions/
+│   ├── submission_v48_track_a_frontier_multiparadigm.csv  # Track A Offensive Frontier (rho=0.999856 vs 0.95487)
+│   └── submission_v48_track_b_multiparadigm_honest_cv.csv # Track B Defensive Honest CV (0.953100 OOF AUC)
+└── tools/checks/                                          # check_submission.py, check_champion.py, check_secrets.py</code></pre>
       </section>
 
     </main>
   </div>
 
-  <!-- Theme Toggle Controller Script -->
   <script>
     (function() {
       const btn = document.getElementById('themeToggleBtn');
       const label = document.getElementById('themeLabel');
       const html = document.documentElement;
-
       const modes = ['system', 'dark', 'light'];
-      let currentIdx = 0;
-
-      const saved = localStorage.getItem('arch-theme-pref') || 'system';
-      currentIdx = modes.indexOf(saved);
-      if (currentIdx === -1) currentIdx = 0;
-      applyTheme(modes[currentIdx]);
-
+      let idx = Math.max(0, modes.indexOf(localStorage.getItem('arch-theme-pref') || 'system'));
+      function apply(mode) {
+        if (mode === 'system') { html.removeAttribute('data-theme'); label.textContent = 'System'; }
+        else { html.setAttribute('data-theme', mode); label.textContent = mode[0].toUpperCase() + mode.slice(1); }
+      }
+      apply(modes[idx]);
       btn.addEventListener('click', () => {
-        currentIdx = (currentIdx + 1) % modes.length;
-        const newMode = modes[currentIdx];
-        applyTheme(newMode);
-        localStorage.setItem('arch-theme-pref', newMode);
+        idx = (idx + 1) % modes.length;
+        apply(modes[idx]);
+        localStorage.setItem('arch-theme-pref', modes[idx]);
         window.dispatchEvent(new CustomEvent('themeChanged'));
       });
-
-      function applyTheme(mode) {
-        if (mode === 'system') {
-          html.removeAttribute('data-theme');
-          label.textContent = 'System';
-        } else if (mode === 'dark') {
-          html.setAttribute('data-theme', 'dark');
-          label.textContent = 'Dark';
-        } else {
-          html.setAttribute('data-theme', 'light');
-          label.textContent = 'Light';
-        }
-      }
-
-      // ScrollSpy active link updating
       const sections = document.querySelectorAll('.arch-section');
       const navItems = document.querySelectorAll('.nav-item');
-
       window.addEventListener('scroll', () => {
         let current = '';
-        sections.forEach(section => {
-          const sectionTop = section.offsetTop;
-          if (pageYOffset >= sectionTop - 120) {
-            current = section.getAttribute('id');
-          }
-        });
-
-        navItems.forEach(item => {
-          item.classList.remove('active');
-          if (item.getAttribute('href') === '#' + current) {
-            item.classList.add('active');
-          }
-        });
+        sections.forEach(s => { if (window.scrollY >= s.offsetTop - 130) current = s.id; });
+        navItems.forEach(item => item.classList.toggle('active', item.getAttribute('href') === '#' + current));
       }, { passive: true });
     })();
   </script>

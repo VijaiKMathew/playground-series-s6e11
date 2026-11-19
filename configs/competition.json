@@ -14,27 +14,29 @@
   "license": "CC BY 4.0",
   "submission_file": "submission.csv",
   "leaderboard_snapshot": {
-    "date": "2026-11-08",
-    "total_teams": 1067,
+    "date": "2026-11-19T02:56:28Z",
+    "total_teams": 2266,
     "our_team": {
       "name": "zoro-in-action",
-      "rank": 23,
-      "score": 0.95298,
-      "cv_score": 0.95252,
-      "submission_ref": 58118275
+      "team_id": 17315559,
+      "rank": 64,
+      "score": 0.95487,
+      "cv_score": 0.953100,
+      "submission_ref": 58531555
     },
     "leader": {
-      "team": "Japan OpenData Lab",
-      "score": 0.95324
+      "team": "Smart Manoj",
+      "score": 0.96030
     },
-    "top_5_cutoff": 0.95313,
-    "top_10_cutoff": 0.95302,
-    "gap_to_top_10": 4e-05
+    "top_5_cutoff": 0.95567,
+    "top_10_cutoff": 0.95503,
+    "top_1pct_cutoff": 0.95498,
+    "gap_to_top_10": 0.00016
   },
   "grandmaster_playbook_policy": {
     "dual_selection_protocol": {
-      "selection_1_apex": "submission_sota_grandmaster_blend_v14.csv (Peak Validated Multi-Paradigm Ensemble)",
-      "selection_2_honest_cv_anchor": "submission_pure_cv_honest_anchor.csv (Pure 5-Fold Stratified CV, Zero Public LB Feedback)"
+      "selection_1_apex": "submission.csv / submission_frontier_v4_board_095487.csv (Track A: RealMLP + TabM Foundation Model Peak LB 0.95487, Ref 58531555)",
+      "selection_2_honest_cv_anchor": "submissions/submission_v48_track_b_multiparadigm_honest_cv.csv (Track B: 5-Fold Leak-Free OOF 0.953100, Zero Public LB Leakage, Ref 58534345)"
     },
     "ensemble_allocation": {
       "trees_pct": 50,
