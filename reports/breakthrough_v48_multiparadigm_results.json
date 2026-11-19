@@ -1,0 +1,83 @@
+{
+  "n_models_stacked": 5,
+  "paradigms": [
+    "EBM-GAM",
+    "GBDT-Sovereign",
+    "GLM-Linear",
+    "Neural-RealMLP",
+    "Neural-TabM"
+  ],
+  "model_summary": [
+    {
+      "name": "tabm_standalone",
+      "family": "Neural-TabM",
+      "oof_auc": 0.937314,
+      "rho_vs_anchor": 0.879478
+    },
+    {
+      "name": "bp_ebm_g2_glminit",
+      "family": "EBM-GAM",
+      "oof_auc": 0.950591,
+      "rho_vs_anchor": 0.983147
+    },
+    {
+      "name": "bp_glm_plain_g2_s50",
+      "family": "GLM-Linear",
+      "oof_auc": 0.950625,
+      "rho_vs_anchor": 0.982735
+    },
+    {
+      "name": "fa_realmlp_v1",
+      "family": "Neural-RealMLP",
+      "oof_auc": 0.945838,
+      "rho_vs_anchor": 0.935769
+    }
+  ],
+  "baseline_v46_leakfree_oof_auc": 0.953099,
+  "track_b_leakfree_5fold_oof_auc": 0.9531,
+  "track_b_delta_bps_vs_v46": 0.003,
+  "track_b_fold_aucs": [
+    0.95183,
+    0.95471,
+    0.952482,
+    0.952111,
+    0.954363
+  ],
+  "v46_fold_aucs": [
+    0.95181,
+    0.954741,
+    0.952493,
+    0.952107,
+    0.954339
+  ],
+  "track_b_oof_logloss": 0.043522,
+  "track_b_oof_rho_vs_v46": 0.999918,
+  "monte_carlo_200_trials_240k": {
+    "mean_delta_bps": 0.02,
+    "std_delta_bps": 0.166,
+    "win_rate_pct": 55.5,
+    "min_delta_bps": -0.414,
+    "max_delta_bps": 0.439
+  },
+  "learned_ortho_weights": {
+    "bp_ebm_g2_glminit": -0.00952,
+    "tabm_standalone": 0.0085,
+    "fa_realmlp_v1": 0.00272,
+    "bp_glm_plain_g2_s50": 0.0
+  },
+  "track_a": {
+    "file": "submissions/submission_v48_track_a_frontier_multiparadigm.csv",
+    "bytes": 5366362,
+    "sha256": "618f0dc93d725ff4f47aa3bf7a37cc3b4e7b4fba427538378e1b936baa9d0046",
+    "spearman_vs_champ_v4_095487": 0.999856,
+    "spearman_vs_step_f_095489": 0.999933,
+    "spearman_vs_track_b_v48": 0.987604,
+    "sigma_delta_z": 0.035168
+  },
+  "track_b": {
+    "file": "submissions/submission_v48_track_b_multiparadigm_honest_cv.csv",
+    "bytes": 5312088,
+    "sha256": "9fef75726e261abe145a3e44963bbe5f646598ea53eb5b272aff1c324c94323c",
+    "spearman_vs_champ_v4_095487": 0.987829
+  }
+}
