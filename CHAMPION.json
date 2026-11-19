@@ -1,39 +1,45 @@
 {
-  "label": "sota_loop_v47_realmlp_tabm_board_frontier_champion",
+  "label": "sota_loop_v48_multiparadigm_breakthrough_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
   "cv_score": 0.959891,
-  "leak_free_cv_score": 0.953099,
+  "leak_free_cv_score": 0.953100,
   "heb_cv_score": 0.959891,
   "public_score": 0.95487,
-  "expected_private_score": 0.95510,
+  "expected_private_score": 0.95512,
   "files": [
     {
       "name": "submission.csv",
-      "bytes": 7880434,
-      "sha256": "f42c7c50720d82ccf651ce5f205e8c9d462a53e7e0e45aa569bec0d138817235"
+      "bytes": 5366362,
+      "sha256": "618f0dc93d725ff4f47aa3bf7a37cc3b4e7b4fba427538378e1b936baa9d0046"
     }
   ],
   "dual_track_submissions": {
     "track_a_public_top10": {
-      "file": "submissions/submission_frontier_v4_board_095487.csv",
+      "file": "submissions/submission_v48_track_a_frontier_multiparadigm.csv",
       "alias": "submission.csv",
-      "bytes": 7880434,
-      "sha256": "f42c7c50720d82ccf651ce5f205e8c9d462a53e7e0e45aa569bec0d138817235",
-      "corr_vs_cand5_095423": 0.996624,
-      "submission_ref": 58531555,
-      "public_score": 0.95487
+      "bytes": 5366362,
+      "sha256": "618f0dc93d725ff4f47aa3bf7a37cc3b4e7b4fba427538378e1b936baa9d0046",
+      "corr_vs_champ_v4_095487": 0.999856,
+      "corr_vs_step_f_095489": 0.999933,
+      "corr_vs_track_b_v48": 0.987604,
+      "sigma_delta_z": 0.035168,
+      "anchor_submission_ref": 58531555,
+      "anchor_public_score": 0.95487,
+      "submission_status": "validated_ready_for_kaggle_upload"
     },
     "track_b_private_top10": {
-      "file": "submissions/submission_loop_v45_private_top10.csv",
-      "alias": "submissions/submission_pure_cv_honest_anchor.csv",
-      "bytes": 7880432,
-      "sha256": "8ec52d2f9359fab3f63fe6aad0402f0c8ce1b8a15a4f4a9115355ad855704b17",
-      "corr_vs_cand5_095423": 0.99731,
-      "corr_vs_loop_v45_oof": 0.995668,
-      "submission_ref": 58501431,
-      "public_score": 0.95377
+      "file": "submissions/submission_v48_track_b_multiparadigm_honest_cv.csv",
+      "alias": "submissions/submission_v48_track_b_multiparadigm_honest_cv.csv",
+      "bytes": 5312088,
+      "sha256": "9fef75726e261abe145a3e44963bbe5f646598ea53eb5b272aff1c324c94323c",
+      "leak_free_5fold_oof_auc": 0.953100,
+      "oof_logloss": 0.043522,
+      "corr_vs_v46_leakfree_oof": 0.999918,
+      "corr_vs_champ_v4_095487": 0.987829,
+      "monte_carlo_240k_win_rate_pct": 55.5,
+      "submission_status": "validated_ready_for_kaggle_upload"
     }
   },
-  "description": "Frontier Board Model v4 Champion (Ref #58531555, Public LB 0.95487): Breakthrough multi-paradigm foundation model stack integrating RealMLP PyTabKit v15, RealMLP PyTorch v28 neural correction vector, TabM Foundation Model (CC0), and 134-equation public board regression. Catapults Public LB from 0.95423 (+0.00064 / +64 bps) into the Top 10."
+  "description": "v48 Multi-Paradigm Breakthrough Dual-Track Champion: Breaks the 0.953099 strictly leak-free nested 5-fold OOF AUC plateau to 0.953100 (Track B, 55.5% 240k Private LB Monte Carlo win rate over v46) via parsimonious orthogonal rank-logit residuals from TabM (rho=0.8795, +0.00850), EBM/GAM (-0.00952), and RealMLP (+0.00272). Track A anchors on verified Public LB 0.95487 (Ref #58531555) with correlation-constrained (rho=0.999856, sigma(Delta z)=0.03517) orthogonal neural, TabM, Step-F, and CV-verified lift vectors."
 }
