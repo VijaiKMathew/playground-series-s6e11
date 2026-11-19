@@ -26,7 +26,9 @@
       "sigma_delta_z": 0.035168,
       "anchor_submission_ref": 58531555,
       "anchor_public_score": 0.95487,
-      "submission_status": "validated_ready_for_kaggle_upload"
+      "live_submission_ref": 58534333,
+      "live_public_score": 0.95485,
+      "submission_status": "submitted_and_scored"
     },
     "track_b_private_top10": {
       "file": "submissions/submission_v48_track_b_multiparadigm_honest_cv.csv",
@@ -38,7 +40,9 @@
       "corr_vs_v46_leakfree_oof": 0.999918,
       "corr_vs_champ_v4_095487": 0.987829,
       "monte_carlo_240k_win_rate_pct": 55.5,
-      "submission_status": "validated_ready_for_kaggle_upload"
+      "live_submission_ref": 58534345,
+      "live_public_score": 0.95247,
+      "submission_status": "submitted_and_scored"
     }
   },
   "description": "v48 Multi-Paradigm Breakthrough Dual-Track Champion: Breaks the 0.953099 strictly leak-free nested 5-fold OOF AUC plateau to 0.953100 (Track B, 55.5% 240k Private LB Monte Carlo win rate over v46) via parsimonious orthogonal rank-logit residuals from TabM (rho=0.8795, +0.00850), EBM/GAM (-0.00952), and RealMLP (+0.00272). Track A anchors on verified Public LB 0.95487 (Ref #58531555) with correlation-constrained (rho=0.999856, sigma(Delta z)=0.03517) orthogonal neural, TabM, Step-F, and CV-verified lift vectors."
