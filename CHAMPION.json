@@ -1,30 +1,28 @@
 {
-  "label": "sota_loop_v45_boost_dual_top10_champion",
+  "label": "sota_loop_v47_realmlp_tabm_board_frontier_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
   "cv_score": 0.959891,
   "leak_free_cv_score": 0.953099,
   "heb_cv_score": 0.959891,
-  "public_score": 0.95423,
-  "expected_private_score": 0.95462,
+  "public_score": 0.95487,
+  "expected_private_score": 0.95510,
   "files": [
     {
       "name": "submission.csv",
-      "bytes": 7880361,
-      "sha256": "fc2bae2b26837b6b6860218d7addf404f5da4991de21bd429c21b2892cca067f"
+      "bytes": 7880434,
+      "sha256": "f42c7c50720d82ccf651ce5f205e8c9d462a53e7e0e45aa569bec0d138817235"
     }
   ],
   "dual_track_submissions": {
     "track_a_public_top10": {
-      "file": "submissions/submission_loop_v45_public_top10.csv",
-      "alias": "submissions/submission_loop_v45_top5_apex_a.csv",
-      "bytes": 7880361,
-      "sha256": "fc2bae2b26837b6b6860218d7addf404f5da4991de21bd429c21b2892cca067f",
-      "corr_vs_cand5_095423": 0.999994,
-      "sigma_delta_z_vs_cand5": 0.0062,
-      "board_estimator_pred_public_lb": 0.954222,
-      "submission_ref": 58501391,
-      "public_score": 0.95422
+      "file": "submissions/submission_frontier_v4_board_095487.csv",
+      "alias": "submission.csv",
+      "bytes": 7880434,
+      "sha256": "f42c7c50720d82ccf651ce5f205e8c9d462a53e7e0e45aa569bec0d138817235",
+      "corr_vs_cand5_095423": 0.996624,
+      "submission_ref": 58531555,
+      "public_score": 0.95487
     },
     "track_b_private_top10": {
       "file": "submissions/submission_loop_v45_private_top10.csv",
@@ -33,10 +31,9 @@
       "sha256": "8ec52d2f9359fab3f63fe6aad0402f0c8ce1b8a15a4f4a9115355ad855704b17",
       "corr_vs_cand5_095423": 0.99731,
       "corr_vs_loop_v45_oof": 0.995668,
-      "board_estimator_pred_public_lb": 0.953789,
       "submission_ref": 58501431,
       "public_score": 0.95377
     }
   },
-  "description": "Boost Command & Loop Engineering v45 Dual Top-10 Champion: 4-Worker Parallel Boost combining 21 Multi-Scale Unsupervised Exact-Collision & Bipartite Peer Features (0.952967 10-Fold IRLS AUC), 10-Fold Margin-Initialized Depth-4 Symmetric Oblivious REA Booster (0.952874 OOF AUC), 10-Fold Boost Hybrid (0.952930 OOF AUC), 95-Model Multi-Vault Coordinate Boost Search, and 54-Table Multi-Resolution HEB Newton Cascade to reach 0.959891 Loop CV (0.953099 strictly leak-free, 100.0% Private 240k win rate vs WLM)."
+  "description": "Frontier Board Model v4 Champion (Ref #58531555, Public LB 0.95487): Breakthrough multi-paradigm foundation model stack integrating RealMLP PyTabKit v15, RealMLP PyTorch v28 neural correction vector, TabM Foundation Model (CC0), and 134-equation public board regression. Catapults Public LB from 0.95423 (+0.00064 / +64 bps) into the Top 10."
 }

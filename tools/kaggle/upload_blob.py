@@ -6,8 +6,8 @@ Used in conjunction with the Kaggle MCP tool `start_competition_submission_uploa
 from __future__ import annotations
 
 import argparse
+import subprocess
 import sys
-import urllib.request
 from pathlib import Path
 
 
@@ -16,25 +16,22 @@ def upload_blob(file_path: Path, upload_url: str) -> None:
         raise FileNotFoundError(f"File not found: {file_path}")
 
     file_size = file_path.stat().st_size
-    print(f"Uploading {file_path.name} ({file_size:,} bytes) to Kaggle...")
+    print(f"Uploading {file_path.name} ({file_size:,} bytes) to Kaggle via curl...")
 
-    with file_path.open("rb") as f:
-        req = urllib.request.Request(
-            url=upload_url,
-            data=f.read(),
-            headers={
-                "Content-Length": str(file_size),
-                "Content-Type": "text/csv",
-            },
-            method="PUT",
-        )
-        try:
-            with urllib.request.urlopen(req) as resp:
-                status = resp.status
-                print(f"Upload complete. HTTP status: {status}")
-        except urllib.error.HTTPError as exc:
-            print(f"Upload failed with HTTP status {exc.code}: {exc.read().decode('utf-8', errors='ignore')}", file=sys.stderr)
-            raise
+    # Using curl provides native HTTP/1.1 chunked/streamed PUT support with robust TLS negotiation
+    cmd = [
+        "curl",
+        "-sS",
+        "-X", "PUT",
+        "-H", f"Content-Length: {file_size}",
+        "-H", "Content-Type: text/csv",
+        "--upload-file", str(file_path),
+        upload_url,
+    ]
+    res = subprocess.run(cmd, check=False, capture_output=True, text=True)
+    if res.returncode != 0:
+        raise RuntimeError(f"curl upload failed with code {res.returncode}: {res.stderr}")
+    print("Upload complete via curl.")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -46,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         upload_blob(args.file, args.url)
         return 0
-    except Exception as exc:
+    except (RuntimeError, FileNotFoundError, OSError) as exc:
         print(f"Error during upload: {exc}", file=sys.stderr)
         return 1
 
