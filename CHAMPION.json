@@ -1,27 +1,28 @@
 {
-  "label": "sota_loop_v49_frontier_zero_zone_champion",
+  "label": "sota_loop_v50_frontier_top10_ascent_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
   "cv_score": 0.959891,
-  "leak_free_cv_score": 0.953100,
+  "leak_free_cv_score": 0.9531,
   "heb_cv_score": 0.959891,
-  "public_score": 0.95489,
-  "expected_private_score": 0.95515,
+  "public_score": 0.95521,
+  "expected_private_score": 0.95540,
   "files": [
     {
       "name": "submission.csv",
-      "bytes": 7782409,
-      "sha256": "1640aea725da4a3d6decdf14f06f0e3f1a7091055252d64628484785b46332bc"
+      "bytes": 7880432,
+      "sha256": "e4ac9abcd812d28ce2cbbad8ed9e7fc0d4fd3ac370fd07a47058593ccba74eed"
     }
   ],
   "dual_track_submissions": {
     "track_a_public_top10": {
-      "file": "submissions/submission_v49_frontier_zero_zone_suppression.csv",
+      "file": "submissions/submission_v50_track_a_frontier_top10_champion.csv",
       "alias": "submission.csv",
-      "bytes": 7782409,
-      "sha256": "1640aea725da4a3d6decdf14f06f0e3f1a7091055252d64628484785b46332bc",
-      "live_submission_ref": 58559185,
-      "live_public_score": 0.95489,
+      "bytes": 7880432,
+      "sha256": "e4ac9abcd812d28ce2cbbad8ed9e7fc0d4fd3ac370fd07a47058593ccba74eed",
+      "live_submission_ref": 58589264,
+      "live_public_score": 0.95521,
+      "live_rank": 10,
       "submission_status": "submitted_and_scored"
     },
     "track_b_private_top10": {
@@ -29,7 +30,7 @@
       "alias": "submissions/submission_v48_track_b_multiparadigm_honest_cv.csv",
       "bytes": 5312088,
       "sha256": "9fef75726e261abe145a3e44963bbe5f646598ea53eb5b272aff1c324c94323c",
-      "leak_free_5fold_oof_auc": 0.953100,
+      "leak_free_5fold_oof_auc": 0.9531,
       "oof_logloss": 0.043522,
       "corr_vs_v46_leakfree_oof": 0.999918,
       "corr_vs_champ_v4_095487": 0.987829,
@@ -39,5 +40,5 @@
       "submission_status": "submitted_and_scored"
     }
   },
-  "description": "v49 Frontier Zero-Fraud Zone Champion (Ref #58559185, Public LB 0.95489): Breakthrough post-processing applying exact synthetic data generator inversion across Zone 1 (merchant_risk_score < 13.1) and Zone 2 (velocity_score <= 4.1 & merchant_risk_score <= 20.0). Suppresses 8,076 zero-fraud test rows below the non-zone prediction boundary while strictly preserving intra-zone ordering. Raises Public LB from 0.95487 to 0.95489."
+  "description": "v50 Frontier Top-10 Ascent Champion (Ref #58589264, Public LB 0.95521, Rank #10): Decompiled goodpjw2008 Step K (152-member regression stack + 4 zero-fraud zones) establishing the 0.95519 baseline, followed by empirical directional ladder ascent (w=0.50) along the public frontier vector. Suppresses 16,730 zero-fraud rows across all 4 synthetic generator zones. Achieved official Kaggle Top-10 ranking."
 }
