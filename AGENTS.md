@@ -31,6 +31,28 @@ Before finalizing features or ensembling for Kaggle synthetic datasets (CTGAN/TV
    - Apply strictly out-of-fold Empirical Bayes smoothing on repeated clusters with test row coverage > 80%.
 3. **Multi-Architecture Disagreement Vectors**:
    - Capture logit disagreement vectors between structurally distinct paradigms (e.g., PyTabKit RealMLP vs PyTorch RealMLP, or GBDT vs Transformer) to correct boundary probabilities.
+4. **Synthetic Zero-Fraud Zone Inversion**:
+   - Query combinations of zero-dispute / zero-mismatch clean transactions (`cvv_retry_count == 0`, `prior_disputes == 0`, `is_new_merchant == 0`, `is_foreign_transaction == 0`, `used_vpn == 0`, `ip_country_mismatch == 0`, `billing_shipping_mismatch == 0`, `is_ai_generated_scam_attempt == 0`) across velocity and merchant risk score cutoffs:
+     - Zone 1: `merchant_risk_score < 13.1`
+     - Zone 2: `velocity_score <= 4.1 & merchant_risk_score <= 20.0`
+     - Zone 3: `CLEAN & velocity_score <= 4.1 & merchant_risk_score <= 33.8`
+     - Zone 4: `CLEAN & velocity_score <= 6.0 & merchant_risk_score <= 25.0`
+   - Apply boundary-preserving rank suppression (`Zr(x) = U(U(x) - 2.0 * zall)`) to push pure-zero rows below all non-zone predictions without scrambling intra-zone ranking.
+
+## Dual-Track Final Selection & Risk-Hedging Protocol
+
+To guard against catastrophic private leaderboard shakeup (80% private split):
+1. **Track A (Public Frontier Apex)**:
+   - Primary candidate optimized for public leaderboard boundary exploration (e.g., Step K / Gram-Schmidt ladder ascent).
+   - Bound to `submission.csv`.
+2. **Track B (Leak-Free Honest CV Anchor)**:
+   - Secondary candidate trained strictly with out-of-fold stratified K-fold cross-validation.
+   - 0% public leaderboard feedback or pseudo-label leak.
+   - Verified across 200-trial Monte Carlo private split simulations.
+Both tracks must be registered in `CHAMPION.json` (`dual_track_submissions`) and validated before daily cutoff.
+
+## Code Portability & Worktree Invariant
+- **No Hardcoded Absolute Paths**: All scripts under `src/` and `tools/` must dynamically resolve their root relative to `__file__` (e.g., `Path(__file__).resolve().parents[1]`), ensuring portability across `.worktrees/` and remote GPU runners.
 
 ## Global Kaggle MCP Protocol
 

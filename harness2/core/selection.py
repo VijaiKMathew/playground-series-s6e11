@@ -234,6 +234,48 @@ def _evidence_block(
     return _assets_line(adapter, shown), a_evid
 
 
+def resolve_metric_tie(
+    candidates: Sequence[RunView],
+    primary_metric: float,
+    tolerance: float = 1e-6,
+) -> RunView | None:
+    """Break exact metric ties (Delta = 0) using parsimony and continuous surrogate efficiency.
+
+    Prioritizes:
+    1. Lower wall-clock runtime (computational parsimony).
+    2. Fewer delivered files/line complexity (structural parsimony).
+    """
+    if not candidates:
+        return None
+    # Filter candidates whose score matches primary_metric within tolerance
+    tied = [
+        c
+        for c in candidates
+        if hasattr(c, "score")
+        and c.score is not None
+        and abs(c.score - primary_metric) <= tolerance
+    ]
+    if not tied:
+        return candidates[0]
+    if len(tied) == 1:
+        return tied[0]
+
+    def _sort_key(rv: RunView):
+        # Shorter run duration first
+        duration = getattr(rv, "duration_seconds", 0.0) or 0.0
+        # Simpler deliverable length first if accessible
+        run_dir = getattr(rv, "run_dir", None)
+        size = 0
+        if run_dir and Path(run_dir).is_dir():
+            try:
+                size = sum(f.stat().st_size for f in Path(run_dir).rglob("*") if f.is_file())
+            except OSError:
+                size = 0
+        return (duration, size)
+
+    return min(tied, key=_sort_key)
+
+
 def _fallback(sel: Selection, pool: dict[str, RunView], pool_kind: str, exc: Exception) -> bool:
     """The neutral stand-in after a selector failure: a delivered base, else the first final."""
     base = sorted(label for label in pool if _is_base(label))
