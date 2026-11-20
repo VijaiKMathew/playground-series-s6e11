@@ -35,7 +35,10 @@ def compute_zero_fraud_zones(tst_df):
     return (z1 | z2 | z3 | z4).to_numpy()
 
 def main():
-    base_dir = Path('/Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11')
+    base_dir = Path(__file__).resolve().parents[1]
+    # Resolve shared root if inside .worktrees/
+    if base_dir.parent.name == ".worktrees":
+        base_dir = base_dir.parents[1]
     tst = pd.read_csv(base_dir / 'data/competition/test.csv')
     sample = pd.read_csv(base_dir / 'data/competition/sample_submission.csv')
     
@@ -63,8 +66,9 @@ def main():
     dKJ = L(pK) - L(pJ)
     dJI = L(pJ) - L(pI)
     
-    # Orthogonal component of dKJ with respect to dJI (ladder progression)
-    beta = float(np.dot(dKJ, dJI) / np.dot(dJI, dJI))
+    # Orthogonal component of dKJ with respect to dJI (ladder progression with division guard)
+    denom = float(np.dot(dJI, dJI))
+    beta = float(np.dot(dKJ, dJI) / (denom + 1e-12)) if denom > 0 else 0.0
     dK_ortho = dKJ - beta * dJI
     print(f"Tangent beta: {beta:.6f}, Norm dKJ: {np.linalg.norm(dKJ):.4f}, Norm dK_ortho: {np.linalg.norm(dK_ortho):.4f}")
 
