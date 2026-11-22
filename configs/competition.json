@@ -14,35 +14,36 @@
   "license": "CC BY 4.0",
   "submission_file": "submission.csv",
   "leaderboard_snapshot": {
-    "date": "2026-11-19T02:56:28Z",
-    "total_teams": 2266,
+    "date": "2026-11-20T05:37:52Z",
+    "total_teams": 2403,
     "our_team": {
       "name": "zoro-in-action",
       "team_id": 17315559,
-      "rank": 64,
-      "score": 0.95487,
+      "rank": 32,
+      "peak_rank": 10,
+      "score": 0.95521,
       "cv_score": 0.953100,
-      "submission_ref": 58531555
+      "submission_ref": 58589264
     },
     "leader": {
       "team": "Smart Manoj",
-      "score": 0.96030
+      "score": 0.96052
     },
-    "top_5_cutoff": 0.95567,
-    "top_10_cutoff": 0.95503,
-    "top_1pct_cutoff": 0.95498,
-    "gap_to_top_10": 0.00016
+    "top_5_cutoff": 0.95593,
+    "top_10_cutoff": 0.95529,
+    "top_1pct_cutoff": 0.95527,
+    "gap_to_top_10": 0.00008
   },
   "grandmaster_playbook_policy": {
     "dual_selection_protocol": {
-      "selection_1_apex": "submission.csv / submission_frontier_v4_board_095487.csv (Track A: RealMLP + TabM Foundation Model Peak LB 0.95487, Ref 58531555)",
-      "selection_2_honest_cv_anchor": "submissions/submission_v48_track_b_multiparadigm_honest_cv.csv (Track B: 5-Fold Leak-Free OOF 0.953100, Zero Public LB Leakage, Ref 58534345)"
+      "selection_1_apex": "submission.csv / submissions/submission_v50_track_a_frontier_top10_champion.csv (Track A: Step K 152-member + 4-Zone Inversion + w=0.50 Ascent, Public LB 0.95521, Ref 58589264; next: v53 Probit+Logit Trust-Region Residual Injection)",
+      "selection_2_honest_cv_anchor": "submissions/submission_v53_track_b_private_top10.csv (Track B: Strictly Leak-Free Canonical-Fold Non-Negative Multi-Paradigm Stack + Soft Empirical-Bayes Zero-Zone Dampening; replaces defective v48 0.95247)"
     },
     "ensemble_allocation": {
       "trees_pct": 50,
       "neural_and_lm_pct": 50,
       "leaf_quantization_immunity": true
     },
-    "leakage_containment": "Strict inner 5-fold Bayesian smoothed target encodings (s=20.0)"
+    "leakage_containment": "Strict canonical-fold isolation (shrink_eb=0.0 mandatory; HEB shrink_eb>0 banned; non-negative simplex weights; train-fit test transforms; |rho_oof - rho_test| <= 0.005)"
   }
 }
