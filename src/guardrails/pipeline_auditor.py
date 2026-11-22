@@ -105,7 +105,7 @@ def audit_track_a_trust_region(
     rho_vs_anchor: float,
     sigma_delta_z: float,
     min_rho: float = 0.9990,
-    max_rho: float = 0.99999,
+    max_rho: float = 0.99995,
     max_sigma_dz: float = 0.04,
 ) -> None:
     """Enforce Track A trust-region bounds to prevent both no-op duplicates and reckless LB drift."""
@@ -116,6 +116,29 @@ def audit_track_a_trust_region(
     if sigma_delta_z > max_sigma_dz:
         raise PipelineGuardrailError(
             f"Track A perturbation sigma(Delta z)={sigma_delta_z:.6f} exceeds limit {max_sigma_dz}."
+        )
+
+
+def audit_mc_significance(
+    oof_auc: float,
+    baseline_auc: float,
+    mean_delta_bps: float,
+    z_score: float,
+    win_rate_pct: float,
+    min_delta_bps: float = 0.15,
+    min_z: float = 2.0,
+    min_win_rate: float = 65.0,
+) -> None:
+    """Block Track B champion promotion or Track A residual injection if OOF lift is not significant."""
+    if oof_auc <= baseline_auc or mean_delta_bps < min_delta_bps:
+        raise PipelineGuardrailError(
+            f"Track B OOF regression/insufficient lift: oof_auc={oof_auc:.6f} vs baseline={baseline_auc:.6f} "
+            f"(mean_delta_bps={mean_delta_bps:+.3f} < {min_delta_bps:.2f})."
+        )
+    if z_score < min_z or win_rate_pct < min_win_rate:
+        raise PipelineGuardrailError(
+            f"Track B 240k Private MC significance gate failed: z={z_score:.3f} (min {min_z}), "
+            f"win_rate={win_rate_pct:.1f}% (min {min_win_rate:.1f}%)."
         )
 
 
