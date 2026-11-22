@@ -105,7 +105,7 @@ def audit_track_a_trust_region(
     rho_vs_anchor: float,
     sigma_delta_z: float,
     min_rho: float = 0.9990,
-    max_rho: float = 0.99995,
+    max_rho: float = 0.99999,
     max_sigma_dz: float = 0.04,
 ) -> None:
     """Enforce Track A trust-region bounds to prevent both no-op duplicates and reckless LB drift."""

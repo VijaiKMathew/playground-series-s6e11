@@ -1,0 +1,78 @@
+{
+  "command_mode": "swarm",
+  "active_track": "both",
+  "n_orthogonal_models": 15,
+  "shrink_eb": 0.0,
+  "wide_lm_baseline_oof_auc": 0.952565,
+  "track_b_nested_oof_auc_raw": 0.951773,
+  "track_b_nested_oof_auc_eb": 0.951813,
+  "track_b_rho_oof_vs_wlm": 0.991561,
+  "track_b_rho_test_vs_wlm": 0.988892,
+  "track_b_oof_test_drift": 0.002669,
+  "track_b_mc_240k": {
+    "mean_delta_bps": -7.542,
+    "std_delta_bps": 1.699,
+    "z_score": -4.439,
+    "win_rate_pct": 0.0
+  },
+  "track_b_non_negative_weights": {
+    "wide_lm_stack": 0.080665,
+    "catb_rea_margin10": 0.083331,
+    "bipartite_obliv10": 0.068978,
+    "plr_nn_gbdt10": 0.062304,
+    "tabnet_gbdt10": 0.062141,
+    "cgat_gbdt10": 0.067078,
+    "swap_dae_gbdt": 0.068554,
+    "ft_transformer_res": 0.06122,
+    "rmlp_allcat": 0.057261,
+    "rmlp_te_s2": 0.058136,
+    "ebm_all_bag": 0.064503,
+    "glm_dl_s50": 0.062101,
+    "tabpfn_100k": 0.06448,
+    "megayak_lm": 0.07899,
+    "tabm_standalone": 0.060259
+  },
+  "track_a_rho_vs_v50": 0.999984,
+  "track_a_sigma_delta_z": 0.025152,
+  "zero_fraud_zone_audit": {
+    "z1": {
+      "train_n": 12736,
+      "train_fraud": 0,
+      "test_n": 5467,
+      "all_folds_zero": true,
+      "wilson_95_ub": 0.000302
+    },
+    "z2": {
+      "train_n": 7436,
+      "train_fraud": 0,
+      "test_n": 3225,
+      "all_folds_zero": true,
+      "wilson_95_ub": 0.000516
+    },
+    "z3": {
+      "train_n": 22573,
+      "train_fraud": 0,
+      "test_n": 9700,
+      "all_folds_zero": true,
+      "wilson_95_ub": 0.00017
+    },
+    "z4": {
+      "train_n": 12446,
+      "train_fraud": 0,
+      "test_n": 5368,
+      "all_folds_zero": true,
+      "wilson_95_ub": 0.000309
+    }
+  },
+  "outputs": {
+    "track_a": {
+      "file": "submissions/submission_v53_track_a_public_top10.csv",
+      "sha256": "307244f24903a207d9e9ddb4bb1a46ec459451104631968816937ecaced9e0e6"
+    },
+    "track_b": {
+      "file": "submissions/submission_v53_track_b_private_top10.csv",
+      "sha256": "23203d80c4ef55f87f4c8c3b8fdf4aca2bd16bc7c06ef3c147c48232801bc6a8"
+    }
+  },
+  "elapsed_seconds": 61.82
+}
