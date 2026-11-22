@@ -199,7 +199,7 @@ def swarm_worker_2_load_full_orthogonal_vault(
     def _load(p: Path) -> np.ndarray:
         if p.suffix == ".csv":
             df = pd.read_csv(p)
-            col = [c for c in df.columns if c != "id"][0]
+            col = next(c for c in df.columns if c != "id")
             return df[col].to_numpy(dtype=np.float64).ravel()
         return np.load(p).astype(np.float64).ravel()
 
@@ -439,7 +439,7 @@ def run_v54_swarm_engine(
     rng = np.random.default_rng(20261122)
     pos_idx = np.flatnonzero(y == 1)
     neg_idx = np.flatnonzero(y == 0)
-    n_priv_pos = int(round(239_987 * y.mean()))
+    n_priv_pos = round(239_987 * float(y.mean()))
     n_priv_neg = 239_987 - n_priv_pos
     mc_deltas = []
     wlm_raw_oof = vault["wide_lm_stack"]["raw_oof"]

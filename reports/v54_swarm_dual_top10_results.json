@@ -1,0 +1,83 @@
+{
+  "engine": "v54_dual_top10_cpu_recovery",
+  "command_mode": "swarm",
+  "active_track": "both",
+  "n_orthogonal_models": 27,
+  "shrink_eb": 0.0,
+  "promotion_eligible": true,
+  "gate_error": null,
+  "wide_lm_baseline_oof_auc": 0.952565,
+  "track_b_nested_oof_auc_raw": 0.952794,
+  "track_b_nested_oof_auc_eb": 0.952825,
+  "track_b_delta_vs_wlm_bps": 2.599,
+  "track_b_folds_improved": "5/5",
+  "track_b_rho_oof_vs_wlm": 0.99768,
+  "track_b_rho_test_vs_wlm": 0.997599,
+  "track_b_oof_test_drift": 8.1e-05,
+  "track_b_mc_240k": {
+    "mean_delta_bps": 2.571,
+    "std_delta_bps": 0.666,
+    "z_score": 3.859,
+    "win_rate_pct": 100.0
+  },
+  "track_b_active_weights": {
+    "wide_lm_stack": 0.172853,
+    "megayak_lm": 0.044354,
+    "tabpfn_100k": 0.011876,
+    "gb_bag5": 0.000453,
+    "ebm_i25_bag4": 0.002148,
+    "realmlp_dig_s2": 0.000689,
+    "catb_rea_margin10": 0.736358,
+    "plr_nn_gbdt10": 0.023801,
+    "swap_dae_gbdt": 0.00513,
+    "bp_rmlp2_dl_hier": 0.002338
+  },
+  "track_a_ols_projection": {
+    "intercept": 0.205087,
+    "slope": 1.036551
+  },
+  "track_a_alpha_trust": 0.03,
+  "track_a_rho_vs_v50": 0.999896,
+  "track_a_sigma_delta_z": 0.032387,
+  "zero_fraud_zone_audit": {
+    "z1": {
+      "train_n": 12736,
+      "train_fraud": 0,
+      "test_n": 5467,
+      "all_folds_zero": true,
+      "wilson_95_ub": 0.000302
+    },
+    "z2": {
+      "train_n": 7436,
+      "train_fraud": 0,
+      "test_n": 3225,
+      "all_folds_zero": true,
+      "wilson_95_ub": 0.000516
+    },
+    "z3": {
+      "train_n": 22573,
+      "train_fraud": 0,
+      "test_n": 9700,
+      "all_folds_zero": true,
+      "wilson_95_ub": 0.00017
+    },
+    "z4": {
+      "train_n": 12446,
+      "train_fraud": 0,
+      "test_n": 5368,
+      "all_folds_zero": true,
+      "wilson_95_ub": 0.000309
+    }
+  },
+  "outputs": {
+    "track_a": {
+      "file": "submissions/submission_v54_track_a_public_top10.csv",
+      "sha256": "039168c87c3c36c25091e18b35b0a8d8a5d41b1720205416ffae222f5a6fab57"
+    },
+    "track_b": {
+      "file": "submissions/submission_v54_track_b_private_top10.csv",
+      "sha256": "d50658818c5184abbe063541b45b65f17431571663eb9942aa49f04040efe975"
+    }
+  },
+  "elapsed_seconds": 259.07
+}
