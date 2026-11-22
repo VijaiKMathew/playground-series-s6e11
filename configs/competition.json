@@ -36,8 +36,8 @@
   },
   "grandmaster_playbook_policy": {
     "dual_selection_protocol": {
-      "selection_1_apex": "submission.csv / submissions/submission_v50_track_a_frontier_top10_champion.csv (Track A: Step K 152-member + 4-Zone Inversion + w=0.50 Ascent, Public LB 0.95521, Ref 58589264; next: v53 Probit+Logit Trust-Region Residual Injection)",
-      "selection_2_honest_cv_anchor": "submissions/submission_v53_track_b_private_top10.csv (Track B: Strictly Leak-Free Canonical-Fold Non-Negative Multi-Paradigm Stack + Soft Empirical-Bayes Zero-Zone Dampening; replaces defective v48 0.95247)"
+      "selection_1_apex": "submission.csv / submissions/submission_v54_track_a_public_top10.csv (Track A: Train-fit OLS projection beta=1.0366, alpha=0.2051 + Probit/Logit trust-region residual injection onto v50 0.95521 with 4-zone suppression, rho=0.999896, sigma=0.032)",
+      "selection_2_honest_cv_anchor": "submissions/submission_v54_track_b_private_top10.csv (Track B: 27-model bank ingestion, leak-free 10-fold CV 0.952825, zero transductive rank leakage, 50/50 L2 simplex + Caruana greedy hill-climbing, 100% 240k private MC win rate, z=3.86)"
     },
     "ensemble_allocation": {
       "trees_pct": 50,
