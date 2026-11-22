@@ -183,3 +183,31 @@ A candidate in any worktree is **KEPT** and merged into `main` **only if ALL gat
 - **Level 1 (Codebase Grounding):** Every root cause above was verified directly against `CHAMPION.json`, `AGENTS.md`, `configs/competition.json`, `src/frontier_v50_step_k_ascent.py`, `src/breakthrough_v48_multiparadigm_stack.py`, `src/breakthrough_v48_audit.py`, `src/boost_loop_v46_top10_engine.py`, `src/swarm_loop_v44_top10_engine.py`, `src/loop_v43_unified_apex_engine.py`, `src/features.py`, `src/make_folds.py`, `src/guardrails/pipeline_auditor.py`, `tools/harness/run_harness2.py`, `scratch/forensics_feature_engineering_report.md`, and `docs/status/LEADERBOARD_PROGRESS_AND_RANK_REPORT.md`.
 - **Level 2 (Git & Worktree Hygiene):** Authored inside isolated git worktree `.worktrees/feat-top10-dual-loop-swarm-audit` (`feat/top10-dual-loop-swarm-audit`), merged cleanly into `main`, and worktree removed.
 - **Human Review Note (Priority #1 Action):** Before launching new GPU training, run a 30-second diagnostic comparing `Spearman(submission_v48_track_b, scratch/loop_v46_leakfree_logodds_test.npy)` and submit a clean non-negative 10-fold Track B baseline (`shrink_eb=0.0`, no un-nested coordinate search) to confirm immediate recovery above `0.95350+` on Public LB.
+
+---
+
+## 7. Implemented Codebase Deliverables (2026-11-22, Merged to `main`)
+
+The Day 1–2 remediation and v53 Loop & Swarm architecture have been implemented in an isolated git worktree (`feat/v53-dual-top10-loop-swarm`), syntax/schema-verified, and merged cleanly into `main`:
+
+1. **`src/swarm_loop_v53_dual_top10_engine.py`**: 4-Worker Parallel Swarm & Loop Engine enforcing `shrink_eb=0.0`, canonical `train.parquet["fold"]` StratifiedKFold, strictly nested per-fold Platt calibration + non-negative simplex weights (`w_i >= 0`), dual-space Probit ($\Phi^{-1}$) + winsorized logit blending, Empirical-Bayes soft zero-zone dampening on Track B, and trust-region OOF residual injection ($\sigma(\Delta z) \le 0.04$, $\rho \in [0.9990, 0.99995]$) onto `v50` (`0.95521`) for Track A.
+2. **`src/guardrails/pipeline_auditor.py`**: Hardened with `audit_zero_heb_leakage`, `audit_canonical_folds`, `audit_non_negative_meta_weights`, `audit_oof_test_drift`, `audit_track_a_trust_region`, and `audit_daily_quota`.
+3. **`src/features.py`**: Integrated all 7 curated forensics features (`ratio_vel_to_hrs`, `poly_cubic_mrk_vel_hrs`, `is_high_risk_cat`, `domestic_stealth_fraud_index`, `amount_to_age_ratio`, `d1_velocity`, `d1_merchant_risk`).
+4. **`harness2/profiles/playground-series-s6e11.json`**: Added the missing `harness2` competition profile with explicit `leak_globs` blocking `*heb_oof*` and `*shrink_eb*`.
+5. **`configs/competition.json`**: Synchronized with `v50` (`0.95521`, Rank #32 / 2,403, Top-10 cutoff `0.95529`) and the `v53` zero-leakage dual-track policy.
+
+### Immediate Execution Commands (Run in Local Terminal)
+```bash
+# 1. Run v53 Leak-Free Dual-Track Swarm Engine (generates Track A & Track B CSVs + JSON audit)
+.venv/bin/python src/swarm_loop_v53_dual_top10_engine.py --command swarm --track both
+
+# 2. Validate both generated submissions & repository integrity gates
+.venv/bin/python tools/checks/check_submission.py --file submissions/submission_v53_track_a_public_top10.csv
+.venv/bin/python tools/checks/check_submission.py --file submissions/submission_v53_track_b_private_top10.csv
+.venv/bin/python tools/checks/check_champion.py
+.venv/bin/python tools/checks/check_secrets.py
+.venv/bin/ruff check src/ tools/
+
+# 3. Verify Harness² preflight with the new playground-series-s6e11 profile
+.venv/bin/python tools/harness/run_harness2.py --check-only
+```
