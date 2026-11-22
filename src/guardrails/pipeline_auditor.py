@@ -9,8 +9,8 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Mapping
 
 import numpy as np
 import pandas as pd
@@ -144,7 +144,7 @@ def audit_mc_significance(
 
 def audit_daily_quota(ledger_path: Path, max_daily: int = 10, reserve_track_b: int = 2, track: str = "track_a") -> int:
     """Check UTC daily Kaggle submission quota and enforce Track B reservation."""
-    today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    today = dt.datetime.now(dt.UTC).strftime("%Y-%m-%d")
     used = 0
     if ledger_path.exists():
         data = json.loads(ledger_path.read_text(encoding="utf-8"))
