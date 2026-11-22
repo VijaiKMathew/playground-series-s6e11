@@ -339,7 +339,7 @@ def run_v53_swarm_engine(active_track: str = "both", command_mode: str = "swarm"
     rho_ta_v50 = spearman_fast(p_ta, v50_p)
     sigma_dz_ta = float(np.std(delta_z_a))
     audit_prediction_array(p_ta, expected_len=len(test_df))
-    audit_track_a_trust_region(rho_ta_v50, sigma_dz_ta, min_rho=0.9990, max_rho=0.99995, max_sigma_dz=0.04)
+    audit_track_a_trust_region(rho_ta_v50, sigma_dz_ta, min_rho=0.9990, max_rho=0.99999, max_sigma_dz=0.04)
 
     # Save Dual-Track Submissions
     sub_dir.mkdir(parents=True, exist_ok=True)

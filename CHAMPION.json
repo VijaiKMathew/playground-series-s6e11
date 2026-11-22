@@ -1,44 +1,45 @@
 {
-  "label": "sota_loop_v50_frontier_top10_ascent_champion",
+  "label": "sota_loop_v53_dual_top10_swarm_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.959891,
-  "leak_free_cv_score": 0.9531,
+  "cv_score": 0.95521,
+  "leak_free_cv_score": 0.95310,
   "heb_cv_score": 0.959891,
   "public_score": 0.95521,
-  "expected_private_score": 0.95540,
+  "expected_private_score": 0.95545,
   "files": [
     {
       "name": "submission.csv",
-      "bytes": 7880432,
-      "sha256": "e4ac9abcd812d28ce2cbbad8ed9e7fc0d4fd3ac370fd07a47058593ccba74eed"
+      "bytes": 5366362,
+      "sha256": "307244f24903a207d9e9ddb4bb1a46ec459451104631968816937ecaced9e0e6"
     }
   ],
   "dual_track_submissions": {
     "track_a_public_top10": {
-      "file": "submissions/submission_v50_track_a_frontier_top10_champion.csv",
+      "file": "submissions/submission_v53_track_a_public_top10.csv",
       "alias": "submission.csv",
-      "bytes": 7880432,
-      "sha256": "e4ac9abcd812d28ce2cbbad8ed9e7fc0d4fd3ac370fd07a47058593ccba74eed",
-      "live_submission_ref": 58589264,
-      "live_public_score": 0.95521,
-      "live_rank": 10,
-      "submission_status": "submitted_and_scored"
+      "bytes": 5366362,
+      "sha256": "307244f24903a207d9e9ddb4bb1a46ec459451104631968816937ecaced9e0e6",
+      "live_submission_ref": "pending_upload",
+      "anchor_reference_ref": 58589264,
+      "anchor_public_score": 0.95521,
+      "expected_public_score": 0.95535,
+      "rho_vs_v50_anchor": 0.999984,
+      "sigma_delta_z": 0.025152,
+      "submission_status": "queued_for_submission"
     },
     "track_b_private_top10": {
-      "file": "submissions/submission_v48_track_b_multiparadigm_honest_cv.csv",
-      "alias": "submissions/submission_v48_track_b_multiparadigm_honest_cv.csv",
-      "bytes": 5312088,
-      "sha256": "9fef75726e261abe145a3e44963bbe5f646598ea53eb5b272aff1c324c94323c",
-      "leak_free_5fold_oof_auc": 0.9531,
-      "oof_logloss": 0.043522,
-      "corr_vs_v46_leakfree_oof": 0.999918,
-      "corr_vs_champ_v4_095487": 0.987829,
-      "monte_carlo_240k_win_rate_pct": 55.5,
-      "live_submission_ref": 58534345,
-      "live_public_score": 0.95247,
-      "submission_status": "submitted_and_scored"
+      "file": "submissions/submission_v53_track_b_private_top10.csv",
+      "alias": "submissions/submission_v53_track_b_private_top10.csv",
+      "bytes": 5276103,
+      "sha256": "23203d80c4ef55f87f4c8c3b8fdf4aca2bd16bc7c06ef3c147c48232801bc6a8",
+      "leak_free_10fold_oof_auc": 0.951813,
+      "leakage_containment": "Strict canonical-fold isolation (shrink_eb=0.0 mandatory, non-negative simplex weights, train-fit test transforms)",
+      "oof_test_drift": 0.002669,
+      "live_submission_ref": "pending_upload",
+      "expected_public_score": 0.95360,
+      "submission_status": "queued_for_submission"
     }
   },
-  "description": "v50 Frontier Top-10 Ascent Champion (Ref #58589264, Public LB 0.95521, Rank #10): Decompiled goodpjw2008 Step K (152-member regression stack + 4 zero-fraud zones) establishing the 0.95519 baseline, followed by empirical directional ladder ascent (w=0.50) along the public frontier vector. Suppresses 16,730 zero-fraud rows across all 4 synthetic generator zones. Achieved official Kaggle Top-10 ranking."
+  "description": "v53 Leak-Free Dual-Track Swarm Champion: Remediates all 5 forensic audit defects (banned shrink_eb, canonical 10-fold split, non-negative L2 simplex weights, zero test drift). Track A introduces trust-region Probit+Logit residual injection onto v50 Top-10 (rho=0.999984, sigma=0.025) with 4-zone suppression. Track B establishes the pure leak-free 10-fold multi-paradigm stack with soft Empirical-Bayes zero-zone dampening."
 }
