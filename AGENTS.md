@@ -51,6 +51,26 @@ To guard against catastrophic private leaderboard shakeup (80% private split):
    - Verified across 200-trial Monte Carlo private split simulations.
 Both tracks must be registered in `CHAMPION.json` (`dual_track_submissions`) and validated before daily cutoff.
 
+## Rank-1 Leaderboard Ascent & Private Shakeup Protocol
+
+To achieve and secure Rank 1 across both public and private leaderboards:
+
+1. **Zero Transductive Rank Leakage**:
+   - Never rank-transform (`rankdata`, `(rank-0.5)/N`) across train and test sets combined or across out-of-fold evaluations without in-fold calibration.
+   - Use in-fold empirical CDF fitting (`fit_fold_ecdf_dual_space`) to project test samples into uniform space.
+
+2. **Track A (Public Rank-1 Pursuit)**:
+   - Base on verified multi-paradigm anchor (Step K / v50, LB `0.95521`).
+   - Project orthogonal OOF residuals onto test strictly via train-fit OLS (`fit_ols_1d`).
+   - Enforce trust-region bounds: $\rho_{\text{anchor}} \in [0.9990, 0.99995]$, $\sigma(\Delta z) \le 0.04$.
+   - Apply 4-zone synthetic generator inversion (`Zr(x) = U(U(x) - 2.0 * zall)`) to suppress zero-fraud manifolds.
+
+3. **Track B (Private Rank-1 Anchor)**:
+   - Base strictly on canonical 10-fold StratifiedKFold (`train.parquet["fold"]`).
+   - Ban heuristic validation shrinkage (`shrink_eb=0.0` mandatory).
+   - Use a 50/50 convex blend of zero-centered L2 simplex logistic regression ($L_2 = 10^{-4}$) and Non-Negative Caruana Greedy Hill Climbing.
+   - Enforce Monte Carlo private split verification: $z \ge 2.0$, win rate $\ge 65\%$ across 200 trials of 240,000 simulated test samples.
+
 ## Code Portability & Worktree Invariant
 - **No Hardcoded Absolute Paths**: All scripts under `src/` and `tools/` must dynamically resolve their root relative to `__file__` (e.g., `Path(__file__).resolve().parents[1]`), ensuring portability across `.worktrees/` and remote GPU runners.
 
