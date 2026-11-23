@@ -33,6 +33,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--check-only", action="store_true", help="Only run pre-flight authentication check")
     parser.add_argument("--clone", action="store_true", help="Clone google-research/harness2 if not present")
     parser.add_argument("--enable", action="store_true", help="Override and force enable Harness² for this execution")
+    parser.add_argument("--sweep", action="store_true", help="Run an adaptation sweep across tasks and domains")
+    parser.add_argument("--dry-run", action="store_true", help="Print the exact sweep tasks without executing LLM calls")
     parser.add_argument("--solver-model", type=str, default="vertex/gemini-2.5-pro", help="Harness2 solver model")
     parser.add_argument("--improver-model", type=str, default="vertex/gemini-2.5-pro", help="Harness2 improver model")
     parser.add_argument("--judge-model", type=str, default="gemini-2.5-flash", help="Harness2 26-point DQ judge model")
@@ -105,19 +107,36 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Error: Harness² directory not found at {harness2_dir}")
         return 1
 
-    print(f"Invoking Harness² runner using {args.solver_model} (solver) and {args.judge_model} (judge)...")
-    cmd = [
-        sys.executable,
-        "-m",
-        "harness2.cli",
-        "--solver-model",
-        args.solver_model,
-        "--improver-model",
-        args.improver_model,
-        "--judge-model",
-        args.judge_model,
-    ]
-    return subprocess.run(cmd).returncode
+    if args.sweep:
+        print("Invoking Harness² adaptation sweep for playground-series-s6e11...")
+        cmd = [
+            sys.executable,
+            "-m",
+            "harness2.cli",
+            "sweep",
+            "--bench",
+            "playground-series-s6e11",
+            "--substrate",
+            "ag",
+            "--k",
+            "1",
+            "--split",
+            "all",
+        ]
+        if args.dry_run:
+            cmd.append("--dry-run")
+    else:
+        print("Invoking Harness² check for playground-series-s6e11 profile...")
+        cmd = [
+            sys.executable,
+            "-m",
+            "harness2.cli",
+            "check",
+            "--bench",
+            "playground-series-s6e11",
+            "--no-judge",
+        ]
+    return subprocess.run(cmd, check=False).returncode
 
 
 if __name__ == "__main__":
