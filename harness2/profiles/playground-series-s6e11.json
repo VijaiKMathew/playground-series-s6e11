@@ -1,6 +1,6 @@
 {
   "slug": "playground-series-s6e11",
-  "harness_notes": "Kaggle Playground Series S6E11 (Predicting Credit Card Fraud): Dual-Track Top-10 Loop & Swarm v54 engine. Track A optimizes Public LB (>=0.95535) via OLS-projected Probit+Logit trust-region OOF residual injection gated by Track B MC z>=2.0; Track B optimizes strictly leak-free canonical-fold OOF ROC AUC (shrink_eb=0.0, fold-fit ECDF, zero-centered L2 + Caruana Hill Climbing, Empirical-Bayes soft zero-zone dampening, zero Public LB feedback).",
+  "harness_notes": "Kaggle Playground Series S6E11 (Predicting Credit Card Fraud): Dual-Track Rank-1 Loop & Swarm v55 engine. Track A optimizes Public LB (>=0.95560+) via OLS-projected Probit+Logit trust-region OOF residual injection onto the Nov 22 consensus apex (U 0.95555, dennis54 0.95554, T 0.95553, own_v40 0.95551, Step S) gated by Track B MC z>=2.0; Track B optimizes strictly leak-free canonical-fold OOF ROC AUC (shrink_eb=0.0, fold-fit ECDF, zero-centered L2 + accelerated Caruana Hill Climbing across 30 models including next2060 GLM-boost and RealMLP, Empirical-Bayes soft zero-zone dampening, zero Public LB feedback).",
   "score_cmd": [".venv/bin/python", "tools/checks/check_champion.py"],
   "score_regex": "(?i)(?:leak_free_cv|oof_auc|roc_auc)[:=\\s]*([0-9]+\\.?[0-9]*)",
   "leak_globs": ["*heb_oof*", "*shrink_eb*", "*oracle*", "*ground_truth*"],
@@ -9,15 +9,15 @@
       "id": "track-b-leakfree-gate",
       "domain": "private_lb",
       "split": "canonical_kfold",
-      "cmd": [".venv/bin/python", "src/swarm_loop_v54_dual_top10_engine.py", "--command", "swarm", "--track", "track_b"],
+      "cmd": [".venv/bin/python", "src/swarm_loop_v55_rank1_dual_engine.py", "--command", "swarm", "--track", "track_b"],
       "brief": "Optimize strictly leak-free canonical-fold OOF ROC AUC (shrink_eb=0.0, fold-fit ECDF, w_i>=0, oof_auc>0.952565, z>=2.0 & win_rate>=65% on 240k Private MC bootstrap, |rho_oof - rho_test| <= 0.005)."
     },
     {
       "id": "track-a-frontier-gate",
       "domain": "public_lb",
       "split": "trust_region",
-      "cmd": [".venv/bin/python", "src/swarm_loop_v54_dual_top10_engine.py", "--command", "swarm", "--track", "track_a"],
-      "brief": "Inject OLS-projected Track B OOF residuals into v50 Track A frontier anchor under Probit+Logit dual space with sigma(Delta z) <= 0.04 and rho in [0.9990, 0.99995]."
+      "cmd": [".venv/bin/python", "src/swarm_loop_v55_rank1_dual_engine.py", "--command", "swarm", "--track", "track_a"],
+      "brief": "Inject OLS-projected Track B OOF residuals into Nov 22 consensus apex under Probit+Logit dual space with sigma(Delta z) <= 0.04 and rho in [0.9990, 0.99995]."
     },
     {
       "id": "champion-and-secrets-gate",
