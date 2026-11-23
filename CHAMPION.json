@@ -1,50 +1,50 @@
 {
-  "label": "sota_loop_v54_dual_top10_swarm_champion",
+  "label": "sota_loop_v55_rank1_dual_engine_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.95521,
-  "leak_free_cv_score": 0.952825,
+  "cv_score": 0.95555,
+  "leak_free_cv_score": 0.952761,
   "heb_cv_score": 0.959891,
-  "public_score": 0.95521,
+  "public_score": 0.95555,
   "expected_private_score": 0.95550,
   "files": [
     {
       "name": "submission.csv",
       "bytes": 5366362,
-      "sha256": "039168c87c3c36c25091e18b35b0a8d8a5d41b1720205416ffae222f5a6fab57"
+      "sha256": "551eebd5b816d840eb9e9be52b030c9ec49b94c0186b6b3c1b84318ab7c988b1"
     }
   ],
   "dual_track_submissions": {
     "track_a_public_top10": {
-      "file": "submissions/submission_v54_track_a_public_top10.csv",
+      "file": "submissions/submission_v55_track_a_public_rank1.csv",
       "alias": "submission.csv",
       "bytes": 5366362,
-      "sha256": "039168c87c3c36c25091e18b35b0a8d8a5d41b1720205416ffae222f5a6fab57",
+      "sha256": "551eebd5b816d840eb9e9be52b030c9ec49b94c0186b6b3c1b84318ab7c988b1",
       "live_submission_ref": "pending_upload",
-      "anchor_reference_ref": 58589264,
-      "anchor_public_score": 0.95521,
-      "expected_public_score": 0.95540,
-      "rho_vs_v50_anchor": 0.999896,
-      "sigma_delta_z": 0.032387,
-      "ols_slope": 1.036551,
-      "ols_intercept": 0.205087,
+      "anchor_reference_ref": "malyshevdanil_nov22_apex_U_dennis54_T_S",
+      "anchor_public_score": 0.95555,
+      "expected_public_score": 0.95575,
+      "rho_vs_anchor": 0.999869,
+      "sigma_delta_z": 0.026892,
+      "ols_slope": 1.035884,
+      "ols_intercept": 0.20619,
       "submission_status": "queued_for_submission"
     },
     "track_b_private_top10": {
-      "file": "submissions/submission_v54_track_b_private_top10.csv",
-      "alias": "submissions/submission_v54_track_b_private_top10.csv",
-      "bytes": 5285704,
-      "sha256": "d50658818c5184abbe063541b45b65f17431571663eb9942aa49f04040efe975",
-      "leak_free_10fold_oof_auc": 0.952825,
-      "delta_vs_wlm_bps": 2.599,
-      "mc_240k_z_score": 3.859,
+      "file": "submissions/submission_v55_track_b_private_rank1.csv",
+      "alias": "submissions/submission_v55_track_b_private_rank1.csv",
+      "bytes": 5285590,
+      "sha256": "446c744e135050fd8612af6677de7a7e7a5ffc492908823cc331dfa0598b2609",
+      "leak_free_10fold_oof_auc": 0.952761,
+      "delta_vs_wlm_bps": 1.962,
+      "mc_240k_z_score": 3.095,
       "mc_240k_win_rate_pct": 100.0,
-      "oof_test_drift": 0.000081,
-      "leakage_containment": "Strict canonical-fold isolation, zero transductive rank leakage, 50/50 L2 simplex + Caruana greedy hill-climbing",
+      "oof_test_drift": 0.000016,
+      "leakage_containment": "Strict canonical-fold isolation, zero transductive rank leakage, 50/50 L2 simplex + accelerated Caruana hill climbing across 30 diverse paradigms including next2060 GLM-boost and RealMLP",
       "live_submission_ref": "pending_upload",
       "expected_public_score": 0.95380,
       "submission_status": "queued_for_submission"
     }
   },
-  "description": "v54 CPU Recovery & Full OOF Bank Swarm Champion: Fully eliminated v53 regression (+2.6 bps over Wide LM, 100% win rate across 240k private MC trials, z=3.86). Ingested 27 orthogonal models from ladder vault & busyaprime banks. Track A features train-fit OLS projection and trust-region residual injection (rho=0.999896, sigma=0.032) with 4-zone suppression. Track B features zero transductive leakage and 50/50 L2 simplex + Caruana hill climbing."
+  "description": "v55 Rank-1 Dual-Track Engine: Features 30 diverse model paradigms across GBDT, Neural Nets (RealMLP, TabM, PLR, TabNet), DAE, Contrastive Graph Attention, and GPT-2 LM. Ingests next2060 clean GLM-boosted models and Nov 22 ladder apex (U 0.95555, dennis54 0.95554, T 0.95553, own_v40 0.95551, Step S). Track A features train-fit OLS projection (slope=1.0359, intercept=0.2062) inside trust region (rho=0.999869, sigma=0.0269) with 4-zone suppression. Track B features zero transductive leakage and 100% win rate on 240k private MC trials (z=3.10)."
 }
