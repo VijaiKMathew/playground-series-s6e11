@@ -22,8 +22,8 @@
       "rank": 133,
       "peak_rank": 10,
       "score": 0.95553,
-      "cv_score": 0.952768,
-      "submission_ref": 58767064
+      "cv_score": 0.952929,
+      "submission_ref": 58774622
     },
     "leader": {
       "team": "Dharun MK",
@@ -37,8 +37,8 @@
   },
   "grandmaster_playbook_policy": {
     "dual_selection_protocol": {
-      "selection_1_apex": "submission.csv / submissions/submission_v55_track_a_public_top10.csv (Track A: Frontier apex consensus U+dennis54+T+own_v40+Step_S + Train-fit OLS projection beta=1.0375, alpha=0.2146 + Probit/Logit trust-region residual injection alpha=0.025 with 4-zone suppression, rho=0.999860, sigma=0.0250)",
-      "selection_2_honest_cv_anchor": "submissions/submission_v55_track_b_private_top10.csv (Track B: 30-model bank ingestion, leak-free 5-fold CV 0.952768, zero transductive rank leakage, 0.80 Caruana AUC + 0.20 L2 simplex, 99.6% 240k private MC win rate, z=2.684)"
+      "selection_1_apex": "submission.csv / submissions/submission_v56_track_a_public_top50.csv (Ref #58774622: 6-member apex consensus U+dennis54+T+areeb52+own_v40+S + Train-fit OLS projection alpha=0.025 with 4-zone suppression, rho=0.999989, Public LB 0.95553)",
+      "selection_2_honest_cv_anchor": "submissions/submission_v56_track_b_private_top50.csv (Ref #58774635: 10-paradigm vault ingestion, leak-free 5-fold CV 0.952929, in-fold ECDF projection, 4-zone inversion, 100.0% 240k private MC win rate, z=4.317, Public LB 0.95285)"
     },
     "ensemble_allocation": {
       "trees_pct": 50,
