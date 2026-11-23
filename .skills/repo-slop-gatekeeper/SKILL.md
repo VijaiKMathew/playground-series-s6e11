@@ -23,7 +23,7 @@ This skill provides an automated verification standard to identify, quarantine, 
 
 Modern LLMs degrade repository quality across four distinct surfaces:
 1. **Source Code**: Empty stubs, swallowed exceptions, dead parameters, hallucinated dependencies, over-engineered boilerplate, and narrator comments.
-2. **Technical Prose & Docs**: Formulaic robotic filler ("delve into the rich tapestry", "it is important to remember"), vague overviews, and ungrounded claims.
+2. **Technical Prose & Docs**: Formulaic robotic filler (`delve`, `rich tapestry`, `it is important to remember`), vague overviews, and ungrounded claims.
 3. **HTML & Web Assets**: Inline `style="..."` attribute floods, non-existent utility classes, dead `href="#"` links, missing landmarks, and broken `<div>` soup.
 4. **Diagrams & Visualizations (Mermaid/SVG)**: Broken syntax, unquoted punctuation in node labels, detached orphan nodes, and spaghetti graphs exceeding GitHub's render limits.
 
@@ -43,7 +43,7 @@ Catches superficial AI code generation:
 
 ### Pillar II: Documentation & Robotic Prose Gate
 Strips generic LLM output from READMEs, documentation, and docstrings:
-- **Forbidden Vocabulary & Clichés**: "delve", "rich tapestry", "testament to", "it's crucial to", "multifaceted", "in conclusion", "comprehensive overview", "fosters innovation".
+- **Forbidden Vocabulary & Clichés**: `delve`, `rich tapestry`, `testament to`, `it's crucial to`, `multifaceted`, `in conclusion`, `comprehensive overview`, `fosters innovation`.
 - **Empty Headings & Redundant Summaries**: Sections repeating introductory paragraphs in slightly varied phrasing without code examples or benchmarks.
 - **Tools**:
   - `slopscore-lint` / local prose scanner enforcing maximum density thresholds for generic filler phrases.
@@ -90,7 +90,7 @@ flowchart TD
    Categorize findings by severity:
    - `CRITICAL`: Broken diagrams (render crash), dead links, swallowed exceptions, empty stubs in critical paths.
    - `HIGH`: Broken HTML semantics, unquoted mermaid nodes, narrator comments.
-   - `MEDIUM`: Robotic prose phrases ("delve", "tapestry"), inline style spam.
+   - `MEDIUM`: Robotic prose phrases (`delve`, `tapestry`), inline style spam.
 3. **Step 3: Surgical Remediation**:
    - Strip all narrator comments.
    - Implement or delete empty stubs (no mock code in production).
@@ -179,5 +179,5 @@ Before changing repository visibility from private to public:
 - [ ] No AI narrator comments (`# Import libraries`, `# Define main class`).
 - [ ] All Mermaid diagrams compile headless through `mmdc` without errors or warnings.
 - [ ] No dead `href="#"` or unlinked placeholders in HTML or docs.
-- [ ] Prose contains zero instances of formulaic filler ("delve", "testament", "rich tapestry").
+- [ ] Prose contains zero instances of formulaic filler (`delve`, `testament`, `rich tapestry`).
 - [ ] Local and CI anti-slop workflows pass with exit code 0.

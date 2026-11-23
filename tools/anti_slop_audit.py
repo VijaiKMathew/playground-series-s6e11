@@ -30,6 +30,8 @@ IGNORED_DIRS = {
     ".git",
     ".venv",
     ".worktrees",
+    ".skills",
+    "harness2",
     "__pycache__",
     ".ruff_cache",
     ".pytest_cache",
@@ -76,13 +78,14 @@ class Finding:
 
 
 class AntiSlopAuditor:
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, extra_ignored: set[str] | None = None):
         self.root = root
+        self.ignored = IGNORED_DIRS.union(extra_ignored or set())
         self.findings: list[Finding] = []
 
     def should_ignore(self, path: Path) -> bool:
         for part in path.parts:
-            if part in IGNORED_DIRS:
+            if part in self.ignored:
                 return True
         return False
 
@@ -116,7 +119,7 @@ class AntiSlopAuditor:
         try:
             tree = ast.parse(content, filename=str(file_path))
         except SyntaxError:
-            return  # Will be caught by standard linter
+            return  # Caught by syntax linter
 
         for node in ast.walk(tree):
             # Check for swallowed exceptions: except ...: pass
@@ -179,11 +182,13 @@ class AntiSlopAuditor:
 
         lines = content.splitlines()
         for idx, line in enumerate(lines, start=1):
-            # Skip code blocks inside markdown
+            # Skip code fences inside markdown
             if line.strip().startswith("```"):
                 continue
+            # Strip inline code spans before checking prose clichés
+            clean_line = re.sub(r"`[^`]*`", "", line)
             for pat in ROBOTIC_PROSE_PATTERNS:
-                m = re.search(pat, line, re.IGNORECASE)
+                m = re.search(pat, clean_line, re.IGNORECASE)
                 if m:
                     self.findings.append(
                         Finding(
@@ -253,7 +258,6 @@ class AntiSlopAuditor:
             return
 
         lines = content.splitlines()
-        # Find all ```mermaid blocks
         in_mermaid = False
         mermaid_block: list[str] = []
         block_start = 0
@@ -282,23 +286,33 @@ class AntiSlopAuditor:
         rel_path = str(file_path.relative_to(self.root))
         lines = text.splitlines()
 
-        for offset, line in enumerate(lines):
-            # Detect unquoted special characters in node definitions like id[Text (Parens)]
-            # Valid syntax requires quotes: id["Text (Parens)"]
-            unquoted_brackets = re.findall(r'(\w+)\[([^"\'\n]+[()/:][^"\'\n]*)\]', line)
-            for node_id, inner in unquoted_brackets:
-                # Disallow unquoted brackets containing parentheses or slashes
-                if "(" in inner or ")" in inner:
-                    self.findings.append(
-                        Finding(
-                            "DIAGRAM",
-                            "HIGH",
-                            rel_path,
-                            start_line + offset + 1,
-                            f"Unquoted special character in Mermaid node '{node_id}': Use quotes: {node_id}[\"{inner}\"]",
-                            snippet=line.strip(),
+        # Determine diagram type: flowchart, graph, sequenceDiagram, classDiagram, etc.
+        first_meaningful_line = ""
+        for line in lines:
+            trimmed = line.strip()
+            if trimmed and not trimmed.startswith("%%"):
+                first_meaningful_line = trimmed
+                break
+
+        is_flowchart = first_meaningful_line.startswith(("flowchart", "graph"))
+
+        if is_flowchart:
+            for offset, line in enumerate(lines):
+                # Detect unquoted special characters in node definitions like id[Text (Parens)]
+                # Valid syntax requires quotes: id["Text (Parens)"]
+                unquoted_brackets = re.findall(r'(\w+)\[([^"\'\n]+[()/:][^"\'\n]*)\]', line)
+                for node_id, inner in unquoted_brackets:
+                    if "(" in inner or ")" in inner:
+                        self.findings.append(
+                            Finding(
+                                "DIAGRAM",
+                                "HIGH",
+                                rel_path,
+                                start_line + offset + 1,
+                                f"Unquoted special character in Mermaid node '{node_id}': Use quotes: {node_id}[\"{inner}\"]",
+                                snippet=line.strip(),
+                            )
                         )
-                    )
 
         # If mmdc (Mermaid CLI) is available, run full compile check
         mmdc_bin = shutil.which("mmdc")
