@@ -1,0 +1,8 @@
+{
+  "n_models": 105,
+  "oof_lin_auc": 0.95279,
+  "oof_lgb_l2_auc": 0.952206,
+  "best_alpha": 0.0,
+  "best_blend_auc": 0.95279,
+  "elapsed_s": 1840.02
+}

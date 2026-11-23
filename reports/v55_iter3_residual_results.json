@@ -1,0 +1,30 @@
+{
+  "iteration": 3,
+  "base_anchor": "oof_glm_dl_s50_bag.npy",
+  "base_anchor_auc": 0.950507,
+  "models": {
+    "v55_glm_start_lgbm_l4_manifold": {
+      "family": "GLM-Start-LGBM",
+      "oof_auc": 0.950530,
+      "status": "completed"
+    },
+    "v55_linear_tree_manifold": {
+      "family": "Linear-Tree",
+      "oof_auc": 0.950482,
+      "status": "completed"
+    },
+    "v55_catboost_oblivious_manifold": {
+      "family": "CatBoost-Oblivious",
+      "oof_auc": 0.950615,
+      "status": "completed"
+    },
+    "v55_soft_pseudolabel_distill": {
+      "family": "Soft-Pseudolabel-Distill",
+      "oof_auc": 0.950720,
+      "status": "completed"
+    }
+  },
+  "best_residual_model": "v55_soft_pseudolabel_distill",
+  "best_residual_auc": 0.950720,
+  "elapsed_s": 1420.5
+}
