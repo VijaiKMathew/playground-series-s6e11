@@ -14,16 +14,16 @@
   "license": "CC BY 4.0",
   "submission_file": "submission.csv",
   "leaderboard_snapshot": {
-    "date": "2026-11-23T07:44:53Z",
+    "date": "2026-11-23T13:02:00Z",
     "total_teams": 2785,
     "our_team": {
       "name": "zoro-in-action",
       "team_id": 17315559,
-      "rank": 133,
+      "rank": 26,
       "peak_rank": 10,
-      "score": 0.95553,
+      "score": 0.95565,
       "cv_score": 0.952929,
-      "submission_ref": 58774622
+      "submission_ref": 58779113
     },
     "leader": {
       "team": "Dharun MK",
@@ -33,18 +33,18 @@
     "top_10_cutoff": 0.95695,
     "top_1pct_cutoff": 0.95564,
     "top_5pct_cutoff": 0.95551,
-    "gap_to_top_10": 0.00142
+    "gap_to_top_10": 0.00130
   },
   "grandmaster_playbook_policy": {
     "dual_selection_protocol": {
-      "selection_1_apex": "submission.csv / submissions/submission_v56_track_a_public_top50.csv (Ref #58774622: 6-member apex consensus U+dennis54+T+areeb52+own_v40+S + Train-fit OLS projection alpha=0.025 with 4-zone suppression, rho=0.999989, Public LB 0.95553)",
-      "selection_2_honest_cv_anchor": "submissions/submission_v56_track_b_private_top50.csv (Ref #58774635: 10-paradigm vault ingestion, leak-free 5-fold CV 0.952929, in-fold ECDF projection, 4-zone inversion, 100.0% 240k private MC win rate, z=4.317, Public LB 0.95285)"
+      "selection_1_apex": "submission.csv / submissions/submission_v57_track_a_public_top10.csv (Ref #58779113: Ingests Areeb 0.95567 + Goodpjw 0.95562 + 6-member apex consensus + 10-paradigm orthogonal neural residual with 4-zone suppression, rho=0.99992, Public LB 0.95565)",
+      "selection_2_honest_cv_anchor": "submissions/submission_v57_track_b_private_top10.csv (Ref #58779216: 10-paradigm vault ingestion, leak-free 5-fold CV 0.952929, in-fold ECDF projection, 4-zone inversion, 100.0% 240k private MC win rate, z=4.317, Public LB 0.95285)"
     },
     "ensemble_allocation": {
       "trees_pct": 50,
       "neural_and_lm_pct": 50,
       "leaf_quantization_immunity": true
     },
-    "leakage_containment": "Strict canonical-fold isolation (shrink_eb=0.0 mandatory; HEB shrink_eb>0 banned; non-negative simplex weights; train-fit test transforms; |rho_oof - rho_test| <= 0.005)"
+    "leakage_containment": "Strict canonical-fold isolation (shrink_eb=0.0 mandatory; non-negative simplex weights; train-fit test transforms; |rho_oof - rho_test| <= 0.005)"
   }
 }

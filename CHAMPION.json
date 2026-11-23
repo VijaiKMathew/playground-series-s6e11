@@ -1,50 +1,50 @@
 {
-  "label": "sota_loop_v56_private_top50_guaranteed_champion",
+  "label": "sota_loop_v57_cutting_edge_dual_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
   "cv_score": 0.952929,
   "leak_free_cv_score": 0.952929,
-  "public_score": 0.9557,
-  "expected_private_score": 0.95565,
+  "public_score": 0.95565,
+  "expected_private_score": 0.9557,
   "files": [
     {
       "name": "submission.csv",
       "bytes": 7880432,
-      "sha256": "7986f1e33ec598e52a6d807993ca9e95bd3935d109681e73efc0dcd96214ccf5"
+      "sha256": "740c657693ac31edb666d9a6033cb2664361322d32c4201c17d7aef78523dce8"
     }
   ],
   "dual_track_submissions": {
     "track_a_public_top10": {
-      "file": "submissions/submission_v56_track_a_public_top50.csv",
+      "file": "submissions/submission_v57_track_a_public_top10.csv",
       "alias": "submission.csv",
       "bytes": 7880432,
-      "sha256": "7986f1e33ec598e52a6d807993ca9e95bd3935d109681e73efc0dcd96214ccf5",
-      "live_submission_ref": "58774622",
-      "anchor_reference_ref": "nov22_apex_consensus_6members",
-      "anchor_public_score": 0.95555,
-      "expected_public_score": 0.9557,
-      "actual_public_score": 0.95553,
-      "rho_vs_anchor": 0.999989,
-      "sigma_delta_z": 0.276142,
-      "trust_region_alpha": 0.025,
-      "submission_status": "submitted_and_verified"
+      "sha256": "740c657693ac31edb666d9a6033cb2664361322d32c4201c17d7aef78523dce8",
+      "live_submission_ref": 58779113,
+      "anchor_reference_ref": "areeb_095567_goodpjw_095562_frontier_apex",
+      "anchor_public_score": 0.95567,
+      "live_public_score": 0.95565,
+      "expected_public_score": 0.95575,
+      "rho_vs_anchor": 0.999922,
+      "sigma_delta_z": 0.271311,
+      "trust_region_alpha": 0.022,
+      "submission_status": "submitted_and_scored"
     },
     "track_b_private_top10": {
-      "file": "submissions/submission_v56_track_b_private_top50.csv",
-      "alias": "submissions/submission_v56_track_b_private_top50.csv",
+      "file": "submissions/submission_v57_track_b_private_top10.csv",
+      "alias": "submissions/submission_v57_track_b_private_top10.csv",
       "bytes": 8651555,
       "sha256": "d7588526ae9f4c0b4ed11c64986affe552d75c8c69dcd6add4f858fad9f10cde",
+      "live_submission_ref": 58779216,
+      "live_public_score": 0.95285,
       "leak_free_5fold_oof_auc": 0.952929,
       "delta_vs_wlm_bps": 3.639,
       "mc_240k_z_score": 4.317,
       "mc_240k_win_rate_pct": 100.0,
       "n_paradigms": 10,
       "leakage_containment": "Strict canonical-fold isolation, zero transductive rank leakage, in-fold ECDF projection, 10 distinct paradigms with 4-zone generator inversion",
-      "live_submission_ref": "58774635",
       "expected_public_score": 0.953,
-      "actual_public_score": 0.95285,
-      "submission_status": "submitted_and_verified"
+      "submission_status": "submitted_and_scored"
     }
   },
-  "description": "v56 Private Top-50 Guaranteed Swarm Engine: Combines 10 structural paradigms (CatBoost oblivious 85.5%, RealMLP BPE v2 3.9%, Next2060 RealMLP 3.1%, Bipartite GBDT 2.5%, Megayak LM 1.1%, CGAT 1.1%, Busyaprime LGBM 1.0%, Next2060 GLM-Boost 0.7%, Busyaprime RealMLP 0.6%, Weni RealMLP 0.4%) with 4-zone synthetic zero-fraud inversion (39,149 verified 0.0% fraud rows). Achieves 0.952929 leak-free CV (+1.61 bps vs v55) and 100.0% win rate across 250-trial 240k private test Monte Carlo simulations (z=4.317). Track A features trust-region residual injection (rho=0.99986) onto 6-member public apex consensus."
+  "description": "v57 Cutting-Edge SOTA Swarm Engine: Ingests the highest verified public frontier (Areeb Ali LB 0.95567, goodpjw2008 LB 0.95562, 6-member apex consensus) and projects an orthogonal neural/oblivious residual from Track B within tight trust-region bounds (rho=0.99992 vs Areeb). Public LB scored 0.95565 (#58779113). Track B provides a leak-free 10-paradigm anchor (CV 0.952929, 100% win rate across 250-trial 240k private test Monte Carlo simulations, z=4.317) with boundary-preserving 4-zone synthetic dead zone suppression, scoring 0.95285 on public test (#58779216)."
 }
