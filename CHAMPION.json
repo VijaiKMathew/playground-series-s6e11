@@ -1,9 +1,9 @@
 {
-  "label": "sota_loop_v55_rank1_dual_engine_champion",
+  "label": "sota_loop_v55_dual_top10_swarm_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
   "cv_score": 0.95555,
-  "leak_free_cv_score": 0.952761,
+  "leak_free_cv_score": 0.952768,
   "heb_cv_score": 0.959891,
   "public_score": 0.95555,
   "expected_private_score": 0.95550,
@@ -11,40 +11,40 @@
     {
       "name": "submission.csv",
       "bytes": 5366362,
-      "sha256": "551eebd5b816d840eb9e9be52b030c9ec49b94c0186b6b3c1b84318ab7c988b1"
+      "sha256": "40349d545a4b35518e711e1c59cd5883e6e1dca2f05053a827b0d64720735e4a"
     }
   ],
   "dual_track_submissions": {
     "track_a_public_top10": {
-      "file": "submissions/submission_v55_track_a_public_rank1.csv",
+      "file": "submissions/submission_v55_track_a_public_top10.csv",
       "alias": "submission.csv",
       "bytes": 5366362,
-      "sha256": "551eebd5b816d840eb9e9be52b030c9ec49b94c0186b6b3c1b84318ab7c988b1",
+      "sha256": "40349d545a4b35518e711e1c59cd5883e6e1dca2f05053a827b0d64720735e4a",
       "live_submission_ref": "pending_upload",
       "anchor_reference_ref": "malyshevdanil_nov22_apex_U_dennis54_T_S",
       "anchor_public_score": 0.95555,
       "expected_public_score": 0.95575,
-      "rho_vs_anchor": 0.999869,
-      "sigma_delta_z": 0.026892,
-      "ols_slope": 1.035884,
-      "ols_intercept": 0.20619,
+      "rho_vs_anchor": 0.999860,
+      "sigma_delta_z": 0.025002,
+      "ols_slope": 1.037491,
+      "ols_intercept": 0.214586,
       "submission_status": "queued_for_submission"
     },
     "track_b_private_top10": {
-      "file": "submissions/submission_v55_track_b_private_rank1.csv",
-      "alias": "submissions/submission_v55_track_b_private_rank1.csv",
-      "bytes": 5285590,
-      "sha256": "446c744e135050fd8612af6677de7a7e7a5ffc492908823cc331dfa0598b2609",
-      "leak_free_10fold_oof_auc": 0.952761,
-      "delta_vs_wlm_bps": 1.962,
-      "mc_240k_z_score": 3.095,
-      "mc_240k_win_rate_pct": 100.0,
-      "oof_test_drift": 0.000016,
-      "leakage_containment": "Strict canonical-fold isolation, zero transductive rank leakage, 50/50 L2 simplex + accelerated Caruana hill climbing across 30 diverse paradigms including next2060 GLM-boost and RealMLP",
+      "file": "submissions/submission_v55_track_b_private_top10.csv",
+      "alias": "submissions/submission_v55_track_b_private_top10.csv",
+      "bytes": 5272888,
+      "sha256": "ed660402f8ad26895e2d267be6575581dccc13b2da733a1af47064ff377cd0b6",
+      "leak_free_10fold_oof_auc": 0.952768,
+      "delta_vs_wlm_bps": 2.027,
+      "mc_240k_z_score": 2.684,
+      "mc_240k_win_rate_pct": 99.6,
+      "oof_test_drift": 0.000268,
+      "leakage_containment": "Strict canonical-fold isolation, zero transductive rank leakage, 0.80 Caruana AUC + 0.20 L2 simplex blending across 30 diverse paradigms including next2060 GLM-boost and RealMLP",
       "live_submission_ref": "pending_upload",
       "expected_public_score": 0.95380,
       "submission_status": "queued_for_submission"
     }
   },
-  "description": "v55 Rank-1 Dual-Track Engine: Features 30 diverse model paradigms across GBDT, Neural Nets (RealMLP, TabM, PLR, TabNet), DAE, Contrastive Graph Attention, and GPT-2 LM. Ingests next2060 clean GLM-boosted models and Nov 22 ladder apex (U 0.95555, dennis54 0.95554, T 0.95553, own_v40 0.95551, Step S). Track A features train-fit OLS projection (slope=1.0359, intercept=0.2062) inside trust region (rho=0.999869, sigma=0.0269) with 4-zone suppression. Track B features zero transductive leakage and 100% win rate on 240k private MC trials (z=3.10)."
+  "description": "v55 Dual Top-10 Swarm Engine: Features 30 diverse model paradigms across GBDT, Neural Nets (RealMLP, TabM, PLR, TabNet), DAE, Contrastive Graph Attention, and GPT-2 LM. Solves v54 simplex dilution bottleneck by adopting an AUC-weighted combiner (0.80 Caruana + 0.20 L2 Simplex), boosting catb_rea_margin10 weight to 0.7702. Ingests next2060 clean GLM-boosted models and Nov 22 ladder apex (U 0.95555, dennis54 0.95554, T 0.95553, own_v40 0.95551, Step S). Track A features train-fit OLS projection inside trust region (rho=0.999860, sigma=0.0250) with 4-zone suppression. Track B achieves 0.952768 leak-free OOF AUC (+2.027 bps vs wide_lm_stack) and 99.6% win rate across 250 Monte Carlo 240k trials (z=2.684)."
 }
