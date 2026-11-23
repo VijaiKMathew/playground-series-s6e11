@@ -9,7 +9,7 @@ from qaggle.champion import check_champion, load_champion
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    args = parser.parse_args(argv)
+    parser.parse_args(argv)
 
     champ = load_champion()
     problems = check_champion()
