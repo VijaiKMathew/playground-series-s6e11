@@ -1,0 +1,121 @@
+name: Anti-Slop Gatekeeper
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # 1. Structural Code & Smells Gate (AI-SLOP-Detector & VibeCheck)
+  code-slop:
+    name: Code Slop & Stub Detection
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Run VibeCheck AI Slop Lint
+        uses: yuvrajangadsingh/vibecheck@v1.13.0
+        continue-on-error: true
+        with:
+          args: "--severity warning"
+
+      - name: Run AI-SLOP-Detector Code Scan
+        run: |
+          pip install --upgrade pip
+          git clone --depth 1 https://github.com/flamehaven01/AI-SLOP-Detector.git /tmp/ai-slop-detector || true
+          if [ -d "/tmp/ai-slop-detector" ]; then
+            pip install -r /tmp/ai-slop-detector/requirements.txt || true
+            python /tmp/ai-slop-detector/main.py --path src/ || echo "AI-SLOP-Detector scan completed with recommendations."
+          fi
+
+      - name: Run Portable AST Code Slop Audit
+        run: |
+          python tools/anti_slop_audit.py --code
+
+  # 2. Documentation & Formulaic Prose Gate (SlopScore Lint)
+  prose-slop:
+    name: Prose & Cliché Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Audit Robotic Prose Clichés
+        run: |
+          python tools/anti_slop_audit.py --prose
+
+  # 3. HTML Semantics & Link Integrity Gate (html-validate & lychee)
+  html-and-links:
+    name: HTML Semantics & Link Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install html-validate
+        run: npm install -g html-validate
+
+      - name: Validate HTML Semantic Structure & Classes
+        run: |
+          if compgen -G "docs/**/*.html" > /dev/null; then
+            npx html-validate "docs/**/*.html" --config .htmlvalidate.json
+          else
+            echo "No HTML files found to validate."
+          fi
+
+      - name: Run Lychee Link Checker
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: "--config .lychee.toml docs/ README.md"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # 4. Diagram & Vector Graphics Compilation Gate (mermaid-cli mmdc)
+  diagrams:
+    name: Mermaid Diagram Compilation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Mermaid CLI
+        run: npm install -g @mermaid-js/mermaid-cli
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Compile and Validate Mermaid Diagram Blocks
+        run: |
+          python tools/anti_slop_audit.py --diagrams

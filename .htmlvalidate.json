@@ -1,0 +1,11 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "no-inline-style": "warn",
+    "no-duplicate-id": "error",
+    "no-missing-references": "error",
+    "element-required-attributes": "error",
+    "prefer-native-element": "warn",
+    "no-raw-characters": "off"
+  }
+}

@@ -1,0 +1,15 @@
+# Lychee Link Checker Configuration for Anti-Slop Gatekeeper
+# Excludes local developer ports, mailto, and known test domains
+exclude = [
+  '^http://localhost',
+  '^https://127\.0\.0\.1',
+  '^mailto:',
+  'https://www\.kaggle\.com/competitions/playground-series-s6e11.*' # requires auth / rate limited
+]
+
+# Prohibit empty or bare hash links that represent dead UI stubs
+include_verbatim = true
+include_fragments = true
+max_retries = 2
+timeout = 15
+max_concurrency = 8
