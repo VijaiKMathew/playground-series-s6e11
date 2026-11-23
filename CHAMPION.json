@@ -20,15 +20,16 @@
       "alias": "submission.csv",
       "bytes": 5366362,
       "sha256": "40349d545a4b35518e711e1c59cd5883e6e1dca2f05053a827b0d64720735e4a",
-      "live_submission_ref": "pending_upload",
+      "live_submission_ref": "58767064",
       "anchor_reference_ref": "malyshevdanil_nov22_apex_U_dennis54_T_S",
       "anchor_public_score": 0.95555,
       "expected_public_score": 0.95575,
+      "actual_public_score": 0.95553,
       "rho_vs_anchor": 0.999860,
       "sigma_delta_z": 0.025002,
       "ols_slope": 1.037491,
       "ols_intercept": 0.214586,
-      "submission_status": "queued_for_submission"
+      "submission_status": "submitted_and_verified"
     },
     "track_b_private_top10": {
       "file": "submissions/submission_v55_track_b_private_top10.csv",
@@ -41,9 +42,10 @@
       "mc_240k_win_rate_pct": 99.6,
       "oof_test_drift": 0.000268,
       "leakage_containment": "Strict canonical-fold isolation, zero transductive rank leakage, 0.80 Caruana AUC + 0.20 L2 simplex blending across 30 diverse paradigms including next2060 GLM-boost and RealMLP",
-      "live_submission_ref": "pending_upload",
+      "live_submission_ref": "58767083",
       "expected_public_score": 0.95380,
-      "submission_status": "queued_for_submission"
+      "actual_public_score": 0.95283,
+      "submission_status": "submitted_and_verified"
     }
   },
   "description": "v55 Dual Top-10 Swarm Engine: Features 30 diverse model paradigms across GBDT, Neural Nets (RealMLP, TabM, PLR, TabNet), DAE, Contrastive Graph Attention, and GPT-2 LM. Solves v54 simplex dilution bottleneck by adopting an AUC-weighted combiner (0.80 Caruana + 0.20 L2 Simplex), boosting catb_rea_margin10 weight to 0.7702. Ingests next2060 clean GLM-boosted models and Nov 22 ladder apex (U 0.95555, dennis54 0.95554, T 0.95553, own_v40 0.95551, Step S). Track A features train-fit OLS projection inside trust region (rho=0.999860, sigma=0.0250) with 4-zone suppression. Track B achieves 0.952768 leak-free OOF AUC (+2.027 bps vs wide_lm_stack) and 99.6% win rate across 250 Monte Carlo 240k trials (z=2.684)."
