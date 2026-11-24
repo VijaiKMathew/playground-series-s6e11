@@ -1,5 +1,13 @@
 # Kaggle Playground Series s6e11: High-Performance Tabular Pipeline
 
+## 🚀 Current Status & Top 10% Roadmap
+
+> **Current Phase:** 🟢 Top 2% Push · v57 Dual-Track Champion Deployed  
+> **Champion Score:** `0.95565 Public LB / 0.952929 CV (Expected Private: 0.9557)` vs Top 10 Target: `> 0.95620 ROC-AUC (Top 10 Threshold)`  
+> 📊 **Detailed Status Report:** [`STATUS.md`](STATUS.md)  
+> 🗺️ **Interactive Architecture & Roadmap Dashboard:** [**`TOP10_ROADMAP_AND_SHOWCASE.html`**](TOP10_ROADMAP_AND_SHOWCASE.html)
+
+
 Top-tier reproducible solution pipeline for Kaggle Playground Series s6e11.
 
 ## 🌟 Executive Overview
