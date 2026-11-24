@@ -5,8 +5,6 @@ attributable to Harness Engineering (Google Research Harness² + Weco AI AIDE).
 Outputs directly to a dedicated standalone document: docs/status/HARNESS_TRACKER.md.
 """
 
-import sys
-import json
 from datetime import datetime
 from pathlib import Path
 
@@ -96,7 +94,7 @@ def compute_harness_metrics():
 
 def generate_harness_tracker_markdown(metrics):
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    
+
     rows = []
     for entry in HARNESS_EXPERIMENT_LEDGER:
         sign = "+" if entry["delta"] > 0 else ""
@@ -107,10 +105,10 @@ def generate_harness_tracker_markdown(metrics):
 
     doc = f"""# Harness Engineering & AIDE Impact Tracker
 
-**Competition:** Playground Series Season 6 Episode 10 (`playground-series-s6e10`)  
-**Target Metric:** ROC AUC (Higher is better)  
-**Tracking Mode:** Autonomous Meta-Harness & Code MCTS Progression  
-**Last Updated:** {timestamp} (via `tools/harness/track_harness_impact.py`)  
+**Competition:** Playground Series Season 6 Episode 10 (`playground-series-s6e10`)
+**Target Metric:** ROC AUC (Higher is better)
+**Tracking Mode:** Autonomous Meta-Harness & Code MCTS Progression
+**Last Updated:** {timestamp} (via `tools/harness/track_harness_impact.py`)
 
 ---
 

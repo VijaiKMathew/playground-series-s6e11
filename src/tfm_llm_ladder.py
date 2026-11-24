@@ -66,7 +66,7 @@ def build_tfm_llm_ladder(data_dir: Path | None = None) -> tuple[np.ndarray, np.n
     }
 
     # Verify hashes
-    for key, (fname, expected_hash) in EXPECTED_DIGESTS.items():
+    for key, (_fname, expected_hash) in EXPECTED_DIGESTS.items():
         actual_path = paths[key]
         assert actual_path.exists(), f"Missing file: {actual_path}"
         actual_hash = get_sha256(actual_path)

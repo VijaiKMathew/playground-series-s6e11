@@ -350,7 +350,7 @@ class ContrastiveBipartiteGAT:
                 grads = [dW_q, dW_k, dW_v, db_v, dW_ffn, db_ffn, dW_proj]
                 lr_t = lr_max * 0.5 * (1.0 + np.cos(np.pi * step_t / total_steps))
 
-                for i_p, (p_arr, g_arr) in enumerate(zip(params, grads)):
+                for i_p, (p_arr, g_arr) in enumerate(zip(params, grads, strict=False)):
                     g_clip = np.clip(g_arr, -2.0, 2.0)
                     m_adam[i_p] = 0.9 * m_adam[i_p] + 0.1 * g_clip
                     v_adam[i_p] = 0.999 * v_adam[i_p] + 0.001 * (g_clip * g_clip)

@@ -51,9 +51,13 @@ def get_allowed_roots() -> list[Path]:
     parent = current_root.parent
     for sibling_name in ["playground-series-s6e10", "playground-series-s6e11"]:
         sibling_path = (parent / sibling_name).resolve()
-        if sibling_path.exists() and sibling_path.is_dir() and not sibling_path.is_symlink():
-            if sibling_path not in allowed:
-                allowed.append(sibling_path)
+        if (
+            sibling_path.exists()
+            and sibling_path.is_dir()
+            and not sibling_path.is_symlink()
+            and sibling_path not in allowed
+        ):
+            allowed.append(sibling_path)
     return allowed
 
 
@@ -115,7 +119,7 @@ def sanitize_for_public(content: str, rel_image_prefix: str = "docs/images") -> 
 def atomic_write(target_path: Path, content: str) -> None:
     """Write to a temporary file and atomically replace target to prevent TOCTOU corruption."""
     target_path.parent.mkdir(parents=True, exist_ok=True)
-    
+
     # Use temporary file in the same directory to guarantee atomic rename across filesystems
     with tempfile.NamedTemporaryFile("w", dir=target_path.parent, delete=False, encoding="utf-8") as tf:
         tf.write(content)
@@ -171,10 +175,10 @@ def perform_sync(verbose: bool = True) -> bool:
             source_master = sibling_source
         else:
             if verbose:
-                print(f"Error: Safe source master WRITEUP.md not found.")
+                print("Error: Safe source master WRITEUP.md not found.")
             return False
 
-    with open(source_master, "r", encoding="utf-8") as f:
+    with open(source_master, encoding="utf-8") as f:
         master_content = f.read()
 
     # Pre-Flight Security Gate
@@ -210,7 +214,7 @@ def perform_sync(verbose: bool = True) -> bool:
 
         current_content = ""
         if target.exists() and not target.is_symlink():
-            with open(target, "r", encoding="utf-8") as f:
+            with open(target, encoding="utf-8") as f:
                 current_content = f.read()
 
         if current_content != sanitized:
@@ -228,7 +232,7 @@ def install_git_hook():
     """Install secure portable git pre-commit hook."""
     repo_root = get_current_repo_root()
     hook_path = (repo_root / ".git/hooks/pre-commit").resolve()
-    
+
     if not hook_path.parent.exists() or hook_path.is_symlink():
         return
 

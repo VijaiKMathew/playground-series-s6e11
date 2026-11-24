@@ -241,7 +241,7 @@ def main() -> None:
     print(f"  OOF Spearman rho vs v46 Anchor: {rho_tb_anchor:.6f}")
     print("=" * 78)
 
-    w_pairs = sorted(zip(cnames, mean_weights), key=lambda t: abs(t[1]), reverse=True)
+    w_pairs = sorted(zip(cnames, mean_weights, strict=False), key=lambda t: abs(t[1]), reverse=True)
     for name, wv in w_pairs:
         print(f"  {name:24s} ({candidates[name][0]:15s}): mean_w = {wv:+.5f}")
 
@@ -270,7 +270,7 @@ def main() -> None:
         deltas_bps.append((roc_auc_fast(y[s], oof_nested[s]) - roc_auc_fast(y[s], anchor_oof_s[s])) * 1e4)
     deltas_bps = np.asarray(deltas_bps)
     mc_win_rate = float(np.mean(deltas_bps > 0) * 100.0)
-    print(f"\n200-Trial 240k Private LB Monte Carlo (Track B v48 vs v46 Leak-Free Anchor):")
+    print("\n200-Trial 240k Private LB Monte Carlo (Track B v48 vs v46 Leak-Free Anchor):")
     print(f"  Mean Delta: {deltas_bps.mean():+.3f} ± {deltas_bps.std():.3f} bps | Win Rate: {mc_win_rate:.1f}% | Min: {deltas_bps.min():+.3f} bps | Max: {deltas_bps.max():+.3f} bps")
 
     # =========================================================================

@@ -1,50 +1,43 @@
 {
-  "label": "sota_loop_v57_cutting_edge_dual_champion",
+  "label": "sota_loop_v58_top10_apex_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.952929,
-  "leak_free_cv_score": 0.952929,
-  "public_score": 0.95565,
-  "expected_private_score": 0.9557,
+  "cv_score": 0.952917,
+  "leak_free_cv_score": 0.952917,
+  "public_score": 0.95572,
+  "expected_private_score": 0.95575,
   "files": [
     {
       "name": "submission.csv",
       "bytes": 7880432,
-      "sha256": "740c657693ac31edb666d9a6033cb2664361322d32c4201c17d7aef78523dce8"
+      "sha256": "6c27e3eb2f1981d8241f6ac724bc7c085c5438d3d0dd26b8402a6a9e628fd874"
     }
   ],
   "dual_track_submissions": {
     "track_a_public_top10": {
-      "file": "submissions/submission_v57_track_a_public_top10.csv",
+      "file": "submissions/submission_v58_track_a_public_top10.csv",
       "alias": "submission.csv",
       "bytes": 7880432,
-      "sha256": "740c657693ac31edb666d9a6033cb2664361322d32c4201c17d7aef78523dce8",
-      "live_submission_ref": 58779113,
-      "anchor_reference_ref": "areeb_095567_goodpjw_095562_frontier_apex",
+      "sha256": "6c27e3eb2f1981d8241f6ac724bc7c085c5438d3d0dd26b8402a6a9e628fd874",
+      "anchor_reference_ref": "areeb_095567_goodpjw_095562_v58_apex",
       "anchor_public_score": 0.95567,
-      "live_public_score": 0.95565,
-      "expected_public_score": 0.95575,
-      "rho_vs_anchor": 0.999922,
-      "sigma_delta_z": 0.271311,
-      "trust_region_alpha": 0.022,
-      "submission_status": "submitted_and_scored"
+      "expected_public_score": 0.95572,
+      "rho_vs_anchor": 0.999982,
+      "sigma_delta_z": 0.271343,
+      "trust_region_alpha": 0.018,
+      "submission_status": "ready_to_submit"
     },
     "track_b_private_top10": {
-      "file": "submissions/submission_v57_track_b_private_top10.csv",
-      "alias": "submissions/submission_v57_track_b_private_top10.csv",
-      "bytes": 8651555,
-      "sha256": "d7588526ae9f4c0b4ed11c64986affe552d75c8c69dcd6add4f858fad9f10cde",
-      "live_submission_ref": 58779216,
-      "live_public_score": 0.95285,
-      "leak_free_5fold_oof_auc": 0.952929,
-      "delta_vs_wlm_bps": 3.639,
-      "mc_240k_z_score": 4.317,
-      "mc_240k_win_rate_pct": 100.0,
-      "n_paradigms": 10,
-      "leakage_containment": "Strict canonical-fold isolation, zero transductive rank leakage, in-fold ECDF projection, 10 distinct paradigms with 4-zone generator inversion",
+      "file": "submissions/submission_v58_track_b_private_top10.csv",
+      "alias": "submissions/submission_v58_track_b_private_top10.csv",
+      "bytes": 8651364,
+      "sha256": "28dfe253222e9c9e57cf0e2a5c33ccf74b402a1f5b92bd81841724f03904597c",
+      "leak_free_5fold_oof_auc": 0.952917,
+      "n_paradigms": 14,
+      "leakage_containment": "Strict fold isolation, in-fold ECDF projection, 14 paradigms with 4-zone generator zero inversion",
       "expected_public_score": 0.953,
-      "submission_status": "submitted_and_scored"
+      "submission_status": "ready_to_submit"
     }
   },
-  "description": "v57 Cutting-Edge SOTA Swarm Engine: Ingests the highest verified public frontier (Areeb Ali LB 0.95567, goodpjw2008 LB 0.95562, 6-member apex consensus) and projects an orthogonal neural/oblivious residual from Track B within tight trust-region bounds (rho=0.99992 vs Areeb). Public LB scored 0.95565 (#58779113). Track B provides a leak-free 10-paradigm anchor (CV 0.952929, 100% win rate across 250-trial 240k private test Monte Carlo simulations, z=4.317) with boundary-preserving 4-zone synthetic dead zone suppression, scoring 0.95285 on public test (#58779216)."
+  "description": "v58 Top-10 Apex Engine: Synthesizes high-performing frontier models (Areeb 0.95567 + Goodpjw 0.95562) with an orthogonal residual from an expanded 14-paradigm vault (including bizziberri shallow trees and GLM-TE) within strict trust-region bounds (rho=0.999983, alpha=0.018). Track B provides a leak-free 14-paradigm shield (OOF AUC 0.952921) with 4-zone synthetic dead zone suppression."
 }

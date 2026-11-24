@@ -62,7 +62,7 @@ class FTTransformer(nn.Module):
         super().__init__()
         self.num_tokenizer = NumericalFeatureTokenizer(n_num_features, d_token)
         self.cat_tokenizer = CategoricalFeatureTokenizer(cat_cardinalities, d_token)
-        
+
         # [CLS] classification token
         self.cls_token = nn.Parameter(torch.empty(1, 1, d_token))
         nn.init.normal_(self.cls_token, std=0.02)
@@ -82,13 +82,13 @@ class FTTransformer(nn.Module):
 
     def forward(self, x_num: torch.Tensor, x_cat: torch.Tensor) -> torch.Tensor:
         batch_size = x_num.shape[0]
-        
+
         t_num = self.num_tokenizer(x_num)
         t_cat = self.cat_tokenizer(x_cat)
-        
+
         cls_tokens = self.cls_token.expand(batch_size, -1, -1)
         tokens = torch.cat([cls_tokens, t_num, t_cat], dim=1)
-        
+
         x = self.transformer(tokens)
         cls_out = self.norm(x[:, 0])
         logits = self.head(cls_out).squeeze(-1)

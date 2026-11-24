@@ -1,33 +1,53 @@
-# Playground Series S6E11 Fraud Detection Context
+# Staff ML Fraud Architecture Glossary
 
-High-throughput tabular fraud classification context focusing on synthetic generator artifact exploitation and zero-leakage ensembling.
+Canonical engineering definitions and terminology for high-throughput tabular fraud detection, competitive Grandmaster ensembling, and executive interview defense.
 
-## Language
+## Core Metrics & Financial Economics
 
-### Validation & Leakage Governance
+**ROC-AUC (Receiver Operating Characteristic Area Under Curve)**:
+The probability that a randomly chosen fraudulent transaction receives a higher predicted risk score than a randomly chosen legitimate transaction, independent of decision threshold.
+_Avoid_: Accuracy, F1-score without specified operating threshold.
+
+**Blast Radius**:
+The business cost inflicted on legitimate customers when fraud thresholds trigger false positive declines (cart abandonment, user churn, and support escalation).
+_Avoid_: Error margin, false alarm count.
+
+**Chargeback Lag**:
+The 30-to-90 day latency window between when an unauthorized transaction occurs and when the issuing bank officially confirms fraud, creating delayed ground-truth labels in production.
+_Avoid_: Real-time fraud feedback, instant labels.
+
+## Data Invariants & Leakage Protection
 
 **Out-Of-Fold Prediction**:
 An unbiased prediction generated for a training instance exclusively by estimators that did not observe that instance during fitting.
-_Avoid_: CV prediction, holdout score, test prediction
+_Avoid_: CV prediction, holdout score, test prediction.
 
-**Transductive Target Leakage**:
-An invalid training state where global target statistics or test distribution properties contaminate feature preprocessing pipelines.
-_Avoid_: Data leak, lookahead bias, target snooping
+**Zero Transductive Leakage**:
+The strict engineering guarantee that no feature statistics (target encodings, scalers, imputers, ECDF distributions) leak information across fold boundaries or from the test set into training.
+_Avoid_: Global normalization, full-dataset fitting, data leak, lookahead bias.
 
-**Adversarial Validation Divergence**:
-A binary classification metric measuring feature distribution divergence between training and test sets; divergence near 0.50 confirms identical distributions.
-_Avoid_: Covariate drift, shift score, distribution test
-
-### Ensembling & Calibration
-
-**Consensus Model Soup**:
-A rank-calibrated weighted blend of structurally diverse model paradigms combining GBDT, neural RealMLP, and deep tabular transformers.
-_Avoid_: Ensemble average, model stacking, blend
-
-**Boundary Probability Calibration**:
-A post-processing transformation adjusting predicted fraud probabilities around decision boundaries using out-of-fold empirical Bayes smoothing.
-_Avoid_: Probability scaling, Platt scaling, recalibration
+**Adversarial Validation**:
+A diagnostic binary classification task trained to distinguish training records from test records; an AUC near 0.50 confirms identical marginal distributions, whereas AUC > 0.55 indicates covariate shift.
+_Avoid_: Simple train-test drift check, covariate shift test.
 
 **Synthetic Decimal Artifact**:
-A target-correlated statistical artifact introduced by synthetic generators (CTGAN/TVAE) detectable via decimal modular frequency analysis.
-_Avoid_: Noise feature, synthetic bug, generator pattern
+A target-correlated statistical artifact introduced by synthetic generators (CTGAN/TVAE) detectable via decimal modular frequency analysis ($\chi^2$ screening).
+_Avoid_: Noise feature, synthetic bug, generator pattern.
+
+## Modeling & Ensembling
+
+**Multi-Paradigm Consensus**:
+Ensembling diverse model architectures with contrasting inductive biases (orthogonal GBDT splits from LightGBM/CatBoost combined with smooth manifold approximations from RealMLP/TabNet).
+_Avoid_: Stacking 10 slight variations of the same LightGBM model.
+
+**Nelder-Mead OOF Optimization**:
+A simplex-based gradient-free numerical optimization algorithm that tunes ensemble blending weights directly on out-of-fold validation predictions without risk of gradient overshoot.
+_Avoid_: Simple average, grid search.
+
+**Trust-Region Boundary Projection**:
+Bounding model updates within an allowable statistical distance ($\rho > 0.999$, $\alpha \le 0.03$) from a verified baseline anchor to maximize upside while guaranteeing zero catastrophic shakeup.
+_Avoid_: Blind public leaderboard chasing.
+
+**Boundary Probability Calibration**:
+A post-processing transformation adjusting predicted fraud probabilities around decision boundaries using in-fold empirical Bayes smoothing and Platt scaling.
+_Avoid_: Probability scaling, uncalibrated scaling.

@@ -209,7 +209,7 @@ class NumpyFTTransformerResidual:
                 grads = [dW_q, db_q, dW_k, db_k, dW_v, db_v, dW_ffn, db_ffn]
                 lr_t = lr_max * 0.5 * (1.0 + np.cos(np.pi * step_t / total_steps))
 
-                for i_p, (p_arr, g_arr) in enumerate(zip(params, grads)):
+                for i_p, (p_arr, g_arr) in enumerate(zip(params, grads, strict=False)):
                     m_adam[i_p] = 0.9 * m_adam[i_p] + 0.1 * g_arr
                     v_adam[i_p] = 0.999 * v_adam[i_p] + 0.001 * (g_arr * g_arr)
                     m_hat = m_adam[i_p] / (1.0 - 0.9**step_t)

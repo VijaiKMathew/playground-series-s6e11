@@ -324,7 +324,7 @@ def run_uid_postprocess() -> dict:
     cur_heb_test = heb_base_test + (cur_z_test - z_test)
     cur_heb_auc = roc_auc_fast(y, cur_heb_oof)
 
-    for uid_name, cols_list, smooth_val in uid_specs[:6]:
+    for _uid_name, cols_list, smooth_val in uid_specs[:6]:
         uid_codes, n_cl = build_composite_uid(cols_list)
         p_cur = 1.0 / (1.0 + np.exp(-cur_heb_oof))
         res_tr = y - p_cur

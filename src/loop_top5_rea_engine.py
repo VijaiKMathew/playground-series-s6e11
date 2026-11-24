@@ -137,7 +137,7 @@ def main():
         "random_state": 42
     }
 
-    for fold, (tr_idx, val_idx) in enumerate(skf.split(train, y)):
+    for _fold, (tr_idx, val_idx) in enumerate(skf.split(train, y)):
         X_tr, y_tr = train[fp_features].iloc[tr_idx], y[tr_idx]
         X_val, y_val = train[fp_features].iloc[val_idx], y[val_idx]
         model = lgb.LGBMClassifier(**fp_params)

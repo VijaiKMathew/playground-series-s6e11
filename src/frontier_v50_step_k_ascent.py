@@ -2,11 +2,13 @@
 Frontier v50 Ascent & Extrapolation Engine.
 Targeting Public Leaderboard 0.95519 -> 0.95593.
 """
-import pandas as pd
-import numpy as np
-from scipy.stats import rankdata
-from scipy.special import logit
 from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.special import logit
+from scipy.stats import rankdata
+
 
 def U(v):
     return (rankdata(v) - 0.5) / len(v)
@@ -41,7 +43,7 @@ def main():
         base_dir = base_dir.parents[1]
     tst = pd.read_csv(base_dir / 'data/competition/test.csv')
     sample = pd.read_csv(base_dir / 'data/competition/sample_submission.csv')
-    
+
     zall = compute_zero_fraud_zones(tst)
     print(f"Total test rows suppressed in ZALL (1-4): {zall.sum():,}")
 
@@ -65,7 +67,7 @@ def main():
     # Tangent and acceleration vectors
     dKJ = L(pK) - L(pJ)
     dJI = L(pJ) - L(pI)
-    
+
     # Orthogonal component of dKJ with respect to dJI (ladder progression with division guard)
     denom = float(np.dot(dJI, dJI))
     beta = float(np.dot(dKJ, dJI) / (denom + 1e-12)) if denom > 0 else 0.0
@@ -94,7 +96,8 @@ def main():
         ('submission_v50_track_a_extrapol_w15.csv', cand_l3),
     ]
 
-    r = lambda a, b: np.corrcoef(rankdata(a), rankdata(b))[0, 1]
+    def r(a, b):
+        return np.corrcoef(rankdata(a), rankdata(b))[0, 1]
 
     for fname, arr in out_files:
         out_path = sub_dir / fname

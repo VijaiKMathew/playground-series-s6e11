@@ -37,10 +37,14 @@ def audit_python_file(file_path: Path) -> list[str]:
         violations.append(f"TRAP-01 (In-Sample OOF Leakage): {file_path.name} evaluates train split into an OOF file.")
 
     # Trap 2: Global Scaling across train+test
-    if re.search(r"\b(StandardScaler|MinMaxScaler|RobustScaler)\s*\(.*?\)\.fit\s*\(", content):
-        if "cv" not in file_path.name and "train_" not in file_path.name and "test_" not in file_path.name:
-            if re.search(r"\.fit\s*\(\s*(df|data|all_data|full_df)\s*[\),]", content):
-                violations.append(f"TRAP-02 (Global Preprocessing Leakage): {file_path.name} fits scaler globally across unpartitioned data.")
+    if (
+        re.search(r"\b(StandardScaler|MinMaxScaler|RobustScaler)\s*\(.*?\)\.fit\s*\(", content)
+        and "cv" not in file_path.name
+        and "train_" not in file_path.name
+        and "test_" not in file_path.name
+        and re.search(r"\.fit\s*\(\s*(df|data|all_data|full_df)\s*[\),]", content)
+    ):
+        violations.append(f"TRAP-02 (Global Preprocessing Leakage): {file_path.name} fits scaler globally across unpartitioned data.")
 
     # Trap 3: Un-detached Loss Graph Accumulation
     if re.search(r"\b(total_loss|running_loss|loss_sum)\s*\+=\s*loss\b(?!\.item|\.detach)", content):

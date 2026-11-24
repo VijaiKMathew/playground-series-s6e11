@@ -53,3 +53,6 @@
 * **Competition Configurations**: Consult [`configs/`](configs/) for authoritative schema definitions, hyperparameters, and budget ceilings.
 * **Credentials & Secrets**: Consult [`CREDENTIALS_AUDIT.md`](CREDENTIALS_AUDIT.md) for environment variable contracts. Never hardcode keys.
 * **Git Guardrails**: Intercept rules located in [`.claude/hooks/block-dangerous-git.sh`](.claude/hooks/block-dangerous-git.sh).
+* **Synthetic Dataset Traps & Exploits**: Consult [`docs/research/SYNTHETIC_DATASET_TRAPS_AND_SOLUTIONS.md`](docs/research/SYNTHETIC_DATASET_TRAPS_AND_SOLUTIONS.md) for CTGAN dead-zone suppression and decimal feature engineering.
+* **LLM Agent Anti-Patterns**: Consult [`docs/research/LLM_AGENT_FATAL_MISTAKES_IN_KAGGLE.md`](docs/research/LLM_AGENT_FATAL_MISTAKES_IN_KAGGLE.md) to prevent collinear pseudo-ensembles and transductive leakage.
+* **Anti-Slop CI Gatekeeper**: Consult [`.github/workflows/anti-slop.yml`](.github/workflows/anti-slop.yml) and run `python tools/anti_slop_audit.py --all` before publishing or merging.

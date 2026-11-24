@@ -293,7 +293,7 @@ def main() -> None:
 
     # Diagnostic 3: Step-function boundary / decimal artifacts & Neural vs GBDT Disagreement
     nn_rank = (rankdata_avg(oof_dict["ext_fam_neural_net"]) - 0.5) / n_train
-    glm_rank = (rankdata_avg(oof_dict["ext_fam_glm"]) - 0.5) / n_train
+    (rankdata_avg(oof_dict["ext_fam_glm"]) - 0.5) / n_train
     tabm_rank = (rankdata_avg(oof_dict["ext_tabm_standalone"]) - 0.5) / n_train
     disagree_nn = np.abs(anchor_rank - nn_rank)
     q90_dis = float(np.quantile(disagree_nn, 0.90))

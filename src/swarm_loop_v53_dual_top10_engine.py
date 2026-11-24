@@ -282,7 +282,7 @@ def run_v53_swarm_engine(active_track: str = "both", command_mode: str = "swarm"
         test_tb += (Z_te_cal @ w_f) / len(unique_folds)
 
     mean_w = np.mean(fold_weights, axis=0)
-    weight_map = {k: round(float(w), 6) for k, w in zip(names, mean_w)}
+    weight_map = {k: round(float(w), 6) for k, w in zip(names, mean_w, strict=False)}
     audit_non_negative_meta_weights(weight_map)
 
     # Apply fold-verified soft Empirical-Bayes zero-zone dampening on Track B

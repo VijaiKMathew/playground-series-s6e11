@@ -376,7 +376,7 @@ def run_v56_engine() -> dict:
     print("\n--- Worker 4 (@track_a_apex): Constructing Public Frontier Apex ---")
     apex_npz_path = DATA_DIR / "external" / "malyshevdanil_nov22" / "additional_scored_rankings.npz"
     z_apex = np.load(apex_npz_path)
-    
+
     # 6-member apex consensus (U, dennis54, T, areeb52, own_v40, S)
     apex_members = ["U", "dennis54", "T", "areeb52", "own_v40", "S"]
     apex_test_ranks = np.zeros(n_test, dtype=np.float64)
@@ -389,7 +389,7 @@ def run_v56_engine() -> dict:
     # Map dual-space Probit + Logit for residual injection
     u_anchor = U(apex_test_ranks)
     z_anchor = 0.5 * ndtri(np.clip(u_anchor, 1e-6, 1.0 - 1e-6)) + 0.5 * logit(np.clip(u_anchor, 1e-6, 1.0 - 1e-6))
-    
+
     u_tb = U(test_tb_prob)
     z_tb = 0.5 * ndtri(np.clip(u_tb, 1e-6, 1.0 - 1e-6)) + 0.5 * logit(np.clip(u_tb, 1e-6, 1.0 - 1e-6))
 

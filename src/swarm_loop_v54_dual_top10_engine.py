@@ -307,7 +307,7 @@ def caruana_hill_climb_auc(Z_tr: np.ndarray, y_tr: np.ndarray, n_steps: int = 60
     best_auc = float(single_aucs[best_idx])
     no_improve = 0
 
-    for step in range(2, n_steps + 1):
+    for _step in range(2, n_steps + 1):
         cand_best_j = -1
         cand_best_auc = best_auc
         for j in range(m):
@@ -416,7 +416,7 @@ def run_v54_swarm_engine(
         fold_aucs_wlm.append(roc_auc_fast(y[va_m], Z_va_cal[:, wlm_idx]))
 
     mean_w = np.mean(fold_weights, axis=0)
-    weight_map = {k: round(float(w), 6) for k, w in zip(names, mean_w) if float(w) > 1e-5}
+    weight_map = {k: round(float(w), 6) for k, w in zip(names, mean_w, strict=False) if float(w) > 1e-5}
     audit_non_negative_meta_weights(weight_map)
 
     oof_tb_eb = oof_tb + res_w1["eb_shift_tr"]
@@ -425,7 +425,7 @@ def run_v54_swarm_engine(
     auc_base_wlm = roc_auc_fast(y, vault["wide_lm_stack"]["raw_oof"])
     auc_tb_raw = roc_auc_fast(y, oof_tb)
     auc_tb_eb = roc_auc_fast(y, oof_tb_eb)
-    folds_improved = sum(1 for a, b in zip(fold_aucs_tb, fold_aucs_wlm) if a > b)
+    folds_improved = sum(1 for a, b in zip(fold_aucs_tb, fold_aucs_wlm, strict=False) if a > b)
 
     # OOF vs Test rank correlation drift guardrail
     rho_oof = spearman_fast(oof_tb_eb, vault["wide_lm_stack"]["raw_oof"])

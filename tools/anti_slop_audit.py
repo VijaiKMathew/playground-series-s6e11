@@ -84,10 +84,7 @@ class AntiSlopAuditor:
         self.findings: list[Finding] = []
 
     def should_ignore(self, path: Path) -> bool:
-        for part in path.parts:
-            if part in self.ignored:
-                return True
-        return False
+        return any(part in self.ignored for part in path.parts)
 
     def scan_python_code(self, file_path: Path):
         try:
