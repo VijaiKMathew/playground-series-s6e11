@@ -9,4 +9,3 @@ docs/** linguist-detectable=false
 reports/** linguist-documentation=true
 reports/** linguist-detectable=false
 configs/** linguist-vendored=true
-
