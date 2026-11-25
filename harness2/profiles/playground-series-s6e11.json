@@ -1,30 +1,37 @@
 {
   "slug": "playground-series-s6e11",
-  "harness_notes": "Kaggle Playground Series S6E11 (Predicting Credit Card Fraud): Dual-Track Rank-1 Loop & Swarm v55 engine. Track A optimizes Public LB (>=0.95560+) via OLS-projected Probit+Logit trust-region OOF residual injection onto the Nov 22 consensus apex (U 0.95555, dennis54 0.95554, T 0.95553, own_v40 0.95551, Step S) gated by Track B MC z>=2.0; Track B optimizes strictly leak-free canonical-fold OOF ROC AUC (shrink_eb=0.0, fold-fit ECDF, zero-centered L2 + accelerated Caruana Hill Climbing across 30 models including next2060 GLM-boost and RealMLP, Empirical-Bayes soft zero-zone dampening, zero Public LB feedback).",
+  "harness_notes": "Kaggle Playground Series S6E11 (Predicting Credit Card Fraud): v59/v60 Dual-Track Top-10 Loop Engineering & Swarm Command Engine. Track B unlocks the full 100+ OOF vault across 7 orthogonal paradigms with Spearman rho<=0.996 pruning, nested 5-fold Probit+Logit Caruana/SLSQP simplex, Regime-Gated L2 stacker, 4-zone inversion, OOF logit Platt calibration, and strict pipeline_auditor.py + 240k MC (z>=3.0, win>=98%) gates with 0% Public LB feedback. Track A applies Gram-Schmidt orthogonal continuation + 99th-pct clipping + orthogonalized Track B residual strictly inside pipeline_auditor trust-region bounds (0.9990<=rho<=0.99994, sigma<=0.04).",
   "score_cmd": [".venv/bin/python", "tools/checks/check_champion.py"],
   "score_regex": "(?i)(?:leak_free_cv|oof_auc|roc_auc)[:=\\s]*([0-9]+\\.?[0-9]*)",
   "leak_globs": ["*heb_oof*", "*shrink_eb*", "*oracle*", "*ground_truth*"],
   "tasks": [
     {
-      "id": "track-b-leakfree-gate",
+      "id": "track-b-v59-fortress-gate",
       "domain": "private_lb",
       "split": "canonical_kfold",
-      "cmd": [".venv/bin/python", "src/swarm_loop_v55_rank1_dual_engine.py", "--command", "swarm", "--track", "track_b"],
-      "brief": "Optimize strictly leak-free canonical-fold OOF ROC AUC (shrink_eb=0.0, fold-fit ECDF, w_i>=0, oof_auc>0.952565, z>=2.0 & win_rate>=65% on 240k Private MC bootstrap, |rho_oof - rho_test| <= 0.005)."
+      "cmd": [".venv/bin/python", "src/swarm_loop_v59_track_b_fortress.py"],
+      "brief": "Unlock 100+ OOF vault, prune collinearity (rho<=0.996), run nested 5-fold Probit+Logit simplex + Regime-Gated L2 stacker with shrink_eb=0.0, legacy cap<=0.35, 4-zone inversion, OOF logit Platt, and pass pipeline_auditor + 240k MC (z>=3.0, win>=98%)."
     },
     {
-      "id": "track-a-frontier-gate",
+      "id": "track-a-v59-apex-gate",
       "domain": "public_lb",
       "split": "trust_region",
-      "cmd": [".venv/bin/python", "src/swarm_loop_v55_rank1_dual_engine.py", "--command", "swarm", "--track", "track_a"],
-      "brief": "Inject OLS-projected Track B OOF residuals into Nov 22 consensus apex under Probit+Logit dual space with sigma(Delta z) <= 0.04 and rho in [0.9990, 0.99995]."
+      "cmd": [".venv/bin/python", "src/swarm_loop_v59_track_a_apex.py"],
+      "brief": "Run Gram-Schmidt orthogonal continuation + 99th-pct clipping + orthogonalized v59 Track B residual inside pipeline_auditor trust-region bounds (0.9990<=rho<=0.99994, sigma<=0.04) with 4-zone suppression."
     },
     {
-      "id": "champion-and-secrets-gate",
+      "id": "forensics-v59-clean-uid-gate",
+      "domain": "forensics",
+      "split": "canonical_kfold",
+      "cmd": [".venv/bin/python", "src/uid_postprocess_v59_clean.py"],
+      "brief": "Verify fold-isolated UID calibration (shrink_eb=0.0, zero train+test peer coupling) and Wilson 95% UB zero-fraud zone screening."
+    },
+    {
+      "id": "champion-and-traps-gate",
       "domain": "governance",
       "split": "all",
       "cmd": [".venv/bin/python", "tools/checks/check_champion.py"],
-      "brief": "Verify CHAMPION.json schema, SHA256 parity, submission format bounds, and zero leaked secrets."
+      "brief": "Verify CHAMPION.json schema, SHA256 parity, submission format bounds, zero LLM agent traps, and zero leaked secrets."
     }
   ]
 }
