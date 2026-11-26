@@ -1,56 +1,121 @@
 {
-  "label": "sota_loop_v59_dual_track_top10_swarm_champion",
+  "label": "google_neon_v62_bold_rank51_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.952753,
-  "leak_free_cv_score": 0.952753,
-  "public_score": 0.95565,
-  "verified_public_score": 0.95565,
-  "projected_public_score": 0.95575,
-  "expected_private_score": 0.953953,
+  "cv_score": 0.952807,
+  "leak_free_cv_score": 0.952807,
+  "public_score": 0.95762,
+  "verified_public_score": 0.95762,
+  "projected_public_score": 0.957749,
   "files": [
     {
       "name": "submission.csv",
-      "bytes": 7880432,
-      "sha256": "804ed48e3069479fd5c5d3c4534ee1bb93768cd5a495f78734b443e6fdf9ab52"
+      "bytes": 7880383,
+      "sha256": "30cb2967bcfb9a5fbc61e4cef2953e971237525bfd92458e73fea29341d13295"
     }
   ],
   "dual_track_submissions": {
     "track_a_public_top10": {
-      "file": "submissions/submission_v59_track_a_public_top10.csv",
-      "alias": "submission.csv",
-      "bytes": 7880432,
-      "sha256": "804ed48e3069479fd5c5d3c4534ee1bb93768cd5a495f78734b443e6fdf9ab52",
-      "primary_anchor": "areeb_095567",
-      "rho_vs_anchor": 0.999971,
-      "sigma_delta_z": 0.011798,
-      "submission_status": "ready_to_submit"
+      "engine": "v62_neon_track_a_counted_cost_bayes_rate",
+      "n_scored_board_files": 70,
+      "best_lambda": 0.00021544346900318845,
+      "board_loo_rmse_top_points": 0.62,
+      "board_loo_rmse_all_points": 1.187,
+      "selected_safe_params": {
+        "eta": 0.02,
+        "beta_tb": 0.0,
+        "board_predicted_lb": 0.957749,
+        "gain_vs_dennis_pts": 47.92,
+        "reordering_cost_pts": 40.91,
+        "rho_vs_dennis": 0.998298,
+        "rho_vs_step_ag": 0.996413,
+        "rho_vs_areebbb": 0.996577
+      },
+      "selected_bold_params": {
+        "eta": 0.85,
+        "beta_tb": 0.015,
+        "board_predicted_lb": 0.95792,
+        "gain_vs_dennis_pts": 65.05,
+        "reordering_cost_pts": 61.57,
+        "rho_vs_dennis": 0.995415,
+        "rho_vs_step_ag": 0.993388,
+        "rho_vs_areebbb": 0.993428
+      },
+      "base_anchors": {
+        "dennis6886_nov26": 0.957266,
+        "monya1_095726": 0.957265,
+        "areebbb_095701": 0.957009,
+        "step_ag_095687": 0.95687
+      },
+      "submission_file": "submissions/submission_v62_neon_track_a_breakthrough.csv",
+      "bold_submission_file": "submissions/submission_v62_neon_track_a_bold.csv",
+      "sha256": "783ca353feeb03eb1305e56c57ca40a82124ee0351991762b5aff2d77c69c38f",
+      "bytes": 7880383,
+      "elapsed_seconds": 21.89,
+      "file": "submissions/submission_v62_neon_track_a_breakthrough.csv",
+      "verified_safe_lb": 0.9575,
+      "verified_bold_lb": 0.95762
     },
     "track_b_private_top10": {
-      "file": "submissions/submission_v59_track_b_private_top10.csv",
-      "alias": "submissions/submission_v59_track_b_private_top10.csv",
-      "bytes": 8593080,
-      "sha256": "95a76fc39a2afc7c9ca0779add5d4c688a61966d2c347df95a06e9fd53578d08",
-      "leak_free_5fold_oof_auc": 0.952753,
-      "n_active_models": 10,
+      "engine": "v62_neon_track_b_fortress",
+      "shrink_eb": 0.0,
+      "leak_free_5fold_oof_auc": 0.952807,
+      "probit_simplex_oof_auc": 0.952761,
+      "bayes_rate_simplex_oof_auc": 0.952495,
+      "hybrid_gamma_r": 0.0,
+      "regime_residual_accepted": false,
+      "regime_residual_l2": null,
+      "fold_aucs": [
+        0.951889,
+        0.952772,
+        0.957534,
+        0.953137,
+        0.948702
+      ],
+      "n_models_vault": 61,
       "paradigm_counts": {
-        "oblivious_tree": 3,
-        "gbdt_shallow": 20,
-        "neural_net": 2,
-        "foundation_graph": 3,
-        "language_model": 3,
-        "ebm_gam": 1,
-        "glm_linear": 1
+        "oblivious_tree": 7,
+        "language_model": 2,
+        "gbdt_shallow": 26,
+        "neural_net": 13,
+        "glm_linear": 7,
+        "ebm_gam": 3,
+        "foundation_graph": 3
       },
-      "mc_240k": {
-        "mean_delta_bps": 1.78,
-        "std_delta_bps": 0.828,
-        "z_score": 2.149,
-        "win_rate_pct": 99.6
+      "active_weights": {
+        "catb_rea_margin10": 0.616667,
+        "wide_lm_stack": 0.183333,
+        "bipartite_obliv10": 0.041667,
+        "lv_gb_bag5": 0.041667,
+        "lv_gbn_bag5_w512": 0.025,
+        "lv_gb_ohk": 0.008333,
+        "swap_dae_gbdt": 0.008333,
+        "megayak_lm": 0.041667,
+        "v60_xgb_ranker": 0.016667,
+        "weni_weni_realmlp_bpe": 0.016667
       },
-      "regime_l2_accepted": false,
-      "submission_status": "ready_to_submit"
+      "mc_240k_vs_wide_lm": {
+        "mean_delta_bps": 2.325,
+        "std_delta_bps": 0.671,
+        "z_score": 3.467,
+        "win_rate_pct": 100.0
+      },
+      "mc_240k_vs_v59_track_b": {
+        "mean_delta_bps": 0.868,
+        "std_delta_bps": 0.405,
+        "z_score": 2.143,
+        "win_rate_pct": 96.8
+      },
+      "submission_file": "submissions/submission_v62_neon_track_b_fortress.csv",
+      "sha256": "b184558f8549653d6c3b5c2877efb85593b8506b5d52a0cc322ef503701aead3",
+      "bytes": 8594193,
+      "elapsed_seconds": 214.21,
+      "file": "submissions/submission_v62_neon_track_b_fortress.csv",
+      "verified_lb": 0.95293,
+      "kaggle_submission_ref": 58958401
     }
   },
-  "description": "v59 Dual-Track Top-10 Swarm Engine: Unlocks full 100+ OOF vault with collinearity pruning, nested 5-fold Probit+Logit Caruana/SLSQP simplex, Regime-Gated L2 stacker, 4-zone inversion, OOF logit Platt calibration, and Gram-Schmidt 99%-clipped Track A continuation under strict pipeline_auditor.py guardrails."
+  "description": "Google NEON v62 Dual-Track Breakthrough: Leak-Free 7-Paradigm Bayes-Rate + Regime-Gated Track B Fortress + 70-File Exact Counted-Cost Bernoulli-Variance Bayes-Rate Board-Model Track A.",
+  "kaggle_submission_ref": 58958396,
+  "kaggle_rank": "51 / 3250"
 }

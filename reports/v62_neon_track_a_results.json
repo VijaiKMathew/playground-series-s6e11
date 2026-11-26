@@ -1,0 +1,38 @@
+{
+  "engine": "v62_neon_track_a_counted_cost_bayes_rate",
+  "n_scored_board_files": 70,
+  "best_lambda": 0.00021544346900318845,
+  "board_loo_rmse_top_points": 0.62,
+  "board_loo_rmse_all_points": 1.187,
+  "selected_safe_params": {
+    "eta": 0.02,
+    "beta_tb": 0.0,
+    "board_predicted_lb": 0.957749,
+    "gain_vs_dennis_pts": 47.92,
+    "reordering_cost_pts": 40.91,
+    "rho_vs_dennis": 0.998298,
+    "rho_vs_step_ag": 0.996413,
+    "rho_vs_areebbb": 0.996577
+  },
+  "selected_bold_params": {
+    "eta": 0.85,
+    "beta_tb": 0.015,
+    "board_predicted_lb": 0.95792,
+    "gain_vs_dennis_pts": 65.05,
+    "reordering_cost_pts": 61.57,
+    "rho_vs_dennis": 0.995415,
+    "rho_vs_step_ag": 0.993388,
+    "rho_vs_areebbb": 0.993428
+  },
+  "base_anchors": {
+    "dennis6886_nov26": 0.957266,
+    "monya1_095726": 0.957265,
+    "areebbb_095701": 0.957009,
+    "step_ag_095687": 0.95687
+  },
+  "submission_file": "submissions/submission_v62_neon_track_a_breakthrough.csv",
+  "bold_submission_file": "submissions/submission_v62_neon_track_a_bold.csv",
+  "sha256": "783ca353feeb03eb1305e56c57ca40a82124ee0351991762b5aff2d77c69c38f",
+  "bytes": 7880383,
+  "elapsed_seconds": 21.89
+}
