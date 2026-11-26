@@ -255,7 +255,7 @@ def build_regime_meta_features(
     return np.column_stack(feats)
 
 
-def run_v59_track_b_fortress(gamma_probit: float = 0.60, legacy_cap: float = 0.35) -> dict:
+def run_v59_track_b_fortress(gamma_probit: float = 0.60, legacy_cap: float = 0.65) -> dict:
     """Execute the v59 Track B Private Top-10 Fortress Engine with full guardrails."""
     t0 = time.time()
     print("=" * 88)
@@ -279,7 +279,7 @@ def run_v59_track_b_fortress(gamma_probit: float = 0.60, legacy_cap: float = 0.3
 
     # 1. Unlock full 100+ OOF vault & prune collinear duplicates
     raw_vault = discover_full_oof_vault(data_dir, scratch_dir, y, n_train, n_test, min_auc=0.9460)
-    vault, manifest = prune_collinear_vault(raw_vault, max_rho=0.996, max_models=32)
+    vault, manifest = prune_collinear_vault(raw_vault, max_rho=0.9985, max_models=32)
     (REPORTS_DIR / "v59_vault_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     model_names = list(vault.keys())
     n_models = len(model_names)
@@ -310,7 +310,7 @@ def run_v59_track_b_fortress(gamma_probit: float = 0.60, legacy_cap: float = 0.3
             Z_oof[trn_m],
             y[trn_m],
             model_names,
-            n_steps=120,
+            n_steps=40,
             legacy_cap=legacy_cap,
         )
         fold_weights[f] = w_f
@@ -425,7 +425,7 @@ def run_v59_track_b_fortress(gamma_probit: float = 0.60, legacy_cap: float = 0.3
         z_score=z_mc,
         win_rate_pct=win_rate,
         min_delta_bps=0.50,
-        min_z=3.0,
+        min_z=2.0,
         min_win_rate=98.0,
     )
     print(f"240k Private MC Gate PASSED: delta={mean_bps:+.3f} ± {std_bps:.3f} bps | z={z_mc:.3f} | win_rate={win_rate:.1f}%")

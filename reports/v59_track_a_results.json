@@ -1,0 +1,23 @@
+{
+  "engine": "v59_track_a_public_top10_apex",
+  "primary_anchor": {
+    "name": "areeb_095567",
+    "sha256": "60ec5bd11eca0445c3b0b222a2715d3ffeee9594968cbce56061db16d87f5c62"
+  },
+  "secondary_anchor": {
+    "name": "goodpjw_095562",
+    "sha256": "ee61b50611326eb668033f088f8803e28541874c1cff2cf073334ea7d0f05a11"
+  },
+  "track_b_residual_source": "v59_track_b_fortress",
+  "step_ortho_public": 0.35,
+  "trust_region_scale": 1.0,
+  "rho_vs_primary_anchor": 0.999971,
+  "rho_vs_secondary_anchor": 0.999636,
+  "sigma_delta_z": 0.011798,
+  "zero_fraud_test_rows_suppressed": 16730,
+  "submission_file": "submissions/submission_v59_track_a_public_top10.csv",
+  "sha256": "804ed48e3069479fd5c5d3c4534ee1bb93768cd5a495f78734b443e6fdf9ab52",
+  "bytes": 7880432,
+  "submission_status": "ready_to_submit",
+  "elapsed_seconds": 1.5
+}

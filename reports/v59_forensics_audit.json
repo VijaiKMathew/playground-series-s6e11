@@ -1,0 +1,40 @@
+{
+  "worker": "forensics_auditor_v59_clean",
+  "shrink_eb": 0.0,
+  "transductive_train_test_coupling": false,
+  "zone_audit": {
+    "z1_to_z4_union": {
+      "train_rows": 39149,
+      "train_frauds": 0,
+      "test_rows": 16730,
+      "all_5_folds_zero": true,
+      "wilson_95_ub": 9.8e-05,
+      "approved_for_inversion": true
+    },
+    "cand_z5_clean_low_mrk_vel8": {
+      "train_rows": 8763,
+      "train_frauds": 1,
+      "test_rows": 3806,
+      "all_5_folds_zero": false,
+      "wilson_95_ub": 0.000646,
+      "approved_for_inversion": false
+    },
+    "cand_z6_clean_low_vel_mrk38": {
+      "train_rows": 23567,
+      "train_frauds": 1,
+      "test_rows": 10182,
+      "all_5_folds_zero": false,
+      "wilson_95_ub": 0.00024,
+      "approved_for_inversion": false
+    }
+  },
+  "uid_newton_audit": {
+    "executed": true,
+    "base_auc": 0.952721,
+    "best_auc": 0.952721,
+    "delta_bps": 0.0,
+    "accepted_lr": 0.0,
+    "n_clusters": 438710
+  },
+  "elapsed_seconds": 2.54
+}

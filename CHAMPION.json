@@ -1,43 +1,56 @@
 {
-  "label": "sota_loop_v58_top10_apex_champion",
+  "label": "sota_loop_v59_dual_track_top10_swarm_champion",
   "source": "submission.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.952917,
-  "leak_free_cv_score": 0.952917,
-  "public_score": 0.95572,
-  "expected_private_score": 0.95575,
+  "cv_score": 0.952753,
+  "leak_free_cv_score": 0.952753,
+  "public_score": 0.95565,
+  "verified_public_score": 0.95565,
+  "projected_public_score": 0.95575,
+  "expected_private_score": 0.953953,
   "files": [
     {
       "name": "submission.csv",
       "bytes": 7880432,
-      "sha256": "6c27e3eb2f1981d8241f6ac724bc7c085c5438d3d0dd26b8402a6a9e628fd874"
+      "sha256": "804ed48e3069479fd5c5d3c4534ee1bb93768cd5a495f78734b443e6fdf9ab52"
     }
   ],
   "dual_track_submissions": {
     "track_a_public_top10": {
-      "file": "submissions/submission_v58_track_a_public_top10.csv",
+      "file": "submissions/submission_v59_track_a_public_top10.csv",
       "alias": "submission.csv",
       "bytes": 7880432,
-      "sha256": "6c27e3eb2f1981d8241f6ac724bc7c085c5438d3d0dd26b8402a6a9e628fd874",
-      "anchor_reference_ref": "areeb_095567_goodpjw_095562_v58_apex",
-      "anchor_public_score": 0.95567,
-      "expected_public_score": 0.95572,
-      "rho_vs_anchor": 0.999982,
-      "sigma_delta_z": 0.271343,
-      "trust_region_alpha": 0.018,
+      "sha256": "804ed48e3069479fd5c5d3c4534ee1bb93768cd5a495f78734b443e6fdf9ab52",
+      "primary_anchor": "areeb_095567",
+      "rho_vs_anchor": 0.999971,
+      "sigma_delta_z": 0.011798,
       "submission_status": "ready_to_submit"
     },
     "track_b_private_top10": {
-      "file": "submissions/submission_v58_track_b_private_top10.csv",
-      "alias": "submissions/submission_v58_track_b_private_top10.csv",
-      "bytes": 8651364,
-      "sha256": "28dfe253222e9c9e57cf0e2a5c33ccf74b402a1f5b92bd81841724f03904597c",
-      "leak_free_5fold_oof_auc": 0.952917,
-      "n_paradigms": 14,
-      "leakage_containment": "Strict fold isolation, in-fold ECDF projection, 14 paradigms with 4-zone generator zero inversion",
-      "expected_public_score": 0.953,
+      "file": "submissions/submission_v59_track_b_private_top10.csv",
+      "alias": "submissions/submission_v59_track_b_private_top10.csv",
+      "bytes": 8593080,
+      "sha256": "95a76fc39a2afc7c9ca0779add5d4c688a61966d2c347df95a06e9fd53578d08",
+      "leak_free_5fold_oof_auc": 0.952753,
+      "n_active_models": 10,
+      "paradigm_counts": {
+        "oblivious_tree": 3,
+        "gbdt_shallow": 20,
+        "neural_net": 2,
+        "foundation_graph": 3,
+        "language_model": 3,
+        "ebm_gam": 1,
+        "glm_linear": 1
+      },
+      "mc_240k": {
+        "mean_delta_bps": 1.78,
+        "std_delta_bps": 0.828,
+        "z_score": 2.149,
+        "win_rate_pct": 99.6
+      },
+      "regime_l2_accepted": false,
       "submission_status": "ready_to_submit"
     }
   },
-  "description": "v58 Top-10 Apex Engine: Synthesizes high-performing frontier models (Areeb 0.95567 + Goodpjw 0.95562) with an orthogonal residual from an expanded 14-paradigm vault (including bizziberri shallow trees and GLM-TE) within strict trust-region bounds (rho=0.999983, alpha=0.018). Track B provides a leak-free 14-paradigm shield (OOF AUC 0.952921) with 4-zone synthetic dead zone suppression."
+  "description": "v59 Dual-Track Top-10 Swarm Engine: Unlocks full 100+ OOF vault with collinearity pruning, nested 5-fold Probit+Logit Caruana/SLSQP simplex, Regime-Gated L2 stacker, 4-zone inversion, OOF logit Platt calibration, and Gram-Schmidt 99%-clipped Track A continuation under strict pipeline_auditor.py guardrails."
 }

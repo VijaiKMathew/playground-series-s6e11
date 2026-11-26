@@ -1,0 +1,11 @@
+{
+  "bundle": "v60_gpu_bundle2_neural_soup",
+  "device": "cuda",
+  "preflight": false,
+  "epochs": 40,
+  "scores": {
+    "v60_plr_resnet_swa": 0.942221,
+    "v60_tabm_batchensemble": 0.941122
+  },
+  "elapsed_seconds": 2437.53
+}

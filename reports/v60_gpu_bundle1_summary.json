@@ -1,0 +1,13 @@
+{
+  "bundle": "v60_gpu_bundle1_glm_gbdt",
+  "preflight": false,
+  "n_features": 133,
+  "scores": {
+    "v60_glm_base": 0.941452,
+    "v60_lgb_glmstart_l4": 0.943367,
+    "v60_catb_obliv_d5": 0.94484,
+    "v60_xgb_depth3": 0.946277,
+    "v60_xgb_ranker_pairwise": 0.944265
+  },
+  "elapsed_seconds": 2479.46
+}

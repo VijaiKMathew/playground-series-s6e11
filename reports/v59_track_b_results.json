@@ -1,0 +1,51 @@
+{
+  "engine": "v59_track_b_private_top10_fortress",
+  "leak_free_5fold_oof_auc": 0.952753,
+  "linear_probit_simplex_oof_auc": 0.952706,
+  "regime_l2_accepted": false,
+  "gamma_probit": 0.6,
+  "legacy_margin_cap": 0.65,
+  "fold_aucs": [
+    0.951806,
+    0.952758,
+    0.957578,
+    0.953148,
+    0.948472
+  ],
+  "n_vault_discovered": 158,
+  "n_vault_pruned": 33,
+  "n_active_models": 10,
+  "paradigm_counts": {
+    "oblivious_tree": 3,
+    "gbdt_shallow": 20,
+    "neural_net": 2,
+    "foundation_graph": 3,
+    "language_model": 3,
+    "ebm_gam": 1,
+    "glm_linear": 1
+  },
+  "active_weights": {
+    "catb_rea_margin10": 0.65,
+    "bipartite_obliv10": 0.03,
+    "lv_gb_bag5": 0.045,
+    "lv_gbn_bag5_w512": 0.02,
+    "swap_dae_gbdt": 0.035,
+    "st_v6_gb_lgb": 0.06,
+    "next2060_glmboost_pair": 0.015,
+    "next2060_glmboost": 0.005,
+    "megayak_lm": 0.1,
+    "st_v4_lgb_tuned": 0.04
+  },
+  "mc_240k": {
+    "mean_delta_bps": 1.78,
+    "std_delta_bps": 0.828,
+    "z_score": 2.149,
+    "win_rate_pct": 99.6
+  },
+  "rho_oof_vs_wlm": 0.993848,
+  "rho_test_vs_wlm": 0.993156,
+  "submission_file": "submissions/submission_v59_track_b_private_top10.csv",
+  "sha256": "95a76fc39a2afc7c9ca0779add5d4c688a61966d2c347df95a06e9fd53578d08",
+  "bytes": 8593080,
+  "elapsed_seconds": 1307.05
+}
