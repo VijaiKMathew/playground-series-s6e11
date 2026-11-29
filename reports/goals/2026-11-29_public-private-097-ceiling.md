@@ -109,6 +109,8 @@ Checks after that note stay below the same mix. The 38-feature stack scores 0.95
 
 A later public notebook puts 0.72 of its blend on a leaderboard anchor file and states an out-of-fold stack of 0.952332 before that step. Its saved submission is an 897-byte stub. On our two members, a probit blend never lifts all five folds (best pooled change +0.07 bps). Using the rank order in the body and the logit order only in the top tail is worse than the logit mix at every cutoff. The top 1% of the logit mix is already 68.2% fraud, and replacing that order with CVV retries drops the pooled score by 17.68 bps. The 110 frauds in the bottom half are not separable by a linear model fit only on that half. None of these was submitted.
 
+A geometric mean of the two probabilities drops every fold. Fold-safe target rates of the exact velocity, merchant risk, and amount values drop the mix by 5.08, 4.59, and 8.15 bps. A 10 by 10 velocity-by-risk grid scores 0.8072 alone and drops 3.23 bps at a 2% weight. Category by foreign flag by auth scores 0.7684 and drops 5.14 bps. A RealMLP notebook on the same five folds, with target encoding and 16 ensemble members, is still running; its saved files are 851-byte stubs, and an earlier model from that author scored 0.948999. None of these is a 0.97 model.
+
 A local scan of 94 out-of-fold arrays found six leak-free files at or above 0.9530. The other five are the v45–v48 stacks at 0.953099–0.953100, all below this blend. Leaked empirical-Bayes arrays were left out.
 
 ## What was checked against the 0.953507 blend
