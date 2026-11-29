@@ -98,3 +98,22 @@ These files were scored against the fixed 0.50/0.50 rank blend of the v63 fortre
 The `loop_final` mix is the best leak-free ranker measured in this pass. Fold changes at weight 0.20 are +2.19, +0.59, +0.01, +1.17, and +1.15 bps. Pooled AUC is **0.953507**. Weight 0.25 is the first point where fold 2 turns down. The file was not submitted. A 1.1 bps out-of-fold gain stays inside the leak-free band already seen on the public board (0.95292–0.95294) and does not create the concordant pairs a 0.97 ranker needs on the private 80%.
 
 A local scan of 94 out-of-fold arrays found six leak-free files at or above 0.9530. The other five are the v45–v48 stacks at 0.953099–0.953100, all below this blend. Leaked empirical-Bayes arrays were left out.
+
+## What was checked against the 0.953507 blend
+
+The same-day checks below use the 0.20 `loop_final` mix (pooled AUC **0.953507**). None of them was submitted.
+
+| Check | Own AUC | Result |
+| :--- | ---: | :--- |
+| Sovereign vault fortress, best of six pillars | 0.952562 | Weight 0. The title's 0.95423 is an older public-file label. |
+| Sanika tuned LightGBM, updated 2026-11-29 | 0.947775 | Below the blend. |
+| Next2060 count-pair GLM boost, best of five | 0.951016 | Weight 0. |
+| First decimal digit, best column `merchant_risk_score` | 0.5934 | Weight 0. |
+| Exact-value fraud rate, `merchant_risk_score` | 0.7487 | Weight 0. The value is already in the trees. |
+| Low-cardinality target encoding, best column `cvv_retry_count` | 0.7056 | Weight 0 for all 15 columns. |
+| Distance contrast to the original 20,000-row seed | 0.631 | Rank correlation 0.339. A 2% weight costs 6.6 bps. Gating it to the middle of the ranking still loses on four of five folds. |
+| Best risk × amount × velocity cell, chosen on the other folds | — | Holdout changes −0.07, −0.26, −0.59, and −1.17 bps. Pooled **0.953465**. |
+
+Of 11,689 frauds, 11,578 are already ranked above the median. The remaining 111 have a mean merchant risk of 34.1, against 35.0 for non-frauds, and the warning flags are off. There is no slice in the raw table that lifts those rows without lifting a larger set of legitimate ones.
+
+Published cross-validation numbers from other teams sit in the same band: a 312-model stack at 0.95272, a GLM-and-digit-key stack at 0.95254, and a third GPT-2 that moves one nested CV from 0.95206 to 0.95213. Jason Seol's public 0.97051 has no notebook. A 50-probe simulation on a public-sized slice gains 0.00027 there and loses 0.00010 on the private-sized slice.
