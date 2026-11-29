@@ -99,6 +99,8 @@ These files were scored against the fixed 0.50/0.50 rank blend of the v63 fortre
 
 The `loop_final` mix at weight 0.20 reached pooled AUC **0.953507** and public **0.95301** (ref `59099659`). A later grid on the same three ranks found a better fixed point: weight 0 on v63, **0.45** on the monya1 stack, and **0.55** on `loop_final`. Against the 0.20 mix the fold changes are +1.71, +2.30, +0.85, +1.29, and +2.86 bps. Pooled AUC is **0.953697**. Choosing the weight on the other folds still lifts every holdout (+1.09, +2.02, +0.51, +1.38, +2.79 bps). That file was submitted as ref `59105249` and scored **0.95282** public, 0.00019 below ref `59099659`. The public peak remains **0.95792**. The private column is still empty, and the file does not create the concordant pairs a 0.97 ranker needs.
 
+The gap between this blend and the 0.95792 file is not a missing fraud feature. A ridge model fit only on the test rows, aimed at that file's ranks, scores **0.165** against the training labels. The opposite direction scores 0.835. Adding the label-aligned direction at a 2% weight drops every fold, by 1.5 to 3.0 bps.
+
 A local scan of 94 out-of-fold arrays found six leak-free files at or above 0.9530. The other five are the v45–v48 stacks at 0.953099–0.953100, all below this blend. Leaked empirical-Bayes arrays were left out.
 
 ## What was checked against the 0.953507 blend
