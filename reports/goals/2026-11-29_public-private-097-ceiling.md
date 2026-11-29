@@ -103,6 +103,8 @@ The gap between this blend and the 0.95792 file is not a missing fraud feature. 
 
 A logit mix of the raw probabilities, 0.40 on monya and 0.60 on `loop_final`, reaches **0.953788** and lifts every fold (+2.16, +0.25, +0.27, +0.72, +1.02 bps). Adding the published zero-fraud zone reaches **0.953834**. Both gains are smaller than the +1.90 bps out-of-fold increase that came back as a public loss, so neither file was submitted.
 
+The wider Z1–Z14 zone from the retitled 0.95798 guide covers 66,749 training rows. Under cutoffs chosen on the full training labels it contains no fraud in any fold, and pushing those rows under the logit mix reaches **0.953887**. That is +1.90 bps over the submitted rank blend, the same size of gain that already reversed on the public board, so it was not submitted. Refitting the extra hours cutoff inside each training fold puts one fraud into a holdout and drops that fold by 1.14 bps. The best unused local file, loop v44, scores 0.952981; a 2% weight drops three folds. The Golem 9-model library tops out at 0.947138. None of these is a 0.97 model.
+
 A local scan of 94 out-of-fold arrays found six leak-free files at or above 0.9530. The other five are the v45–v48 stacks at 0.953099–0.953100, all below this blend. Leaked empirical-Bayes arrays were left out.
 
 ## What was checked against the 0.953507 blend
