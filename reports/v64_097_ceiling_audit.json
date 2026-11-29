@@ -1,0 +1,70 @@
+{
+  "oof_file": "scratch/oof_v63_neon_track_b.npy",
+  "n_train": 699960,
+  "n_fraud": 11689,
+  "fraud_rate": 0.0167,
+  "leak_free_oof_auc": 0.952787,
+  "public_split_rows": 59997,
+  "private_split_rows": 239987,
+  "n_trials": 200,
+  "public_auc_under_honest_oof": {
+    "mean": 0.952711,
+    "std": 0.003057,
+    "min": 0.943096,
+    "p95": 0.957309,
+    "p99": 0.960333,
+    "max": 0.962434,
+    "n_ge_0.97": 0,
+    "z_to_0.97": 5.66
+  },
+  "private_auc_under_honest_oof": {
+    "mean": 0.952832,
+    "std": 0.001318,
+    "min": 0.949263,
+    "p95": 0.955032,
+    "p99": 0.955869,
+    "max": 0.956301,
+    "n_ge_0.97": 0,
+    "z_to_0.97": 13.03
+  },
+  "pair_total": 8045199719.0,
+  "extra_concordant_pairs_to_reach_0.97": 138483875.9,
+  "leaderboard_rows": 3539,
+  "leaderboard_max": 0.97051,
+  "teams_at_or_above_0.97": 1,
+  "teams_at_or_above_0.96": 15,
+  "our_public_rows": [
+    {
+      "rank": 182,
+      "team": "zoro-in-action",
+      "score": 0.95762
+    }
+  ],
+  "top5": [
+    {
+      "rank": 1,
+      "team": "Jason Seol",
+      "score": 0.97051
+    },
+    {
+      "rank": 2,
+      "team": "Dharun MK",
+      "score": 0.96857
+    },
+    {
+      "rank": 3,
+      "team": "Weni Mohamed",
+      "score": 0.96639
+    },
+    {
+      "rank": 4,
+      "team": "Sean Lee",
+      "score": 0.96474
+    },
+    {
+      "rank": 5,
+      "team": "Smart Manoj",
+      "score": 0.96427
+    }
+  ]
+}
