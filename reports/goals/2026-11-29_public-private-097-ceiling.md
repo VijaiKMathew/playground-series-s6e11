@@ -15,7 +15,7 @@ The score of **0.97 was not reached** on the public leaderboard, and the private
 | :--- | ---: | ---: | :--- |
 | Public leaderboard | 0.97 | **0.95792** (ref `59097229`; the 0.20 step past it scored 0.95781) | Short by 0.01208 |
 | Private leaderboard | 0.97 | Not published. Honest 240k-slice maximum in 200 trials: **0.95630** | Not observed, and outside the measured slice distribution |
-| Leak-free 5-fold OOF | — | **0.953375** after the 34-model blend (was 0.952787) | Still about 0.0166 short of 0.97 |
+| Leak-free 5-fold OOF | — | **0.953507** at a 0.20 weight on `loop_final` (34-model blend was 0.953398) | Still about 0.0165 short of 0.97 |
 
 Live public top 5 at the 2026-11-29 download:
 
@@ -82,3 +82,19 @@ Until the private leaderboard is published, the two files already on the board a
 2. Leak-free file: ref `59096825`, public ROC-AUC **0.95292**, OOF **0.953375**.
 
 Neither is a 0.97 score.
+
+## Later checks, same day
+
+These files were scored against the fixed 0.50/0.50 rank blend of the v63 fortress and the 34-model stack (pooled AUC **0.953398**). None of them is a route to 0.97.
+
+| Candidate | Out-of-fold AUC | Rank correlation with the blend | Result |
+| :--- | ---: | ---: | :--- |
+| Areeb N30 calibrated OOF | 0.951823 | 0.982 | Below the blend. The public file titled 0.95793 has rank correlation 0.999999 with ref `59097229`. |
+| Samet 312-member L2 stack (author's number) | 0.95272 | — | Author reports public **0.95311**. Below the blend. |
+| Masaya Kawamata GPT-2 target-first | 0.950027 | 0.963 | Fold-safe weight 0 on all five folds. A 5% weight costs 0.49 bps. |
+| Weni BPE LightGBM (best of seven) | 0.950931 | 0.977 | Weight 0. The diverse RealMLP member is 0.943683 at correlation 0.848 and also loses. |
+| `loop_final_oof.npy` | 0.953293 | 0.982 | A fixed 0.20 weight lifts every fold. |
+
+The `loop_final` mix is the best leak-free ranker measured in this pass. Fold changes at weight 0.20 are +2.19, +0.59, +0.01, +1.17, and +1.15 bps. Pooled AUC is **0.953507**. Weight 0.25 is the first point where fold 2 turns down. The file was not submitted. A 1.1 bps out-of-fold gain stays inside the leak-free band already seen on the public board (0.95292–0.95294) and does not create the concordant pairs a 0.97 ranker needs on the private 80%.
+
+A local scan of 94 out-of-fold arrays found six leak-free files at or above 0.9530. The other five are the v45–v48 stacks at 0.953099–0.953100, all below this blend. Leaked empirical-Bayes arrays were left out.
