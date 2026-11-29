@@ -1,0 +1,56 @@
+# Goal Execution Report: Public and Private ROC-AUC 0.97
+
+**Date:** 2026-11-29  
+**Competition:** [Playground Series S6E11 — Predicting Credit Card Fraud](https://www.kaggle.com/competitions/playground-series-s6e11)  
+**Metric:** ROC-AUC. Public leaderboard is about 20% of the test set (59,997 rows). Private leaderboard is the other 80% (239,987 rows) and is not visible before the deadline (`2026-11-30 23:59 UTC`).  
+**Branch:** `feat/v64-097-dual-lb`  
+**Audit:** [`src/audit_v64_097_ceiling.py`](../../src/audit_v64_097_ceiling.py)  
+**Measured output:** [`reports/v64_097_ceiling_audit.json`](../v64_097_ceiling_audit.json)
+
+## Result
+
+The score of **0.97 was not reached** on the public leaderboard, and the private leaderboard cannot be read yet. The same leak-free ranker that is our best measured model does not produce 0.97 on either a public-sized slice or a private-sized slice.
+
+| Surface | Required | Measured | Status |
+| :--- | ---: | ---: | :--- |
+| Public leaderboard | 0.97 | **0.95762** (team `zoro-in-action`, rank 182 / 3,539) | Short by 0.01238 |
+| Private leaderboard | 0.97 | Not published. Honest 240k-slice maximum in 200 trials: **0.95630** | Not observed, and outside the measured slice distribution |
+| Leak-free 5-fold OOF (`scratch/oof_v63_neon_track_b.npy`) | — | **0.952787** | 138,483,876 concordant pairs short of 0.97 on the full training set |
+
+Live public top 5 at the 2026-11-29 download:
+
+| Rank | Team | Public ROC-AUC |
+| ---: | :--- | ---: |
+| 1 | Jason Seol | 0.97051 |
+| 2 | Dharun MK | 0.96857 |
+| 3 | Weni Mohamed | 0.96639 |
+| 4 | Sean Lee | 0.96474 |
+| 5 | Smart Manoj | 0.96427 |
+
+One team is at or above 0.97. Fifteen teams are at or above 0.96. Published notebooks on this competition still sit near 0.9578. Our best public file, `submission_v62_neon_track_a_bold.csv` (ref `58958396`), is **0.95762**. The later v63 bold file (ref `59037126`) scored **0.95759**. The leak-free fortress (ref `59037121`) scored **0.95294** public, with engine OOF **0.952817**.
+
+## What the audit measured
+
+`src/audit_v64_097_ceiling.py` loads the v63 Track B out-of-fold scores and the training labels. It does not use test labels. For each of 200 trials it draws 299,984 training rows and splits them into 59,997 and 239,987, the public and private sizes, then computes ROC-AUC of the same scores on each piece.
+
+| Slice | Mean | Std | Max of 200 trials | Trials ≥ 0.97 | Distance from the mean to 0.97, in standard deviations |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Public-sized (59,997) | 0.952711 | 0.003057 | 0.962434 | 0 | 5.66 |
+| Private-sized (239,987) | 0.952832 | 0.001318 | 0.956301 | 0 | 13.03 |
+
+A public score of 0.97051 is outside that public-slice distribution. It is a different ranking from the leak-free out-of-fold scores, fit to the visible 20%. On a fresh 239,987-row slice, the same honest scores top out at 0.956301 in this sample. Reaching 0.97 there would require a ranker whose unseen-row AUC is about 0.97. Every leak-free stack in this repository, including the 64-model v63 fortress, is near 0.953.
+
+## Why a public chase does not satisfy the joint target
+
+The two leaderboards are disjoint row sets. Fitting the public 20% hard enough to move 0.95762 toward 0.97051 changes the order on rows the private 80% does not share. Earlier probes in this project moved the public score by about 0.002 (0.95567 to 0.95762) and left the leak-free public score near 0.953. Pushing the remaining 0.0129 on the public board would be more of that same fit. It does not create the 138 million extra concordant pairs the full training OOF would need for a true 0.97 ranker, and it would be the wrong direction for the private half of the goal.
+
+No submission was uploaded for this pass. The daily quota was left unused because a public-only step cannot land both leaderboards on 0.97, and the private score is still hidden.
+
+## Files selected on Kaggle
+
+Until the private leaderboard is published, the two files already on the board are:
+
+1. Public file: ref `58958396`, public ROC-AUC **0.95762**.
+2. Leak-free file: ref `59037121`, public ROC-AUC **0.95294**, OOF **0.952817**.
+
+Neither is a 0.97 score.
