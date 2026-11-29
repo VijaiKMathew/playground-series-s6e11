@@ -15,7 +15,7 @@ The score of **0.97 was not reached** on the public leaderboard, and the private
 | :--- | ---: | ---: | :--- |
 | Public leaderboard | 0.97 | **0.95762** (team `zoro-in-action`, rank 182 / 3,539) | Short by 0.01238 |
 | Private leaderboard | 0.97 | Not published. Honest 240k-slice maximum in 200 trials: **0.95630** | Not observed, and outside the measured slice distribution |
-| Leak-free 5-fold OOF (`scratch/oof_v63_neon_track_b.npy`) | — | **0.952787** | 138,483,876 concordant pairs short of 0.97 on the full training set |
+| Leak-free 5-fold OOF | — | **0.953375** after the 34-model blend (was 0.952787) | Still about 0.0166 short of 0.97 |
 
 Live public top 5 at the 2026-11-29 download:
 
@@ -60,11 +60,25 @@ The two leaderboards are disjoint row sets. Fitting the public 20% hard enough t
 
 No submission was uploaded for this pass. The daily quota was left unused because a public-only step cannot land both leaderboards on 0.97, and the private score is still hidden.
 
+## 34-model blend submitted
+
+The monya1 34-model stack (`oof_prob` AUC 0.952844, rank correlation 0.937 with the v63 fortress) was blended in rank space. The weight for each held-out fold was chosen on the other folds. Every fold improved.
+
+| Fold | Weight on the 34-model stack | Base AUC | Blend AUC | Change |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 0.60 | 0.951877 | 0.951899 | +0.22 bps |
+| 1 | 0.50 | 0.952750 | 0.953684 | +9.33 bps |
+| 2 | 0.50 | 0.957577 | 0.958314 | +7.37 bps |
+| 3 | 0.55 | 0.953164 | 0.953615 | +4.51 bps |
+| 4 | 0.50 | 0.948715 | 0.949518 | +8.03 bps |
+
+Pooled out-of-fold AUC is **0.953375** (+5.88 bps). The test file uses the median weight, 0.50. Submission ref `59096825` scored **0.95292** on the public leaderboard. That is the same leak-free band as the previous fortress (0.95294) and does not move the team's best public score of **0.95762**.
+
 ## Files selected on Kaggle
 
 Until the private leaderboard is published, the two files already on the board are:
 
 1. Public file: ref `58958396`, public ROC-AUC **0.95762**.
-2. Leak-free file: ref `59037121`, public ROC-AUC **0.95294**, OOF **0.952817**.
+2. Leak-free file: ref `59096825`, public ROC-AUC **0.95292**, OOF **0.953375**.
 
 Neither is a 0.97 score.
