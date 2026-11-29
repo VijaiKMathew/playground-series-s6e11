@@ -107,6 +107,8 @@ The wider Z1–Z14 zone from the retitled 0.95798 guide covers 66,749 training r
 
 Checks after that note stay below the same mix. The 38-feature stack scores 0.950637. Today's four-model GBDT pack tops out at a tuned LightGBM of 0.947775. A fold-fit booster on the two ranks plus the raw risk columns scores 0.953501 and drops four folds. The 70-member bank's manifest tops out at 0.951506. A target-first GPT-2 scores 0.950428 and drops every fold at a 2% weight. Hand-built ratios and fraud rates taken from the original 20,000-row seed, including the joint category rates, drop every fold by 5 to 9 bps. None was submitted.
 
+A later public notebook puts 0.72 of its blend on a leaderboard anchor file and states an out-of-fold stack of 0.952332 before that step. Its saved submission is an 897-byte stub. On our two members, a probit blend never lifts all five folds (best pooled change +0.07 bps). Using the rank order in the body and the logit order only in the top tail is worse than the logit mix at every cutoff. The top 1% of the logit mix is already 68.2% fraud, and replacing that order with CVV retries drops the pooled score by 17.68 bps. The 110 frauds in the bottom half are not separable by a linear model fit only on that half. None of these was submitted.
+
 A local scan of 94 out-of-fold arrays found six leak-free files at or above 0.9530. The other five are the v45–v48 stacks at 0.953099–0.953100, all below this blend. Leaked empirical-Bayes arrays were left out.
 
 ## What was checked against the 0.953507 blend
