@@ -101,6 +101,8 @@ The `loop_final` mix at weight 0.20 reached pooled AUC **0.953507** and public *
 
 The gap between this blend and the 0.95792 file is not a missing fraud feature. A ridge model fit only on the test rows, aimed at that file's ranks, scores **0.165** against the training labels. The opposite direction scores 0.835. Adding the label-aligned direction at a 2% weight drops every fold, by 1.5 to 3.0 bps.
 
+A logit mix of the raw probabilities, 0.40 on monya and 0.60 on `loop_final`, reaches **0.953788** and lifts every fold (+2.16, +0.25, +0.27, +0.72, +1.02 bps). Adding the published zero-fraud zone reaches **0.953834**. Both gains are smaller than the +1.90 bps out-of-fold increase that came back as a public loss, so neither file was submitted.
+
 A local scan of 94 out-of-fold arrays found six leak-free files at or above 0.9530. The other five are the v45–v48 stacks at 0.953099–0.953100, all below this blend. Leaked empirical-Bayes arrays were left out.
 
 ## What was checked against the 0.953507 blend
