@@ -14,7 +14,7 @@ The score of **0.97 was not reached** on the public leaderboard, and the private
 | Surface | Required | Measured | Status |
 | :--- | ---: | ---: | :--- |
 | Public leaderboard | 0.97 | **0.95792** (ref `59097229`; the 0.20 step past it scored 0.95781) | Short by 0.01208 |
-| Private leaderboard | 0.97 | Not published. Honest 240k-slice maximum in 200 trials: **0.95630** | Not observed, and outside the measured slice distribution |
+| Private leaderboard | 0.97 | Not published. On the current 0.953697 blend, the best of 80 private-sized draws is **0.95642** | Not observed, and outside the measured slice distribution |
 | Leak-free 5-fold OOF | — | **0.953697** at 0.45 monya1 + 0.55 `loop_final` (the 0.20 mix was 0.953507) | Still about 0.0163 short of 0.97 |
 
 Live public top 5 at the 2026-11-29 download:
@@ -37,6 +37,8 @@ One team is at or above 0.97. Fifteen teams are at or above 0.96. Published note
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | Public-sized (59,997) | 0.952711 | 0.003057 | 0.962434 | 0 | 5.66 |
 | Private-sized (239,987) | 0.952832 | 0.001318 | 0.956301 | 0 | 13.03 |
+
+The same draw, repeated for 80 trials on the current blend (0.45 monya1 + 0.55 `loop_final`, full-train AUC 0.953697), does not reach 0.97 either. The public-sized slice has mean 0.953602, standard deviation 0.002789, and maximum 0.960818 (0 of 80 at or above 0.97, 5.88 standard deviations from 0.97). The private-sized slice has mean 0.953836, standard deviation 0.001120, and maximum **0.95642** (0 of 80 at or above 0.97, 14.43 standard deviations from 0.97).
 
 A public score of 0.97051 is outside that public-slice distribution. It is a different ranking from the leak-free out-of-fold scores, fit to the visible 20%. On a fresh 239,987-row slice, the same honest scores top out at 0.956301 in this sample. Reaching 0.97 there would require a ranker whose unseen-row AUC is about 0.97. Every leak-free stack in this repository, including the 64-model v63 fortress, is near 0.953.
 
