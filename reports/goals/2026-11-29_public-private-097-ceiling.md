@@ -79,7 +79,7 @@ Pooled out-of-fold AUC is **0.953375** (+5.88 bps). The test file uses the media
 Until the private leaderboard is published, the two files already on the board are:
 
 1. Public file: ref `59097229`, public ROC-AUC **0.95792**. This is the public notebook file. Stepping past it (ref `59097158`) scored 0.95781, and the zone fix alone (ref `59097065`) scored 0.95764.
-2. Leak-free file: ref `59096825`, public ROC-AUC **0.95292**, OOF **0.953375**.
+2. Leak-free file: ref `59099659`, public ROC-AUC **0.95301**, OOF **0.953507**. This replaces ref `59096825` (public 0.95292, OOF 0.953375).
 
 Neither is a 0.97 score.
 
@@ -95,7 +95,7 @@ These files were scored against the fixed 0.50/0.50 rank blend of the v63 fortre
 | Weni BPE LightGBM (best of seven) | 0.950931 | 0.977 | Weight 0. The diverse RealMLP member is 0.943683 at correlation 0.848 and also loses. |
 | `loop_final_oof.npy` | 0.953293 | 0.982 | A fixed 0.20 weight lifts every fold. |
 
-The `loop_final` mix is the best leak-free ranker measured in this pass. Fold changes at weight 0.20 are +2.19, +0.59, +0.01, +1.17, and +1.15 bps. Pooled AUC is **0.953507**. Weight 0.25 is the first point where fold 2 turns down. The file was not submitted. A 1.1 bps out-of-fold gain stays inside the leak-free band already seen on the public board (0.95292–0.95294) and does not create the concordant pairs a 0.97 ranker needs on the private 80%.
+The `loop_final` mix is the best leak-free ranker measured in this pass. Fold changes at weight 0.20 are +2.19, +0.59, +0.01, +1.17, and +1.15 bps. Pooled AUC is **0.953507**. Weight 0.25 is the first point where fold 2 turns down. That file was submitted as ref `59099659` and scored **0.95301** public, above the previous leak-free submissions (0.95292 and 0.95294). It does not move the public peak of **0.95792**, and it does not create the concordant pairs a 0.97 ranker needs on the private 80%.
 
 A local scan of 94 out-of-fold arrays found six leak-free files at or above 0.9530. The other five are the v45–v48 stacks at 0.953099–0.953100, all below this blend. Leaked empirical-Bayes arrays were left out.
 
