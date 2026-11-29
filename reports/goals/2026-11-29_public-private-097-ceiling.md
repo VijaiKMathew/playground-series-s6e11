@@ -40,6 +40,20 @@ One team is at or above 0.97. Fifteen teams are at or above 0.96. Published note
 
 A public score of 0.97051 is outside that public-slice distribution. It is a different ranking from the leak-free out-of-fold scores, fit to the visible 20%. On a fresh 239,987-row slice, the same honest scores top out at 0.956301 in this sample. Reaching 0.97 there would require a ranker whose unseen-row AUC is about 0.97. Every leak-free stack in this repository, including the 64-model v63 fortress, is near 0.953.
 
+## Residual check on the raw table
+
+A second test asked whether the raw columns still contain rank signal the v63 out-of-fold scores missed. On each canonical fold, LightGBM (`num_leaves=15`, early stopping on an inner 15% of the fit rows) was trained on the other four folds using the numeric columns, the six boolean flags, the five categoricals, and the out-of-fold logit. It was scored only on the held-out fold.
+
+| Fold | v63 OOF AUC | Raw-feature stack AUC | Change |
+| ---: | ---: | ---: | ---: |
+| 0 | 0.951877 | 0.951228 | −6.49 bps |
+| 1 | 0.952750 | 0.952244 | −5.06 bps |
+| 2 | 0.957577 | 0.956543 | −10.34 bps |
+| 3 | 0.953164 | 0.952721 | −4.42 bps |
+| 4 | 0.948715 | 0.947609 | −11.06 bps |
+
+The stack lost on all five folds. Exact-value cells with at least 40 rows also do not contain a hidden pure-fraud pocket: the highest such rate is 0.417 (`cvv_retry_count`, 1,905 rows). `merchant_risk_score` reaches 0.366 on 1,036 rows. Those columns are already in the stack.
+
 ## Why a public chase does not satisfy the joint target
 
 The two leaderboards are disjoint row sets. Fitting the public 20% hard enough to move 0.95762 toward 0.97051 changes the order on rows the private 80% does not share. Earlier probes in this project moved the public score by about 0.002 (0.95567 to 0.95762) and left the leak-free public score near 0.953. Pushing the remaining 0.0129 on the public board would be more of that same fit. It does not create the 138 million extra concordant pairs the full training OOF would need for a true 0.97 ranker, and it would be the wrong direction for the private half of the goal.
