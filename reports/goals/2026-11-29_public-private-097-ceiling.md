@@ -13,7 +13,7 @@ The score of **0.97 was not reached** on the public leaderboard, and the private
 
 | Surface | Required | Measured | Status |
 | :--- | ---: | ---: | :--- |
-| Public leaderboard | 0.97 | **0.95781** (ref `59097158`; previous peak 0.95764) | Short by 0.01219 |
+| Public leaderboard | 0.97 | **0.95792** (ref `59097229`; the 0.20 step past it scored 0.95781) | Short by 0.01208 |
 | Private leaderboard | 0.97 | Not published. Honest 240k-slice maximum in 200 trials: **0.95630** | Not observed, and outside the measured slice distribution |
 | Leak-free 5-fold OOF | — | **0.953375** after the 34-model blend (was 0.952787) | Still about 0.0166 short of 0.97 |
 
@@ -72,13 +72,13 @@ The monya1 34-model stack (`oof_prob` AUC 0.952844, rank correlation 0.937 with 
 | 3 | 0.55 | 0.953164 | 0.953615 | +4.51 bps |
 | 4 | 0.50 | 0.948715 | 0.949518 | +8.03 bps |
 
-Pooled out-of-fold AUC is **0.953375** (+5.88 bps). The test file uses the median weight, 0.50. Submission ref `59096825` scored **0.95292** on the public leaderboard. That is the same leak-free band as the previous fortress (0.95294). The best public score after the later frontier step is **0.95781**.
+Pooled out-of-fold AUC is **0.953375** (+5.88 bps). The test file uses the median weight, 0.50. Submission ref `59096825` scored **0.95292** on the public leaderboard. That is the same leak-free band as the previous fortress (0.95294). The best public score is **0.95792**. A further step past that file scored 0.95781.
 
 ## Files selected on Kaggle
 
 Until the private leaderboard is published, the two files already on the board are:
 
-1. Public file: ref `59097158`, public ROC-AUC **0.95781**. A 0.20 logit step past the 0.95792 notebook file, away from the zone-fixed 0.95764 file, with zero-fraud rows held below the floor. The zone fix alone (ref `59097065`) scored 0.95764.
+1. Public file: ref `59097229`, public ROC-AUC **0.95792**. This is the public notebook file. Stepping past it (ref `59097158`) scored 0.95781, and the zone fix alone (ref `59097065`) scored 0.95764.
 2. Leak-free file: ref `59096825`, public ROC-AUC **0.95292**, OOF **0.953375**.
 
 Neither is a 0.97 score.
