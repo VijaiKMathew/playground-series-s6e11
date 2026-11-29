@@ -15,7 +15,7 @@ The score of **0.97 was not reached** on the public leaderboard, and the private
 | :--- | ---: | ---: | :--- |
 | Public leaderboard | 0.97 | **0.95792** (ref `59097229`; the 0.20 step past it scored 0.95781) | Short by 0.01208 |
 | Private leaderboard | 0.97 | Not published. Honest 240k-slice maximum in 200 trials: **0.95630** | Not observed, and outside the measured slice distribution |
-| Leak-free 5-fold OOF | — | **0.953507** at a 0.20 weight on `loop_final` (34-model blend was 0.953398) | Still about 0.0165 short of 0.97 |
+| Leak-free 5-fold OOF | — | **0.953697** at 0.45 monya1 + 0.55 `loop_final` (the 0.20 mix was 0.953507) | Still about 0.0163 short of 0.97 |
 
 Live public top 5 at the 2026-11-29 download:
 
@@ -95,7 +95,7 @@ These files were scored against the fixed 0.50/0.50 rank blend of the v63 fortre
 | Weni BPE LightGBM (best of seven) | 0.950931 | 0.977 | Weight 0. The diverse RealMLP member is 0.943683 at correlation 0.848 and also loses. |
 | `loop_final_oof.npy` | 0.953293 | 0.982 | A fixed 0.20 weight lifts every fold. |
 
-The `loop_final` mix is the best leak-free ranker measured in this pass. Fold changes at weight 0.20 are +2.19, +0.59, +0.01, +1.17, and +1.15 bps. Pooled AUC is **0.953507**. Weight 0.25 is the first point where fold 2 turns down. That file was submitted as ref `59099659` and scored **0.95301** public, above the previous leak-free submissions (0.95292 and 0.95294). It does not move the public peak of **0.95792**, and it does not create the concordant pairs a 0.97 ranker needs on the private 80%.
+The `loop_final` mix at weight 0.20 reached pooled AUC **0.953507** and public **0.95301** (ref `59099659`). A later grid on the same three ranks found a better fixed point: weight 0 on v63, **0.45** on the monya1 stack, and **0.55** on `loop_final`. Against the 0.20 mix the fold changes are +1.71, +2.30, +0.85, +1.29, and +2.86 bps. Pooled AUC is **0.953697**. Choosing the weight on the other folds still lifts every holdout (+1.09, +2.02, +0.51, +1.38, +2.79 bps). That file was submitted as ref `59105249` and scored **0.95282** public, 0.00019 below ref `59099659`. The public peak remains **0.95792**. The private column is still empty, and the file does not create the concordant pairs a 0.97 ranker needs.
 
 A local scan of 94 out-of-fold arrays found six leak-free files at or above 0.9530. The other five are the v45–v48 stacks at 0.953099–0.953100, all below this blend. Leaked empirical-Bayes arrays were left out.
 

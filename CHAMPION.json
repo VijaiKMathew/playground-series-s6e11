@@ -1,19 +1,19 @@
 {
-  "label": "v72_consolidated_leakfree",
-  "source": "submissions/submission_v72_consolidated.csv",
+  "label": "v73_monya_loop_leakfree",
+  "source": "submissions/submission_v73_monya_loop.csv",
   "metric": "ROC AUC",
-  "cv_score": 0.953507,
-  "leak_free_cv_score": 0.953507,
+  "cv_score": 0.953697,
+  "leak_free_cv_score": 0.953697,
   "public_score": 0.95792,
   "verified_public_score": 0.95792,
-  "leak_free_public_score": 0.95301,
-  "leak_free_submission_ref": "59099659",
+  "leak_free_public_score": 0.95282,
+  "leak_free_submission_ref": "59105249",
   "public_submission_ref": "59097229",
   "files": [
     {
-      "name": "submission_v72_consolidated.csv",
-      "bytes": 7871716,
-      "sha256": "56848f98ecf66e6961bc0b8c7f765ed7db66678a03d22f5be438a8412fcf8367"
+      "name": "submission_v73_monya_loop.csv",
+      "bytes": 7871307,
+      "sha256": "4f14381b2e7f5247c8338a4a39c16aea9cf4b8ac23f730564e05927ace30edbe"
     }
   ],
   "dual_track_submissions": {

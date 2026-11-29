@@ -1,0 +1,46 @@
+{
+  "weight_v63": 0.0,
+  "weight_monya": 0.45,
+  "weight_loop_final": 0.55,
+  "previous_oof_auc": 0.953507,
+  "blend_oof_auc": 0.953697,
+  "delta_bps": 1.9,
+  "folds": [
+    {
+      "fold": 0,
+      "previous_auc": 0.952222,
+      "blend_auc": 0.952393,
+      "delta_bps": 1.71
+    },
+    {
+      "fold": 1,
+      "previous_auc": 0.953743,
+      "blend_auc": 0.953973,
+      "delta_bps": 2.3
+    },
+    {
+      "fold": 2,
+      "previous_auc": 0.958314,
+      "blend_auc": 0.9584,
+      "delta_bps": 0.85
+    },
+    {
+      "fold": 3,
+      "previous_auc": 0.953749,
+      "blend_auc": 0.953877,
+      "delta_bps": 1.29
+    },
+    {
+      "fold": 4,
+      "previous_auc": 0.949633,
+      "blend_auc": 0.949918,
+      "delta_bps": 2.86
+    }
+  ],
+  "submission_file": "/Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/submissions/submission_v73_monya_loop.csv",
+  "n_rows": 299984,
+  "test_min": 0.048825687369993064,
+  "test_max": 0.9999936663288709,
+  "kaggle_ref": "59105249",
+  "public_auc": 0.95282
+}
