@@ -1,4 +1,4 @@
-# 🏆 Kaggle Playground Series s6e11: High-Performance Tabular Pipeline
+# Kaggle Playground Series s6e11: High-Performance Tabular Pipeline
 
 [![CI](https://github.com/VijaiKMathew/playground-series-s6e11/actions/workflows/ci.yml/badge.svg)](https://github.com/VijaiKMathew/playground-series-s6e11/actions/workflows/ci.yml)
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Showcase-38bdf8.svg?style=flat&logo=github)](https://vijaikmathew.github.io/playground-series-s6e11/)
@@ -11,7 +11,7 @@
 
 > Complete, leak-free, 1-command reproducible tabular ML pipeline for **[Kaggle Playground Series s6e11](https://www.kaggle.com/competitions/playground-series-s6e11)**.
 >
-> 🌐 **[View Live GitHub Pages Showcase](https://vijaikmathew.github.io/playground-series-s6e11/)** | 📖 **[Read the Full Champion Writeup (WRITEUP.md)](WRITEUP.md)** | 🗺️ **[Interactive Architecture Diagram](https://vijaikmathew.github.io/playground-series-s6e11/docs/architecture.archify.html)**
+> 🌐 **[View Live GitHub Pages Showcase](https://vijaikmathew.github.io/playground-series-s6e11/)** | 📖 **[Read the Full Writeup (WRITEUP.md)](WRITEUP.md)** | 🗺️ **[Interactive Architecture Diagram](https://vijaikmathew.github.io/playground-series-s6e11/docs/architecture.archify.html)**
 
 ---
 

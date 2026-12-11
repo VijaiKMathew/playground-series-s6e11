@@ -30,7 +30,7 @@ Verifies that generated prediction files meet Kaggle's exact row count and schem
 
 ---
 
-### 2.2 Champion Model Verification (`tools/checks/check_champion.py`)
+### 2.2 Best Model Verification (`tools/checks/check_champion.py`)
 Validates `CHAMPION.json` against current artifacts:
 ```bash
 .venv/bin/python tools/checks/check_champion.py
@@ -81,7 +81,7 @@ sequenceDiagram
 
 ---
 
-## 4. Model Versioning & Champion Promotion Lifecycle
+## 4. Model Versioning & Best Promotion Lifecycle
 
 When an experimental model beats the incumbent champion:
 

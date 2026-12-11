@@ -1,6 +1,6 @@
 # Project Status: Kaggle Playground Series s6e11: High-Performance Tabular Pipeline
 
-> **Status Badge:** 🟢 Top 2% Push · v57 Dual-Track Champion Deployed  
+> **Status Badge:** 🟢 Top 2% Push · v57 Dual-Track Best Deployed  
 > **Last Updated:** 2026-11-24 · **Lead Engineer:** Vijai K. Mathew  
 > **Target Domain:** Synthetic Tabular Classification (Risk Default Prediction)  
 > **Primary Evaluation Metric:** `ROC-AUC`  
@@ -10,11 +10,11 @@
 
 ## 📊 Executive Scorecard & Leaderboard Standing
 
-| Metric Dimension | Benchmark Baseline | Active Audited Champion | Official Top-10% Threshold | Status |
+| Metric Dimension | Benchmark Baseline | Active Audited final | Official Top-10% Threshold | Status |
 | :--- | :---: | :---: | :---: | :---: |
 | **ROC-AUC** | `0.952929 OOF / 0.95310 Public LB` | **`0.95565 Public LB / 0.952929 CV (Expected Private: 0.9557)`** | **`> 0.95620 ROC-AUC (Top 10 Threshold)`** | **🟢 Top 2% Push** |
 
-* **Active Champion Identifier:** `sota_loop_v57_cutting_edge_dual_champion`
+* **Active Best Identifier:** `sota_loop_v57_cutting_edge_dual_champion`
 * **Reproducibility Guarantee:** Deterministic seeds, zero out-of-fold target leakage, and isolated execution budgets.
 
 ---
@@ -52,7 +52,7 @@ uv run python check_champion.py
 
 ## 📂 Key Architecture & Governance References
 
-- **Champion Config**: `CHAMPION.json` ()
+- **Best Config**: `CHAMPION.json` ()
 - **Architecture ADR**: `docs/adr/0001-strict-in-fold-preprocessing-over-global-transformation.md` ()
 - **Domain Glossary**: `GLOSSARY.md` ()
 - **Interactive Dashboard**: `TOP10_ROADMAP_AND_SHOWCASE.html` ()

@@ -4,7 +4,7 @@
 **Target Competition:** Kaggle Playground Series Season 6 Episode 11 (`playground-series-s6e11`)  
 **Core Metric:** ROC AUC  
 **Target Variable:** `is_fraud` (Binary Classification / Probability Scoring)  
-**System Status:** Production Champion Active (`sota_wide_lm_stack_v12`, CV: `0.95252`, Public LB: `0.95298`)  
+**System Status:** Production best Active (`sota_wide_lm_stack_v12`, CV: `0.95252`, Public LB: `0.95298`)  
 
 ---
 
@@ -81,8 +81,8 @@ flowchart TB
             NELDER_MEAD["Meta-Weight Optimizer<br/>Nelder-Mead / Ridge Meta-Learner"]
         end
 
-        subgraph DISPATCH["6. Guarded Operations & Champion Ledger"]
-            CHAMP_JSON["Champion Registry<br/>CHAMPION.json (SHA256)"]
+        subgraph DISPATCH["6. Guarded Operations & Best Ledger"]
+            CHAMP_JSON["Best Registry<br/>CHAMPION.json (SHA256)"]
             PREFLIGHT["Quality Gates<br/>check_submission.py<br/>check_champion.py"]
             MCP_RUNNER["Kaggle MCP Runner<br/>upload_blob.py"]
         end
@@ -198,7 +198,7 @@ classDiagram
 - `amount_usd`, `hours_since_last_txn`, `distance_from_home_km`: `float32`.
 - Categoricals (`merchant_category`, `card_type`, etc.): `category` dtype.
 
-#### 2. Champion Ledger Schema (`CHAMPION.json`)
+#### 2. Best Ledger Schema (`CHAMPION.json`)
 ```json
 {
   "label": "sota_wide_lm_stack_v12",
@@ -426,8 +426,8 @@ stateDiagram-v2
         CheckHashIntegrity --> [*]
     }
 
-    CheckChampion --> SubmissionBlocked: CV <= Current Champion
-    CheckChampion --> CheckSecrets: CV > Current Champion (0.95252)
+    CheckChampion --> SubmissionBlocked: CV <= Current best
+    CheckChampion --> CheckSecrets: CV > Current best (0.95252)
 
     state CheckSecrets {
         [*] --> ScanStagedCode
@@ -500,7 +500,7 @@ playground-series-s6e11/
 ├── tools/
 │   ├── checks/
 │   │   ├── check_submission.py        # Gate 1: Submission validation
-│   │   ├── check_champion.py          # Gate 2: Champion advancement gate
+│   │   ├── check_champion.py          # Gate 2: Best advancement gate
 │   │   └── check_secrets.py           # Gate 3: Credential leak audit
 │   └── kaggle/
 │       └── upload_blob.py             # Authenticated Kaggle blob upload streamer

@@ -29,7 +29,7 @@ The challenge is hosted on Kaggle using synthetic data generated from real-world
 *Snapshot Date: 2026-11-19 (02:56 UTC / 10:56 SGT)*
 
 - **Team Name:** `zoro-in-action` (`vijaikm`, Team ID: `17315559`)
-- **Active Champion Model:** `sota_loop_v48_multiparadigm_breakthrough_champion` (`CHAMPION.json` ())
+- **Active Best Model:** `sota_loop_v48_multiparadigm_breakthrough_champion` (`CHAMPION.json` ())
 - **Active Peak Public Score:** **`0.95487`** (Submission Ref `#58531555` / `#58532161`)
 - **Live Leaderboard Standing:** **Rank 64 / 2,266 teams (Top 2.82%)**
 - **Gap to Top 10 Cutoff:** **`+0.00016`** (Rank 10 score: `0.95503`)
