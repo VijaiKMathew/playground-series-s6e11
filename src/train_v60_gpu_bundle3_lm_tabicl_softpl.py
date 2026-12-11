@@ -91,7 +91,14 @@ def run_fold_isolated_soft_pl(
 
     # Filter out extreme high-entropy boundary test rows [0.20, 0.80] to avoid noisy pseudo-targets
     conf_mask = (teacher_test <= 0.20) | (teacher_test >= 0.80)
-    X_te_conf = X_te.loc[conf_mask]
+    cat_cols = list(X_tr.select_dtypes(include=["category"]).columns)
+    X_tr_enc = X_tr.copy()
+    X_te_enc = X_te.copy()
+    for c in cat_cols:
+        X_tr_enc[c] = X_tr_enc[c].cat.codes.astype(np.int32)
+        X_te_enc[c] = X_te_enc[c].cat.codes.astype(np.int32)
+
+    X_te_conf = X_te_enc.loc[conf_mask]
     y_te_soft = np.clip(teacher_test[conf_mask], 1e-5, 1.0 - 1e-5)
 
     oof_clean = np.zeros(n_tr, dtype=np.float64)
@@ -117,16 +124,17 @@ def run_fold_isolated_soft_pl(
             verbose=-1,
         )
         base_m.fit(
-            X_tr.iloc[trn_m],
+            X_tr_enc.iloc[trn_m],
             y[trn_m],
-            eval_set=[(X_tr.iloc[val_m], y[val_m])],
+            eval_set=[(X_tr_enc.iloc[val_m], y[val_m])],
             eval_metric="auc",
+            categorical_feature=cat_cols,
             callbacks=[lgb.early_stopping(120, verbose=False)],
         )
-        oof_clean[val_m] = base_m.predict_proba(X_tr.iloc[val_m])[:, 1]
+        oof_clean[val_m] = base_m.predict_proba(X_tr_enc.iloc[val_m])[:, 1]
 
         # Soft-PL student using regression on cross-entropy/soft probability via LGBMRegressor(xentropy)
-        X_comb = pd.concat([X_tr.iloc[trn_m], X_te_conf], axis=0, ignore_index=True)
+        X_comb = pd.concat([X_tr_enc.iloc[trn_m], X_te_conf], axis=0, ignore_index=True)
         y_comb = np.concatenate([y[trn_m], y_te_soft])
         w_comb = np.concatenate([np.ones(int(trn_m.sum())), np.full(len(y_te_soft), pl_weight)])
 
@@ -147,12 +155,13 @@ def run_fold_isolated_soft_pl(
             X_comb,
             y_comb,
             sample_weight=w_comb,
-            eval_set=[(X_tr.iloc[val_m], y[val_m])],
+            eval_set=[(X_tr_enc.iloc[val_m], y[val_m])],
             eval_metric="auc",
+            categorical_feature=cat_cols,
             callbacks=[lgb.early_stopping(120, verbose=False)],
         )
-        oof_pl[val_m] = np.clip(pl_m.predict(X_tr.iloc[val_m]), 1e-6, 1.0 - 1e-6)
-        te_pl += np.clip(pl_m.predict(X_te), 1e-6, 1.0 - 1e-6) / len(run_folds)
+        oof_pl[val_m] = np.clip(pl_m.predict(X_tr_enc.iloc[val_m]), 1e-6, 1.0 - 1e-6)
+        te_pl += np.clip(pl_m.predict(X_te_enc), 1e-6, 1.0 - 1e-6) / len(run_folds)
 
     val_all = np.isin(folds, run_folds)
     auc_clean = float(roc_auc_score(y[val_all], oof_clean[val_all]))
@@ -162,7 +171,7 @@ def run_fold_isolated_soft_pl(
         roc_auc_score(y[folds == f], oof_pl[folds == f]) > roc_auc_score(y[folds == f], oof_clean[folds == f])
         for f in run_folds
     )
-    accepted = (gain_bps >= min_gain_bps) and (folds_up == len(run_folds))
+    accepted = bool((gain_bps >= min_gain_bps) and (folds_up == len(run_folds)))
 
     if accepted and not preflight:
         np.save(scratch_dir / "oof_v60_lgb_softpl.npy", oof_pl.astype(np.float32))
