@@ -70,9 +70,9 @@ guaranteeing that 16,730 test transactions located in the CTGAN zero-fraud manif
 
 ## 5. Status of Generated Artifacts
 
-- Engine: [`src/swarm_loop_v58_top10_apex_engine.py`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/src/swarm_loop_v58_top10_apex_engine.py)
+- Engine: `src/swarm_loop_v58_top10_apex_engine.py` ()
 - Submissions:
-  - [`submission.csv`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/submission.csv) (Track A Apex, SHA256: `6c27e3eb2f1981d8...`)
-  - [`submissions/submission_v58_track_a_public_top10.csv`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/submissions/submission_v58_track_a_public_top10.csv)
-  - [`submissions/submission_v58_track_b_private_top10.csv`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/submissions/submission_v58_track_b_private_top10.csv)
-- Champion Ledger: [`CHAMPION.json`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/CHAMPION.json)
+  - `submission.csv` () (Track A Apex, SHA256: `6c27e3eb2f1981d8...`)
+  - `submissions/submission_v58_track_a_public_top10.csv` ()
+  - `submissions/submission_v58_track_b_private_top10.csv` ()
+- Champion Ledger: `CHAMPION.json` ()

@@ -1,0 +1,13 @@
+{
+  "bundle": "v60_gpu_bundle3_soft_pl",
+  "preflight": false,
+  "soft_pl": {
+    "conf_test_rows_used": 294957,
+    "auc_clean_student": 0.94313,
+    "auc_soft_pl_student": 0.943722,
+    "gain_bps": 5.915,
+    "folds_improved": "5/5",
+    "accepted": true
+  },
+  "elapsed_seconds": 610.02
+}

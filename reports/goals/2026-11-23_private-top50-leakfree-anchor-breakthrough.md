@@ -3,7 +3,7 @@
 **Goal Statement:** Make sure I am in top 50 in the private leaderboard (`playground-series-s6e11`)  
 **Execution Timestamp:** 2026-11-23 11:05:00 UTC  
 **Worktree / Branch Details:** Branch `feat/v56-private-top50` in `.worktrees/feat-v56-private-top50`, merged cleanly into `main`  
-**Active Champion:** `sota_loop_v56_private_top50_guaranteed_champion` ([`CHAMPION.json`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/CHAMPION.json))  
+**Active Champion:** `sota_loop_v56_private_top50_guaranteed_champion` (`CHAMPION.json` ())  
 
 ---
 
@@ -132,10 +132,10 @@ All mandatory competition verification gates passed with zero warnings or errors
 - **Worktree Branch:** `feat/v56-private-top50` committed in `.worktrees/feat-v56-private-top50`.
 - **Target Branch:** Cleanly merged into `main`.
 - **Artifacts on Disk:**
-  - Model Engine: [`src/swarm_loop_v56_private_top50_engine.py`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/src/swarm_loop_v56_private_top50_engine.py)
-  - Champion Binding: [`CHAMPION.json`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/CHAMPION.json)
-  - Competition Metadata: [`configs/competition.json`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/configs/competition.json)
-  - Leaderboard Snapshot: [`docs/status/LEADERBOARD_PROGRESS_AND_RANK_REPORT.md`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/docs/status/LEADERBOARD_PROGRESS_AND_RANK_REPORT.md)
-  - Track A Submission: [`submissions/submission_v56_track_a_public_top50.csv`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/submissions/submission_v56_track_a_public_top50.csv)
-  - Track B Submission: [`submissions/submission_v56_track_b_private_top50.csv`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/submissions/submission_v56_track_b_private_top50.csv)
-  - Root Alias: [`submission.csv`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/submission.csv)
+  - Model Engine: `src/swarm_loop_v56_private_top50_engine.py` ()
+  - Champion Binding: `CHAMPION.json` ()
+  - Competition Metadata: `configs/competition.json` ()
+  - Leaderboard Snapshot: `docs/status/LEADERBOARD_PROGRESS_AND_RANK_REPORT.md` ()
+  - Track A Submission: `submissions/submission_v56_track_a_public_top50.csv` ()
+  - Track B Submission: `submissions/submission_v56_track_b_private_top50.csv` ()
+  - Root Alias: `submission.csv` ()

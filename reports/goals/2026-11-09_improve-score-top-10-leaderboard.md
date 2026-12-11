@@ -62,5 +62,5 @@ The objective was to improve our ensemble to reach the Top 10 on the Kaggle publ
 ## 5. Status of Git Commits and Merged Artifacts
 
 - All model code and documentation committed directly to `main`.
-- Champion metadata in [`CHAMPION.json`](file:///Users/vijaikm/Documents/Other-AI-stuff/kaggle/playground-series-s6e11/CHAMPION.json) synchronized with [`submission.csv`](file:///Users/vijaikm/Documents/Other-AI-stuff/kaggle/playground-series-s6e11/submission.csv) (SHA-256: `7e6a1f16169b2bbcb93ae36ae5124d3aa7bca0e8bfa3db28b5d3a9ad04ca6417`).
+- Champion metadata in `CHAMPION.json` () synchronized with `submission.csv` () (SHA-256: `7e6a1f16169b2bbcb93ae36ae5124d3aa7bca0e8bfa3db28b5d3a9ad04ca6417`).
 - Active daily Kaggle submission quota: 10 of 10 submissions completed for the day. Active leaderboard score is locked at **`0.95300` (Rank 34)**.

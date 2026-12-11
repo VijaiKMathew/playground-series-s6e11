@@ -1,27 +1,27 @@
-# Kaggle Playground Series s6e11: High-Performance Tabular Pipeline
+# Playground Series s6e11
 
-## 🚀 Current Status & Top 10% Roadmap
+High-performance tabular ML pipeline and multi-paradigm ensembling for **Kaggle Playground Series Season 6, Episode 11** (`playground-series-s6e11`).
 
-> **Current Phase:** 🟢 Top 2% Push · v57 Dual-Track Champion Deployed  
-> **Champion Score:** `0.95565 Public LB / 0.952929 CV (Expected Private: 0.9557)` vs Top 10 Target: `> 0.95620 ROC-AUC (Top 10 Threshold)`  
-> 📊 **Detailed Status Report:** [`STATUS.md`](STATUS.md)  
-> 🗺️ **Interactive Architecture & Roadmap Dashboard:** [**`TOP10_ROADMAP_AND_SHOWCASE.html`**](TOP10_ROADMAP_AND_SHOWCASE.html)
+- **Solution Writeup:** [`WRITEUP.md`](WRITEUP.md)
+- **Interactive Architecture Diagram:** [`docs/architecture.archify.html`](docs/architecture.archify.html)
+- **Interactive Showcase:** [`index.html`](index.html)
 
+## Architecture Overview (`src/`)
 
-Top-tier reproducible solution pipeline for Kaggle Playground Series s6e11.
+| Component | Role |
+|---|---|
+| `features.py`, `features_ladder.py`, `features_v59.py` | Feature engineering, ladder interactions, and domain encodings |
+| `train_sota_pipeline.py`, `train_v60_gpu_bundle*.py`, `train_v63_private_fortress_models.py` | Multi-paradigm training (GBDTs, TabNet, FT-Transformer, PLR-NN, Bipartite GLM) |
+| `opt_rank_weights.py`, `apex_super_consensus.py`, `blend_v73_monya_loop.py` | Rank-averaged ensembling, super-consensus, and dual-track blending |
+| `uid_postprocess.py`, `uid_postprocess_v59_clean.py` | Leak-free post-processing and calibration |
+| `make_folds.py`, `make_sota_submission.py` | Stratified CV fold generation and submission packaging |
 
-## 🌟 Executive Overview
-* **Domain**: Tabular classification and regression modeling with strict out-of-fold generalization.
-* **Architecture**: Diverse multi-family ensembling combining LightGBM, CatBoost, XGBoost, and deep tabular neural networks.
-* **Validation Strategy**: 5-Fold Stratified Cross-Validation with adversarial validation guards ensuring zero transductive target leakage.
-* **Ensembling**: SOTA dual-anchor ensembling (`v25`), frontier consensus (`v27`), and tri-LM consensus (`v29`).
+## Quickstart
 
-## 🛠️ Tech Stack & Engineering
-* **Languages**: Python 3.12+
-* **Frameworks**: LightGBM, CatBoost, XGBoost, Scikit-Learn, PyTorch, Optuna
-* **Data Processing**: Polars, NumPy, Pandas, Apache Parquet
-* **Package Management**: `uv`
+```bash
+# Install dependencies
+make setup
 
-## 📊 Key Highlights
-- **Zero Leakage**: All scalers, imputers, target encodings, and frequency statistics fitted strictly inside CV folds.
-- **Reproducibility**: Fully deterministic seeds across all tree-based and neural estimators.
+# Verify environment, pipeline syntax, and competition config
+make all
+```

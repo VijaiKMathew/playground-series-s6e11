@@ -67,5 +67,5 @@ The objective was to systematically investigate the leadership gap separating ou
 ## 5. Status of Git Commits and Artifacts
 
 - Documentation, checks, and test predictions committed to `main` branch.
-- Champion file [`CHAMPION.json`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/CHAMPION.json) safely locked to `sota_multi_tier_consensus_v26` (`0.95302` LB score / `0.952599` CV).
-- All submission records logged in [`docs/status/SUBMISSION_TIMELINE_AND_LEADERBOARD.md`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/docs/status/SUBMISSION_TIMELINE_AND_LEADERBOARD.md).
+- Champion file `CHAMPION.json` () safely locked to `sota_multi_tier_consensus_v26` (`0.95302` LB score / `0.952599` CV).
+- All submission records logged in `docs/status/SUBMISSION_TIMELINE_AND_LEADERBOARD.md` ().

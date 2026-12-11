@@ -6,7 +6,7 @@
 **Team Name:** `zoro-in-action` (`vijaikm`, Team ID: `17315559`)  
 **Active Peak Public Score:** **`0.95565`** (Verified Submission #58779113)  
 **Active Standing:** **Rank 26 / 2,785 Teams** (Top 0.93% — Top 1% Elite Tier)  
-**Active Champion:** `sota_loop_v57_cutting_edge_dual_champion` ([`CHAMPION.json`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/CHAMPION.json))  
+**Active Champion:** `sota_loop_v57_cutting_edge_dual_champion` (`CHAMPION.json` ())  
 **Verified 5-Fold Stratified CV:** **`0.952929`** (Leak-Free 10-Paradigm OOF AUC)  
 **Live Submissions Remaining Today:** 2 of 10 available (8 submitted & verified today)  
 

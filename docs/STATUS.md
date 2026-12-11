@@ -4,7 +4,7 @@
 > **Last Updated:** 2026-11-24 · **Lead Engineer:** Vijai K. Mathew  
 > **Target Domain:** Synthetic Tabular Classification (Risk Default Prediction)  
 > **Primary Evaluation Metric:** `ROC-AUC`  
-> **Interactive Dashboard:** [`TOP10_ROADMAP_AND_SHOWCASE.html`](TOP10_ROADMAP_AND_SHOWCASE.html)
+> **Interactive Dashboard:** `TOP10_ROADMAP_AND_SHOWCASE.html` ()
 
 ---
 
@@ -52,11 +52,11 @@ uv run python check_champion.py
 
 ## 📂 Key Architecture & Governance References
 
-- **Champion Config**: [`CHAMPION.json`](CHAMPION.json)
-- **Architecture ADR**: [`docs/adr/0001-strict-in-fold-preprocessing-over-global-transformation.md`](docs/adr/0001-strict-in-fold-preprocessing-over-global-transformation.md)
-- **Domain Glossary**: [`GLOSSARY.md`](GLOSSARY.md)
-- **Interactive Dashboard**: [`TOP10_ROADMAP_AND_SHOWCASE.html`](TOP10_ROADMAP_AND_SHOWCASE.html)
-- **Interactive Top 10% Roadmap & Architecture Dashboard:** [**`TOP10_ROADMAP_AND_SHOWCASE.html`**](TOP10_ROADMAP_AND_SHOWCASE.html)
+- **Champion Config**: `CHAMPION.json` ()
+- **Architecture ADR**: `docs/adr/0001-strict-in-fold-preprocessing-over-global-transformation.md` ()
+- **Domain Glossary**: `GLOSSARY.md` ()
+- **Interactive Dashboard**: `TOP10_ROADMAP_AND_SHOWCASE.html` ()
+- **Interactive Top 10% Roadmap & Architecture Dashboard:** **`TOP10_ROADMAP_AND_SHOWCASE.html`** ()
 
 ---
 *Maintained under enterprise engineering standards. All experiments tracked in `.git` with strict invariant verification.*

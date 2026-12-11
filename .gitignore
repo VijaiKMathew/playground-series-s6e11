@@ -34,3 +34,21 @@ htmlcov/
 .vscode/
 .claude/
 .worktrees/
+
+# Internal agent harnesses & configs
+.agents/
+.claude/
+.skills/
+.lintstagedrc
+.prettierrc
+.htmlvalidate.json
+.lychee.toml
+.archify/
+harness2/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+CREDENTIALS_AUDIT.md
+tools/
+configs/*.env
+submission*.csv

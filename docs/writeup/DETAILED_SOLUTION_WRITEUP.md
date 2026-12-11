@@ -5,8 +5,8 @@
 **Metric:** ROC AUC (Scale-invariant pairwise rank ordering)  
 **Target:** `is_fraud` (`1.670%` base rate — 11,689 fraud / 688,271 normal across 699,960 training rows; 299,984 test rows)  
 **Active Champion (`CHAMPION.json`):** `sota_loop_v48_multiparadigm_breakthrough_champion`  
-- **Track A (Offensive Public LB Top-10 Maximizer):** [`submissions/submission_v48_track_a_frontier_multiparadigm.csv`](submissions/submission_v48_track_a_frontier_multiparadigm.csv) (`submission.csv`, sha256 `618f0dc93d72...`, anchored on verified Live Public LB **`0.95487`** **Rank 9** Ref `#58531555`, Spearman $\rho = 0.999856$ vs `0.95487`, $\rho = 0.999933$ vs Step-F `0.95489`, $\sigma(\Delta z) = 0.035168$)  
-- **Track B (Defensive Leak-Free Honest CV Anchor):** [`submissions/submission_v48_track_b_multiparadigm_honest_cv.csv`](submissions/submission_v48_track_b_multiparadigm_honest_cv.csv) (sha256 `9fef75726e26...`, Strictly Leak-Free Nested 5-Fold OOF ROC AUC **`0.953100`**, Calibrated OOF LogLoss **`0.043522`**, `55.5%` 240k Private LB Monte Carlo win rate over `v46` and `100.0%` over `WLM`)  
+- **Track A (Offensive Public LB Top-10 Maximizer):** `submissions/submission_v48_track_a_frontier_multiparadigm.csv` () (`submission.csv`, sha256 `618f0dc93d72...`, anchored on verified Live Public LB **`0.95487`** **Rank 9** Ref `#58531555`, Spearman $\rho = 0.999856$ vs `0.95487`, $\rho = 0.999933$ vs Step-F `0.95489`, $\sigma(\Delta z) = 0.035168$)  
+- **Track B (Defensive Leak-Free Honest CV Anchor):** `submissions/submission_v48_track_b_multiparadigm_honest_cv.csv` () (sha256 `9fef75726e26...`, Strictly Leak-Free Nested 5-Fold OOF ROC AUC **`0.953100`**, Calibrated OOF LogLoss **`0.043522`**, `55.5%` 240k Private LB Monte Carlo win rate over `v46` and `100.0%` over `WLM`)  
 **HEB Posterior 5-Fold CV:** **`0.959891`**  
 **Tech Stack:** Python, NumPy, Pandas, Polars, LightGBM, CatBoost, XGBoost, PyTorch, PyTabKit (RealMLP), TabM, TabPFN, InterpretML (EBM), Scikit-Learn  
 
@@ -35,7 +35,7 @@ Over 48 structured engineering iterations (Nov 8 – Nov 19, 2026), our team cli
 
 ## 2. System High-Level Design (HLD)
 
-![Figure 0: System High-Level Design Architecture](docs/images/figure0_system_hld.png)
+!Figure 0: System High-Level Design Architecture ()
 
 Our production architecture decouples data storage, leak-free stratification, generator forensics, multi-paradigm model diversity, rank-logit orthogonal stacking, dual-track risk hedging, and automated CI/CD verification gates:
 
@@ -141,22 +141,22 @@ classDiagram
 ## 4. Visual Summary: Milestones, Weights & Sensitivity
 
 ### Figure 1: Model Diversity & Stacking Weights
-![Figure 1: Model Diversity & Stacking Weights](docs/images/figure1_models_and_weights.png)
+!Figure 1: Model Diversity & Stacking Weights ()
 
 ### Figure 2: Feature Ablation (What Helped vs What Hurt)
-![Figure 2: What Features Helped vs What Features Hurt](docs/images/figure2_feature_ablation.png)
+!Figure 2: What Features Helped vs What Features Hurt ()
 
 ### Figure 3: Score Progression Journey
-![Figure 3: Score Progression](docs/images/figure3_leaderboard_progression.png)
+!Figure 3: Score Progression ()
 
 ### Figure 4: Empirical Bayes Leakage Trap Sensitivity
-![Figure 4: The Leakage Trap](docs/images/figure4_shrinkage_sensitivity.png)
+!Figure 4: The Leakage Trap ()
 
 ### Figure 5: 240,000-Row Private Leaderboard Shakeout Monte Carlo
-![Figure 5: Private Shakeout Simulation](docs/images/figure5_private_shakeout_monte_carlo.png)
+!Figure 5: Private Shakeout Simulation ()
 
 ### Figure 6: Autonomous Agentic Harness Architecture
-![Figure 6: Harness Architecture](docs/images/figure6_harness_architecture.png)
+!Figure 6: Harness Architecture ()
 
 ---
 

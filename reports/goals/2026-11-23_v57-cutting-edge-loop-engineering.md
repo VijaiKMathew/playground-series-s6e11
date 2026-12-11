@@ -42,10 +42,10 @@ The objective of this engineering sprint was to:
 
 ### 3.1 LLM Agent Failure Prevention & Automated Linter
 We researched and authored two foundational research guides:
-- [`docs/research/LLM_AGENT_FATAL_MISTAKES_IN_KAGGLE.md`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/docs/research/LLM_AGENT_FATAL_MISTAKES_IN_KAGGLE.md)
-- [`docs/research/SYNTHETIC_DATASET_TRAPS_AND_SOLUTIONS.md`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/docs/research/SYNTHETIC_DATASET_TRAPS_AND_SOLUTIONS.md)
+- `docs/research/LLM_AGENT_FATAL_MISTAKES_IN_KAGGLE.md` ()
+- `docs/research/SYNTHETIC_DATASET_TRAPS_AND_SOLUTIONS.md` ()
 
-We implemented [`tools/checks/check_llm_agent_traps.py`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/tools/checks/check_llm_agent_traps.py) to programmatically scan code and submissions for:
+We implemented `tools/checks/check_llm_agent_traps.py` () to programmatically scan code and submissions for:
 1. Transductive rank leakage (concatenating train and test before rank transforms).
 2. Collinearity traps (pseudo-ensembles of identical GBDTs).
 3. Hard tie degeneracy in synthetic dead zones.

@@ -125,22 +125,22 @@ All mandatory competition and repo verification scripts passed cleanly:
 
 ### Generated Submission Artifacts
 - **Track A (Public Top-10 Apex):**
-  - File: [`submissions/submission_v55_track_a_public_top10.csv`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/submissions/submission_v55_track_a_public_top10.csv)
+  - File: `submissions/submission_v55_track_a_public_top10.csv` ()
   - Size: 5,366,362 bytes (299,984 rows)
   - SHA256: `40349d545a4b35518e711e1c59cd5883e6e1dca2f05053a827b0d64720735e4a`
   - Expected Public LB: `0.95575+`
   - Status: Primed in submission queue (`submission.csv`)
 - **Track B (Private Top-10 Honest CV Anchor):**
-  - File: [`submissions/submission_v55_track_b_private_top10.csv`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/submissions/submission_v55_track_b_private_top10.csv)
+  - File: `submissions/submission_v55_track_b_private_top10.csv` ()
   - Size: 5,272,888 bytes (299,984 rows)
   - SHA256: `ed660402f8ad26895e2d267be6575581dccc13b2da733a1af47064ff377cd0b6`
   - OOF AUC: `0.952768` (100% 5/5 fold improvement, $z=2.684$, 99.6% win rate)
   - Status: Queued for final submission selection
 
 ### Configuration & Ledger Updates
-- [`CHAMPION.json`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/CHAMPION.json): Promoted `sota_loop_v55_dual_top10_swarm_champion` with complete dual-track metadata.
-- [`configs/competition.json`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/configs/competition.json): Synchronized dual selection protocols with v55 Track A and Track B specifications.
-- [`docs/status/LEADERBOARD_PROGRESS_AND_RANK_REPORT.md`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/docs/status/LEADERBOARD_PROGRESS_AND_RANK_REPORT.md): Appended Phase 11 detailing the v55 AUC-weighted combiner breakthrough.
-- [`reports/v55_swarm_dual_top10_results.json`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/reports/v55_swarm_dual_top10_results.json): Full execution ledger including fold weights, OLS coefficients, and Monte Carlo audit.
-- [`reports/v55_iter3_residual_results.json`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/reports/v55_iter3_residual_results.json): Benchmark ledger for Iteration 3 residual models.
-- [`src/swarm_loop_v55_dual_top10_engine.py`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/src/swarm_loop_v55_dual_top10_engine.py): Executable dual-track engine.
+- `CHAMPION.json` (): Promoted `sota_loop_v55_dual_top10_swarm_champion` with complete dual-track metadata.
+- `configs/competition.json` (): Synchronized dual selection protocols with v55 Track A and Track B specifications.
+- `docs/status/LEADERBOARD_PROGRESS_AND_RANK_REPORT.md` (): Appended Phase 11 detailing the v55 AUC-weighted combiner breakthrough.
+- `reports/v55_swarm_dual_top10_results.json` (): Full execution ledger including fold weights, OLS coefficients, and Monte Carlo audit.
+- `reports/v55_iter3_residual_results.json` (): Benchmark ledger for Iteration 3 residual models.
+- `src/swarm_loop_v55_dual_top10_engine.py` (): Executable dual-track engine.

@@ -117,4 +117,4 @@ git --no-pager show --no-ext-diff --no-textconv --no-color ae0b804 -- src/fronti
   - Kaggle Ecosystem: `/Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/.skills/`
   - Global Agent: `/Users/vijaikm/.agents/skills/`
   - Active Gemini / Antigravity config: `/Users/vijaikm/.gemini/config/skills/`
-- **Output Artifact:** [reports/reviews/2026-11-20_open-code-review-test.md](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/reports/reviews/2026-11-20_open-code-review-test.md)
+- **Output Artifact:** reports/reviews/2026-11-20_open-code-review-test.md ()

@@ -67,6 +67,6 @@ All required verification scripts executed cleanly without errors:
 ---
 
 ## 5. Artifact Output File References
-- Comprehensive Research Report & Playbook: [`RESEARCH_AND_GRANDMASTER_PLAYBOOK.md`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/RESEARCH_AND_GRANDMASTER_PLAYBOOK.md)
-- Champion Config: [`CHAMPION.json`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/CHAMPION.json)
-- Goal Execution Report: [`reports/goals/2026-11-12_grandmaster-fraud-research-and-top10-frontier.md`](file:///Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e11/reports/goals/2026-11-12_grandmaster-fraud-research-and-top10-frontier.md)
+- Comprehensive Research Report & Playbook: `RESEARCH_AND_GRANDMASTER_PLAYBOOK.md` ()
+- Champion Config: `CHAMPION.json` ()
+- Goal Execution Report: `reports/goals/2026-11-12_grandmaster-fraud-research-and-top10-frontier.md` ()

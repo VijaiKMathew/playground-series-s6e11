@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "45781d4b-8fb6-4eb0-a35e-965c1d5d97dc",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/archive/playground-series-s6e11/.archify/architecture-s6e11/candidate.json",
+  "output": "/Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/archive/playground-series-s6e11/docs/architecture.archify.html",
+  "specification": {
+    "sha256": "ecca21433bb81f5b01a76b0eabddf68722496737a79a5a85eb83820388e8a677",
+    "bytes": 1975
+  },
+  "artifact": {
+    "sha256": "64669fc3be343b90f68cccefa92a43fd600853631a7d3ec779d13072528223c8",
+    "bytes": 935317
+  }
+}
