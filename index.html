@@ -1,85 +1,151 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
-  <title>Playground Series s6e11 | Solution Showcase</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root { --bg-base: #f8fafc; --bg-surface: #ffffff; --bg-elevated: #f1f5f9; --border: #e2e8f0; --text-main: #0f172a; --text-muted: #475569; --accent: #2563eb; --emerald: #059669; --font-sans: 'Inter', sans-serif; --font-mono: 'JetBrains Mono', monospace; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: var(--font-sans); background: var(--bg-base); color: var(--text-main); line-height: 1.6; padding: 2rem 1.25rem; }
-    .container { max-width: 1040px; margin: 0 auto; }
-    header, section { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem; margin-bottom: 1.5rem; }
-    .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
-    .badge { font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 999px; background: var(--bg-elevated); color: var(--accent); border: 1px solid var(--border); }
-    .badge.emerald { color: var(--emerald); }
-    h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
-    .subtitle { color: var(--text-muted); margin-bottom: 1.25rem; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .btn { padding: 0.6rem 1.1rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem; text-decoration: none; border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-main); }
-    .btn.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
-    .card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
-    .kpi-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
-    .kpi-value { font-size: 1.65rem; font-weight: 800; color: var(--accent); margin-top: 0.25rem; }
-    h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); }
-    th { color: var(--text-muted); background: var(--bg-elevated); }
-    pre { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; font-family: var(--font-mono); font-size: 0.85rem; overflow-x: auto; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .pill { font-family: var(--font-mono); font-size: 0.8rem; padding: 0.3rem 0.65rem; border-radius: 6px; background: var(--bg-elevated); border: 1px solid var(--border); }
-    footer { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 2rem; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground S6E11: mixing tree and neural tabular models | Vijai K. Mathew</title>
+<meta name="description" content="A tabular classification pipeline that blends gradient-boosted trees with neural tabular models under 10-fold leak-free cross-validation.">
+<meta name="author" content="Vijai K. Mathew">
+<meta property="og:title" content="Playground S6E11: mixing tree and neural tabular models">
+<meta property="og:description" content="A tabular classification pipeline that blends gradient-boosted trees with neural tabular models under 10-fold leak-free cross-validation.">
+<meta property="og:type" content="article">
+<link rel="me" href="https://github.com/VijaiKMathew"><link rel="me" href="https://in.linkedin.com/in/vijaikmathew"><link rel="me" href="https://www.kaggle.com/vijaikm">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Newsreader:opsz,wght@6..72,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--canvas:#faf8f5;--surface:#fff;--subtle:#f3efea;--tag:#efece6;--ink:#141413;--body:#4a4945;
+--muted:#5c5954;--navy:#1e3a5f;--navy-wash:#eef3f8;--rust:#b84a27;--green:#1f5e3b;--hairline:#e5e0d8;
+--line-strong:#cec7bc;--on-navy:#fff;--serif:"Newsreader","Iowan Old Style",Georgia,serif;
+--sans:"Plus Jakarta Sans","Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+--radius:4px;--container:960px;--pad:1.75rem;--focus:0 0 0 2px var(--canvas),0 0 0 4px var(--navy);--motion:150ms ease}
+@media (prefers-reduced-motion:reduce){:root{--motion:0ms}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);color:var(--body);font-family:var(--sans);font-size:16.5px;line-height:1.65}
+a{color:var(--navy);text-decoration-color:rgba(30,58,95,.35);text-underline-offset:3px;transition:color var(--motion)}
+a:not(.btn):not(.skip):hover{color:var(--rust);text-decoration-color:var(--rust)}
+a:focus-visible,.btn:focus-visible,[tabindex]:focus-visible{outline:none;box-shadow:var(--focus);border-radius:var(--radius)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:var(--on-navy);padding:10px 16px;z-index:10}
+.skip:focus{left:12px;top:12px}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 var(--pad)}
+header.site{position:sticky;top:0;z-index:5;background:rgba(250,248,245,.94);backdrop-filter:blur(8px);
+-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--hairline)}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;min-height:68px;padding-top:10px;padding-bottom:10px}
+.brand{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;line-height:1.2}
+.brand b{font-family:var(--serif);font-weight:500;font-size:20px;letter-spacing:-.01em}
+.brand span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+nav a{color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:500;display:inline-block;padding:10px 0}
+nav a:hover{color:var(--ink)}
+.hero{padding:72px 0 52px;border-bottom:1px solid var(--hairline)}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 14px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--ink);letter-spacing:-.02em}
+h1{font-size:clamp(34px,6vw,48px);line-height:1.15;margin:0 0 18px;max-width:22ch}
+h2{font-size:32px;line-height:1.2;margin:0 0 18px}
+h3{font-size:22px;line-height:1.3;margin:0 0 8px}
+.lead{font-size:18px;line-height:1.7;max-width:780px;margin:0 0 32px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius);margin:0 0 20px;padding:0}
+.metrics li{list-style:none;padding:18px 20px;border-left:1px solid var(--hairline)}
+.metrics li:first-child{border-left:0}
+.metric{display:block;font-family:var(--mono);font-weight:600;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.3}
+.metric-label{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.metric-label a{color:var(--muted)}
+.tools{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0}
+section{padding:64px 0;border-bottom:1px solid var(--hairline)}
+section p,section li{max-width:72ch}
+figure{margin:0}
+.figure{background:var(--subtle);border:1px solid var(--hairline);border-radius:var(--radius);padding:16px;text-align:center}
+.figure img{max-width:100%;max-height:520px;height:auto;display:block;margin:0 auto}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px;max-width:72ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--surface);border:1px solid var(--hairline)}
+th,td{text-align:left;vertical-align:top;padding:12px 16px;border-bottom:1px solid var(--hairline)}
+th{font-family:var(--sans);font-weight:600;color:var(--ink);background:var(--subtle);font-size:14.5px}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+code{font-family:var(--mono);font-size:.88em;background:var(--tag);padding:1px 6px;border-radius:var(--radius);color:var(--ink)}
+pre{background:var(--subtle);border:1px solid var(--hairline);border-radius:var(--radius);padding:16px 18px;overflow-x:auto;margin:0}
+pre code{background:none;padding:0;font-size:14px;line-height:1.6}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;font-family:var(--sans);font-size:14.5px;font-weight:600;
+padding:12px 20px;border-radius:var(--radius);border:1px solid transparent;text-decoration:none;transition:background var(--motion),border-color var(--motion),color var(--motion)}
+.btn.primary{background:var(--navy);color:var(--on-navy)}
+.btn.primary:hover{background:var(--ink);color:var(--on-navy)}
+.btn.secondary{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+.btn.secondary:hover{border-color:var(--ink);background:var(--subtle);color:var(--ink)}
+ul.plain{padding-left:1.2em;margin:0}
+ul.plain li{margin:0 0 8px}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+footer.site{padding:40px 0 56px;font-size:14px;color:var(--muted)}
+footer.site a{color:var(--muted)}
+footer.site p{margin:0 0 6px}
+@media (max-width:720px){
+ .hero{padding:48px 0 40px}
+ h2{font-size:26px}
+ .metrics{grid-template-columns:1fr 1fr}
+ .metrics li:nth-child(3){border-left:0;border-top:1px solid var(--hairline);grid-column:1/-1}
+ section{padding:48px 0}
+ .actions .btn{flex:1 1 100%;justify-content:center}
+}
+@media (max-width:420px){
+ :root{--pad:1.1rem}
+ .metrics{grid-template-columns:1fr}
+ .metrics li{border-left:0;border-top:1px solid var(--hairline)}
+ .metrics li:first-child{border-top:0}
+}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="badge-row">
-        <span class="badge emerald">Leak-Free 10-Fold CV</span>
-        <span class="badge">Python 3.12+ · uv</span>
-        <span class="badge">MIT License</span>
-      </div>
-      <h1>Kaggle Playground Series s6e11</h1>
-      <p class="subtitle">Multi-Paradigm Tabular Pipeline, Rank Consensus &amp; Neural Ensembling.</p>
-      <div class="cta-row">
-        <a class="btn primary" href="docs/architecture.archify.html">Interactive Architecture Diagram</a>
-        <a class="btn" href="WRITEUP.md">Read Solution Writeup</a>
-        <a class="btn" href="https://github.com/VijaiKMathew/playground-series-s6e11">GitHub Repository</a>
-      </div>
-    </header>
-    <div class="grid">
-      <div class="card"><div class="kpi-label">Leak-Free CV</div><div class="kpi-value">0.953697</div></div>
-      <div class="card"><div class="kpi-label">Verified Public LB</div><div class="kpi-value">0.95792</div></div>
-      <div class="card"><div class="kpi-label">Model Families</div><div class="kpi-value">6+</div></div>
-      <div class="card"><div class="kpi-label">Leakage</div><div class="kpi-value" style="color: var(--emerald);">Zero</div></div>
-    </div>
-    <section>
-      <h2>Score Journey &amp; Validation</h2>
-      <table>
-        <thead><tr><th>Iteration</th><th>Strategy</th><th>Local CV</th><th>Public LB</th></tr></thead>
-        <tbody>
-          <tr><td>Leak-Free Anchor</td><td>Base OOF Consensus</td><td>—</td><td>0.95282</td></tr>
-          <tr><td><strong>v73_monya_loop_leakfree</strong></td><td><strong>Multi-Paradigm 10-Fold Blend</strong></td><td><strong>0.953697</strong></td><td><strong>0.95792</strong></td></tr>
-        </tbody>
-      </table>
-    </section>
-    <section>
-      <h2>Tech Stack &amp; Engineering</h2>
-      <div class="pill-row">
-        <span class="pill">Python 3.12+</span><span class="pill">LightGBM</span><span class="pill">CatBoost</span><span class="pill">XGBoost</span><span class="pill">PyTorch</span><span class="pill">Polars</span><span class="pill">uv</span>
-      </div>
-    </section>
-    <section>
-      <h2>Quickstart &amp; Replication</h2>
-      <pre>make setup
-make all</pre>
-    </section>
-    <footer>Built by Vijai K. Mathew · Powered by uv &amp; Archify</footer>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="https://vijaikmathew.github.io/"><b>Vijai K. Mathew</b><span>Senior Machine Learning Engineer</span></a>
+<nav aria-label="Project"><ul><li><a href="https://github.com/VijaiKMathew/playground-series-s6e11/blob/main/WRITEUP.md">Writeup</a></li><li><a href="https://github.com/VijaiKMathew/playground-series-s6e11">Code</a></li><li><a href="https://www.kaggle.com/competitions/playground-series-s6e11">Kaggle</a></li><li><a href="https://vijaikmathew.github.io/">Home</a></li></ul></nav>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<p class="eyebrow">Kaggle Playground S6E11 · 2026</p>
+<h1>Playground S6E11: mixing tree and neural tabular models</h1>
+<p class="lead">A tabular classification pipeline that blends gradient-boosted trees with neural tabular models under 10-fold leak-free cross-validation.</p>
+<ul class="metrics" aria-label="Key results"><li><span class="metric">0.95792</span><span class="metric-label"><a href="https://github.com/VijaiKMathew/playground-series-s6e11/blob/main/README.md">Best public LB ROC AUC</a></span></li><li><span class="metric">0.953697</span><span class="metric-label"><a href="https://github.com/VijaiKMathew/playground-series-s6e11/blob/main/README.md">10-fold CV ROC AUC</a></span></li><li><span class="metric">10-fold</span><span class="metric-label"><a href="https://github.com/VijaiKMathew/playground-series-s6e11/blob/main/WRITEUP.md">Stratified, leak-free validation</a></span></li></ul>
+<p class="tools">Python · uv · LightGBM · CatBoost · XGBoost · FT-Transformer · TabNet</p>
+</div></div>
+<section aria-labelledby="problem"><div class="wrap">
+<h2 id="problem">The problem</h2>
+<p>A binary tabular classification task scored on ROC AUC. Single model families plateau, and aggressive post-processing on small subgroups overfits.</p>
+</div></section>
+<section aria-labelledby="system"><div class="wrap">
+<h2 id="system">The system</h2>
+<figure><div class="figure"><img src="images/score_progression.svg" alt="Chart of validation and public leaderboard scores across iterations." loading="lazy" decoding="async"></div><figcaption>Score progression across iterations.</figcaption></figure>
+<p class="note">Interactive version: <a href="docs/architecture.archify.html">architecture diagram</a>.</p>
+</div></section>
+<section aria-labelledby="decisions"><div class="wrap">
+<h2 id="decisions">Decisions and what they cost</h2>
+<div class="scroll" role="region" aria-label="Decisions and consequences" tabindex="0">
+<table><thead><tr><th scope="col">Decision</th><th scope="col">Consequence</th></tr></thead><tbody><tr><td>Blend trees with FT-Transformer, PLR-NN and TabNet</td><td>Consistently beat single-family ensembles, at a higher training cost.</td></tr><tr><td>Use rank-based blend weights</td><td>More stable across folds than probability weights.</td></tr><tr><td>Replace subgroup post-processing with a cleaner version</td><td>Gave up a little public LB for better out-of-fold stability.</td></tr></tbody></table>
+</div>
+</div></section>
+<section aria-labelledby="result"><div class="wrap">
+<h2 id="result">Result</h2>
+<p>Best public LB ROC AUC 0.95792 with a 10-fold CV of 0.953697. See the <a href="https://github.com/VijaiKMathew/playground-series-s6e11/blob/main/WRITEUP.md">writeup</a> for details.</p>
+
+<div class="actions"><a class="btn primary" href="https://github.com/VijaiKMathew/playground-series-s6e11/blob/main/WRITEUP.md">Read the writeup</a><a class="btn secondary" href="https://github.com/VijaiKMathew/playground-series-s6e11">View the code</a></div>
+</div></section>
+<section aria-labelledby="lessons"><div class="wrap">
+<h2 id="lessons">What I would not repeat</h2>
+<ul class="plain"><li>Aggressive post-processing tuned on small subgroups: it hurt out-of-fold stability.</li></ul>
+</div></section>
+<section aria-labelledby="run"><div class="wrap">
+<h2 id="run">Reproduce it</h2>
+<pre><code>git clone https://github.com/VijaiKMathew/playground-series-s6e11.git
+cd playground-series-s6e11
+make setup
+make all</code></pre>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Vijai K. Mathew · Senior Machine Learning Engineer · <a href="https://vijaikmathew.github.io/">Website</a> · <a href="https://github.com/VijaiKMathew">GitHub</a> · <a href="https://in.linkedin.com/in/vijaikmathew">LinkedIn</a> · <a href="https://www.kaggle.com/vijaikm">Kaggle</a></p>
+<p>Code released under the MIT license. Every number on this page links to the file or leaderboard it comes from.</p>
+</div></footer>
 </body>
 </html>

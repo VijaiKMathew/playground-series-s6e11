@@ -1,0 +1,65 @@
+{
+  "repo": "playground-series-s6e11",
+  "out": "index.html",
+  "title": "Playground S6E11: mixing tree and neural tabular models",
+  "eyebrow": "Kaggle Playground S6E11 · 2026",
+  "lead": "A tabular classification pipeline that blends gradient-boosted trees with neural tabular models under 10-fold leak-free cross-validation.",
+  "metrics": [
+    {
+      "value": "0.95792",
+      "label": "Best public LB ROC AUC",
+      "source": "https://github.com/VijaiKMathew/playground-series-s6e11/blob/main/README.md"
+    },
+    {
+      "value": "0.953697",
+      "label": "10-fold CV ROC AUC",
+      "source": "https://github.com/VijaiKMathew/playground-series-s6e11/blob/main/README.md"
+    },
+    {
+      "value": "10-fold",
+      "label": "Stratified, leak-free validation",
+      "source": "https://github.com/VijaiKMathew/playground-series-s6e11/blob/main/WRITEUP.md"
+    }
+  ],
+  "tools": [
+    "Python",
+    "uv",
+    "LightGBM",
+    "CatBoost",
+    "XGBoost",
+    "FT-Transformer",
+    "TabNet"
+  ],
+  "problem": "A binary tabular classification task scored on ROC AUC. Single model families plateau, and aggressive post-processing on small subgroups overfits.",
+  "figure": {
+    "src": "images/score_progression.svg",
+    "alt": "Chart of validation and public leaderboard scores across iterations.",
+    "caption": "Score progression across iterations."
+  },
+  "decisions": [
+    [
+      "Blend trees with FT-Transformer, PLR-NN and TabNet",
+      "Consistently beat single-family ensembles, at a higher training cost."
+    ],
+    [
+      "Use rank-based blend weights",
+      "More stable across folds than probability weights."
+    ],
+    [
+      "Replace subgroup post-processing with a cleaner version",
+      "Gave up a little public LB for better out-of-fold stability."
+    ]
+  ],
+  "result": "Best public LB ROC AUC 0.95792 with a 10-fold CV of 0.953697. See the [writeup](https://github.com/VijaiKMathew/playground-series-s6e11/blob/main/WRITEUP.md) for details.",
+  "links": {
+    "writeup": "https://github.com/VijaiKMathew/playground-series-s6e11/blob/main/WRITEUP.md",
+    "code": "https://github.com/VijaiKMathew/playground-series-s6e11",
+    "kaggle": "https://www.kaggle.com/competitions/playground-series-s6e11",
+    "diagram": "docs/architecture.archify.html"
+  },
+  "not_again": [
+    "Aggressive post-processing tuned on small subgroups: it hurt out-of-fold stability."
+  ],
+  "reproduce": "git clone https://github.com/VijaiKMathew/playground-series-s6e11.git\ncd playground-series-s6e11\nmake setup\nmake all",
+  "license": "MIT"
+}

@@ -1,27 +1,20 @@
 # Kaggle Playground Series s6e11: High-Performance Tabular Pipeline
 
 [![CI](https://github.com/VijaiKMathew/playground-series-s6e11/actions/workflows/ci.yml/badge.svg)](https://github.com/VijaiKMathew/playground-series-s6e11/actions/workflows/ci.yml)
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Showcase-38bdf8.svg?style=flat&logo=github)](https://vijaikmathew.github.io/playground-series-s6e11/)
-[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Package Manager: uv](https://img.shields.io/badge/managed%20by-uv-261230.svg?style=flat&logo=python)](https://github.com/astral-sh/uv)
-[![Kaggle](https://img.shields.io/badge/Kaggle-Playground%20s6e11-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/competitions/playground-series-s6e11)
-[![Evaluation Metric](https://img.shields.io/badge/ROC--AUC-0.95792%20LB-success.svg)](#score-journey--validation)
-[![GitHub Stars](https://img.shields.io/github/stars/VijaiKMathew/playground-series-s6e11?style=social)](https://github.com/VijaiKMathew/playground-series-s6e11)
 
 > Complete, leak-free, 1-command reproducible tabular ML pipeline for **[Kaggle Playground Series s6e11](https://www.kaggle.com/competitions/playground-series-s6e11)**.
 >
-> 🌐 **[View Live GitHub Pages Showcase](https://vijaikmathew.github.io/playground-series-s6e11/)** | 📖 **[Read the Full Writeup (WRITEUP.md)](WRITEUP.md)** | 🗺️ **[Interactive Architecture Diagram](https://vijaikmathew.github.io/playground-series-s6e11/docs/architecture.archify.html)**
+> **[Project page](https://vijaikmathew.github.io/playground-series-s6e11/)** | 📖 **[Read the Full Writeup (WRITEUP.md)](WRITEUP.md)** | 🗺️ **[Interactive Architecture Diagram](https://vijaikmathew.github.io/playground-series-s6e11/docs/architecture.archify.html)**
 
 ---
 
-## 🌟 Executive Overview
+## Summary
 
 - **Domain:** Tabular classification modeling with strict out-of-fold generalization.
 - **Architecture:** Diverse multi-family ensembling combining LightGBM, CatBoost, XGBoost, Bipartite GLMs, and deep tabular neural networks (FT-Transformer, TabNet, PLR-NN).
 - **Validation Strategy:** 10-Fold Stratified Cross-Validation with leak-free out-of-fold feature engineering and adversarial validation guards.
 
-## 📌 Executive Summary
+## Key points
 
 ### Core Breakthroughs
 1. **Multi-Paradigm Diversity:** Combined GBDT families with deep tabular architectures (`train_ft_transformer_residual.py`, `train_tabnet_sparse_mask_10fold.py`, `train_plr_neural_net_10fold.py`).
@@ -30,7 +23,7 @@
 
 ---
 
-## 📈 Score Journey & Validation
+## Score Journey & Validation
 
 | Iteration | Strategy | Local CV (ROC AUC) | Public LB |
 |---|---|---:|---:|
@@ -39,7 +32,7 @@
 
 ---
 
-## 📊 Empirical Evaluation Visuals
+## Empirical Evaluation Visuals
 
 ![Hero Banner](images/hero_banner.jpg)
 
@@ -47,7 +40,7 @@
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 Interactive diagram: **[Open Architecture Explorer](https://vijaikmathew.github.io/playground-series-s6e11/docs/architecture.archify.html)**
 
@@ -61,20 +54,20 @@ Interactive diagram: **[Open Architecture Explorer](https://vijaikmathew.github.
 
 ---
 
-## 🛠️ Tech Stack & Engineering
+## Tech Stack & Engineering
 
 - **Languages:** Python 3.12+
 - **Frameworks:** LightGBM, CatBoost, XGBoost, Scikit-Learn, PyTorch, Optuna
 - **Data Processing:** Polars, NumPy, Pandas, Apache Parquet
 - **Package Management:** `uv`
 
-### 📊 Key Highlights
+### Key Highlights
 - **Zero Leakage:** All scalers, imputers, target encodings, and frequency statistics fitted strictly inside CV folds.
 - **Reproducibility:** Fully deterministic seeds across all tree-based and neural estimators.
 
 ---
 
-## 🚀 Quickstart & Replication
+## Quickstart & Replication
 
 ```bash
 # 1. Install dependencies
@@ -86,7 +79,7 @@ make all
 
 ---
 
-## 📖 Citation & Community Support
+## Citation & Community Support
 
 If you find this repository helpful, please consider giving it a ⭐ on GitHub!
 
