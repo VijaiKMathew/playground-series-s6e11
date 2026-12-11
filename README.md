@@ -3,8 +3,8 @@
 High-performance tabular ML pipeline and multi-paradigm ensembling for **Kaggle Playground Series Season 6, Episode 11** (`playground-series-s6e11`).
 
 - **Solution Writeup:** [`WRITEUP.md`](WRITEUP.md)
-- **Interactive Architecture Diagram:** [`docs/architecture.archify.html`](docs/architecture.archify.html)
-- **Interactive Showcase:** [`index.html`](index.html)
+- **Interactive Architecture Diagram:** [View Live Diagram](https://vijaikmathew.github.io/playground-series-s6e11/docs/architecture.archify.html)
+- **Interactive Showcase:** [View Live Showcase](https://vijaikmathew.github.io/playground-series-s6e11/)
 
 ## Architecture Overview (`src/`)
 
