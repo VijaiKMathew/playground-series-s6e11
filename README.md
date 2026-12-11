@@ -1,10 +1,26 @@
 # Playground Series s6e11
 
+[![CI](https://github.com/VijaiKMathew/playground-series-s6e11/actions/workflows/ci.yml/badge.svg)](https://github.com/VijaiKMathew/playground-series-s6e11/actions/workflows/ci.yml)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Kaggle](https://img.shields.io/badge/Kaggle-Playground%20s6e11-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/competitions/playground-series-s6e11)
+[![Architecture](https://img.shields.io/badge/Architecture-Interactive%20Diagram-7c3aed)](https://vijaikmathew.github.io/playground-series-s6e11/docs/architecture.archify.html)
+[![GitHub Stars](https://img.shields.io/github/stars/VijaiKMathew/playground-series-s6e11?style=social)](https://github.com/VijaiKMathew/playground-series-s6e11)
+
 High-performance tabular ML pipeline and multi-paradigm ensembling for **Kaggle Playground Series Season 6, Episode 11** (`playground-series-s6e11`).
 
 - **Solution Writeup:** [`WRITEUP.md`](WRITEUP.md)
 - **Interactive Architecture Diagram:** [View Live Diagram](https://vijaikmathew.github.io/playground-series-s6e11/docs/architecture.archify.html)
 - **Interactive Showcase:** [View Live Showcase](https://vijaikmathew.github.io/playground-series-s6e11/)
+
+## Key Metrics & Highlights
+
+| Metric | Value | Scope |
+|---|---:|---|
+| **Evaluation Metric** | **ROC AUC** | Binary tabular classification |
+| **Leak-Free 10-Fold CV** | **0.953697** | `v73_monya_loop_leakfree` |
+| **Verified Public LB** | **0.95792** | Track A (`0.95282` leak-free public anchor) |
+| **Model Diversity** | **6+ Families** | LightGBM, XGBoost, CatBoost, FT-Transformer, TabNet, PLR-NN, Bipartite GLM |
 
 ## Architecture Overview (`src/`)
 
@@ -25,3 +41,7 @@ make setup
 # Verify environment, pipeline syntax, and competition config
 make all
 ```
+
+---
+
+If you find this repository helpful, please consider giving it a ⭐ on GitHub!
